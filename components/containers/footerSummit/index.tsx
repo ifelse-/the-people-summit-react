@@ -45,6 +45,9 @@ const LandingFooter = () => {
               size="large"
               placeholder="Enter Your Email"
               className={Style["input"]}
+              onPressEnter={(e: React.KeyboardEvent<HTMLInputElement>) => {
+                console.log("sending...", (e.target as HTMLInputElement).value);
+              }}
             />
             <div className={Style["button-input"]}>
               <CustomButtonSummit
