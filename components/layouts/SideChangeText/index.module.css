@@ -1,0 +1,58 @@
+.container-pages{
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+.container-content,.container-content-close{
+    height: 100%;
+    width: 100%;
+    zoom: 0;
+    transition: all 1s ease-in-out;
+}
+.container-content-close{
+    width: calc(100% - 400px);
+    zoom: 0.75;
+    transition: all 1s ease-in-out;
+}
+.container-text-tab{
+    width: 100%;
+    height: 100%;
+    overflow: hidden scroll;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+.container-drawer,.container-drawer-open{
+    width:300px;
+    right: 0px;
+    top: 0px;
+    height: 100%;
+    display: flex;
+    position: fixed;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 10000;
+    background: white;
+    padding: 20px;
+    transition: all 1s ease-in-out;
+}
+.custom-space-drawer{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+  }
+.container-drawer-open{
+    right: -300px;
+    transition: all 1s ease-in-out;    
+}
+.side-footer,.side-footer-in{
+    height: auto;
+    width: 100%;
+}
+.side-footer-in{
+    overflow: hidden scroll;
+    zoom: 0.6;
+}

@@ -1,0 +1,62 @@
+/* @import "styles/main.scss"; */
+.custom-tabs-tabpane {
+  overflow: scroll;
+  height: calc(100vh - 220px);
+  padding-right: 5%;
+  padding-top: 20px;
+}
+.custom-tabs .ant-tabs-tab {
+  margin-right: 0 !important;
+  padding: 18px 0px !important;
+  flex: 1;
+  margin-left: 0 !important;
+  justify-content: center;
+}
+@media (max-width: 2600px) {
+  .custom-tabs .ant-tabs-tab {
+    padding: 13px 15px !important;
+  }
+}
+@media (max-width: 1200px) {
+  .custom-tabs .ant-tabs-tab {
+    padding: 13px 9px !important;
+  }
+}
+@media (max-width: 400px) {
+  .custom-tabs .ant-tabs-tab {
+    padding: 13px 6px !important;
+    width: 100%;
+  }
+}
+.custom-tabs .ant-tabs-tab .ant-tabs-tab-btn {
+  font-size: 1.2rem;
+  font-weight: normal;
+  color: #000;
+}
+.custom-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  /* color: $color-primary !important;  ---CambiarEsto */
+  /* color: red !important; */
+  font-weight: normal;
+}
+.custom-tabs .ant-tabs-ink-bar {
+  height: 3px !important;
+  /* background: red !important; */
+  /* background: $color-primary !important;  ---CambiarEsto */
+}
+.custom-tabs .ant-tabs-nav {
+  margin-bottom: 0 !important;
+  width: 100% !important;
+}
+.custom-tabs .ant-tabs-nav::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 1200px) {
+  .custom-tabs .ant-tabs-nav {
+    width: 80%;
+  }
+}
+@media (max-width: 800px) {
+  .custom-tabs .ant-tabs-nav {
+    width: 100%;
+  }
+}

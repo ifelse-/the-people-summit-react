@@ -1,0 +1,47 @@
+.container-experts-carousel {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.container-pagination-experts-council{
+  width:100%;
+  height:auto;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.container-pagination-experts-council ul li[class*="ant-pagination-item"],.container-pagination-experts-council ul li[class*="ant-pagination-jump-prev"],.container-pagination-experts-council ul li[class*="ant-pagination-jump-next"]{
+  background: white;
+  border: none;
+  overflow: hidden;
+}
+
+.container-pagination-experts-council ul li[class*="ant-pagination-item"]:hover,.container-pagination-experts-council ul li[class*="ant-pagination-item"] a:hover{
+  color: white;
+}
+
+.container-pagination-experts-council ul li[class*="ant-pagination-jump-prev"] span[class*="ant-pagination-item-ellipsis"],.container-pagination-experts-council ul li[class*="ant-pagination-jump-next"] span[class*="ant-pagination-item-ellipsis"]{
+ font-size: 8px;
+ color: black;
+ font-weight: bold;
+}
+
+.container-pagination-experts-council ul li[class*="ant-pagination-item"] a{
+  color: black;
+}
+
+.container-pagination-experts-council ul li[class*="ant-pagination-item-active"]{
+  background: #F75B27;
+  border: none;
+  overflow: hidden;
+}
+
+.container-pagination-experts-council ul li[class*="ant-pagination-item-active"] a {
+  background: #F75B27;
+  color: white;
+}

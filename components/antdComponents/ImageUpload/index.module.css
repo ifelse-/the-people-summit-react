@@ -1,0 +1,36 @@
+.image-upload, .image-upload-2,.image-upload-3 {
+    width: 100%;
+    height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fafafc;
+    border: 1px dashed #e1e2ee;
+    border-radius: 0.5rem;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.image-upload div[class*="icon-image-upload"], .image-upload-2 div[class*="icon-image-upload"], .image-upload-3 div[class*="icon-image-upload"]{
+    background-image: url(../../../public/img/cloudUpload.svg);
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 40px;
+    height: 40px;
+}
+
+.image-upload div[class*="ant-upload-list"], .image-upload-2 div[class*="ant-upload-list"] {
+    display: none;
+}
+
+.image-upload-2, .image-upload-3{
+    height: 110px !important;
+    background: white !important;
+    border: 1px dashed #fe5621 !important;
+}
+
+.image-upload-3{
+    height: 170px !important;
+}

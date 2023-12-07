@@ -1,0 +1,487 @@
+.container-first-segment-r {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+.container-first-segment-r .container-title{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin-top: 30px;
+}
+
+.container-first-segment-r .container-title h1 {
+  color: #fe5621;
+  font-family: Suisse, sans-serif;
+  font-size: 47.5px;
+  font-weight: normal;
+  /* font-weight: bold; */
+}
+
+.container-background-color-r{
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.container-background-r{
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background-image: url(../../../public/img/homebackgroundtransparent.png);
+  background-size: 100% 100%;
+  background-position: top;
+  background-repeat: no-repeat;
+}
+
+.container-first-segment-r .container-title .img-line {
+  width: 230px;
+  background-image: url(../../../public/img/lineh1.svg);
+  background-size: 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  height: 35px;
+  margin: 0px;
+  transform: translateY(-10px);
+}
+
+.container-distribution-resourcers{
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 60%;
+  padding-top: 50px;
+  padding-bottom: 180px;
+  z-index: 10;
+}
+
+.color-white,.color-white2{
+  color: white !important;
+}
+.color-black,.color-black2{
+  color: black !important;
+}
+
+.color-white2, .color-black2{
+  line-height: 32px;
+  font-weight: 400;
+  height:auto;
+  font-size: 18px;
+}
+
+.color-white *:not(code), .color-black *:not(code),.color-white2 *:not(code), .color-black2 *:not(code){
+  color: inherit !important;
+}
+
+.color-white2 *:not(code), .color-black2 *:not(code){
+  font-size: inherit !important;
+  line-height: inherit !important;
+  font-weight: inherit !important;
+}
+
+.color-white2 p, .color-black2 p{
+  color: inherit !important;
+  font-family: inherit !important;
+  font-size:inherit !important; 
+  line-height:inherit !important; 
+  font-style: inherit !important;
+  font-weight: inherit !important;
+  letter-spacing: inherit !important ;
+}
+
+.color-white2 ul, .color-black2 ul{
+  padding-left: 40px !important;
+}
+.color-white2 ol, .color-black2 ol{
+  padding-left: 40px !important;
+}
+
+.color-white2 h2, .color-black2 h2{
+  font-family: "Roboto", sans-serif !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  font-size: 32px !important;
+  line-height: 34px !important;
+  color: inherit !important;
+  margin: 0 !important;
+  margin-top: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+.color-white2 h3, .color-black2 h3{
+  color: inherit !important;
+  font-family: "Roboto", sans-serif !important;
+  font-style: normal !important;
+  color: inherit !important;
+  font-weight: 600 !important;
+  font-size: 26px !important;
+  line-height: 26px !important;
+  margin: 0 !important;
+  margin-top: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+.button-text-ebook-img{
+  position: absolute;
+  bottom: 75px;
+  left: 25px;
+  color: white;
+  font-size: 16px;
+}
+
+.button-explore{
+  position: absolute;
+  left: 25px;
+  bottom: 30px;
+  background: white;
+  color: #f75b27;
+  border-bottom: 5px;
+  padding: 5px 50px;
+  border-radius: 10px;
+}
+
+.container-text-re{
+  height: auto;
+  width: 100%;
+}
+  
+.container-left-first-segment-r,
+.container-left-second-segment-r {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.container-left-first-segment-r {
+  align-items: center;
+  width: 50%;
+  padding-left: 120px;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container-image-ebook{
+  width: 400px;
+  height: 600px;
+  border: #fe5621 1.5px dashed;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.container-form-send-email{
+  width: 100%;
+  height: auto;
+  font-family: sans-serif;
+  padding: 62px 70px 94px;
+  width: 100%;
+  margin: 0 auto;
+  height: max-content;
+  background: linear-gradient(180deg, #4cb0ee 0.01%, rgba(240, 132, 132, 0.453) 100%);
+  background-image: url(../../../public/img/background-case.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container-form-send-download{
+  width: 70%;
+  height: 475px;
+  /* position: absolute; */
+  background: white;
+  border-radius: 8px;
+  padding: 64px;
+  max-width: 960px;
+  margin-top: -175px;
+  z-index: 12;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+}
+
+.container-inputs-contact {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 40px;
+}
+
+.container-textarea {
+  grid-column: 1/3;
+}
+
+.input-textarea {
+  max-height: 100px;
+}
+
+.text-textarea {
+  color: #5a7184;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 28px;
+}
+
+.button-send-message {
+  border-radius: 10px;
+  background: #f75b27 !important;
+  padding: 20px 30px !important;
+  align-items: center !important;
+  display: flex !important;
+  justify-content: center !important;
+  margin-top: 20px;
+}
+
+.container-ebook-container{
+  width: 100%;
+  height: 100%;
+  border-radius: 13.041px;
+  position: relative;
+}
+
+.container-gradient{
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(255, 64, 0, 0.70) 0%, #000 100%);
+  opacity: 0.8;
+}
+
+.container-left-first-segment-r h3{
+  font-size: 50px;
+  margin-bottom: 30px;
+  color: white;
+  width: 100%;
+  text-align: left;
+}
+.container-left-first-segment-r .parraf-description{
+  color: rgba(255, 255, 255, 0.767);
+  margin-bottom: 20px;
+  font-size: 16px;
+  width: 100%;
+  text-align: left;
+}
+
+.container-left-first-segment-r .container-texts, .parraf-text-end{
+  width: 400px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: row;
+  margin-top: 30px;
+}
+
+.container-left-first-segment-r .container-texts .element-contaniner-texts{
+  color: rgba(255, 255, 255, 0.767);
+  font-size: 16px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.container-left-first-segment-r .container-texts .element-contaniner-texts div{
+  width: 14px;
+  height: 14px;
+  background-image: url(../../../public/img/check-ebook.svg);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  margin-right: 10px;
+}
+
+.parraf-text-end{
+  color: #f75b27c4;
+  margin-top: 35px;
+}
+
+.resource-2 {
+  display: flex;
+  height: auto;
+  position: relative;
+  left: -60px;
+  background: linear-gradient(45deg, #e4f6ff, #ffe5e5);
+  width: calc(100% + 120px);
+  padding-left: 60px;
+  padding-right: 60px;
+  margin-top: 20px;
+}
+.resource-loading-more {
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.resource-2 .search-results-container {
+  height: auto;
+  display: flex;
+  position: relative;
+  padding-bottom: 50px;
+  padding-left: 2.5%;
+  padding-right: 2.5%;
+  padding-top: 30px;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.resource-2 .search-results-container .container-space {
+  width: 100%;
+  height: 200px;
+}
+.resource-2 .search-results-container .container-father {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  max-width: 1300px;
+  padding-top: 20px;
+}
+.resource-2 .search-results-container .container-father-header {
+  margin-bottom: 36px;
+}
+.resource-2 .search-results-container .container-father-mobile-header {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  height: 82px;
+  padding: 0 1rem;
+  background: #fff;
+  margin-bottom: 28px;
+  border-bottom: 1px solid #e1e2ee;
+}
+.resource-2 .search-results-container .container-father-mobile-header .filters-btn {
+  color: #fe5621 !important;
+}
+.resource-2 .search-results-container .container-father-mobile-header .filters-btn.disabled {
+  color: #cfd3d6 !important;
+  cursor: not-allowed;
+}
+.resource-2 .search-results-container .container-father-sort {
+  width: max-content;
+  height: 24px !important;
+}
+.resource-2 .search-results-container .container-father-sort .ant-select-selector {
+  height: 24px !important;
+  padding-right: 24px !important;
+}
+.resource_container {
+  width: 100%;
+}
+.resource-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(270px,1fr));
+  grid-gap: 1rem;
+  gap: 16px;
+  max-width: 1100px;
+}
+@media (max-width: 1023.98px) {
+  .resource-list {
+    margin: 0 4rem 44px;
+    justify-items: center;
+  }
+
+  .content-max-width,.blog-page-content .content-resource .content-max-width {
+    width: calc(100vw - 50px);
+    height:auto;
+    overflow: hidden;
+  }
+
+  .childSensory{
+    opacity: 0;
+  }
+}
+@media (max-width: 767.98px) {
+  .resource-list {
+    margin: 0 1rem 44px;
+    grid-row-gap: 42px;
+    grid-column-gap: 1rem;
+  }
+}
+
+.container-quit-center {
+  width: 100%;
+  height: auto;
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 60px;
+  margin-top: 40px;
+}
+
+.container-quit-center .container-text-tranding {
+  width: auto;
+  height: 50px;
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container-quit-center .container-text-tranding h1 {
+  color: #1a2842;
+  font-size: 24px;
+  font-family: Suisse, sans-serif;
+  font-weight: bold;
+}
+
+.container-quit-center .container-text-tranding div {
+  width: 24px;
+  height: 24px;
+  margin-left: 5px;
+  margin-right: 10px;
+  background-image: url(../../../public/img/firehome.svg);
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 620px) {
+  .container-distribution-resourcers{
+    flex-direction: column;
+  }
+  .container-left-first-segment-r {
+    width: calc(100% - 20px);
+    padding-left: 20px;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+  .container-left-second-segment-r{
+    width: 100%;
+    margin-top: 20px;
+  }
+  .container-form-send-email{
+    padding: 10px;
+  }
+  .container-form-send-download{
+    width: 100%;
+    padding: 20px;
+    height: 750px;
+  }
+  .container-inputs-contact {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container-quit-center .container-text-tranding{
+    height: 80px;
+  }
+}

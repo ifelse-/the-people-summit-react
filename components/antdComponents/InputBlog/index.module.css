@@ -1,0 +1,504 @@
+.container-blog-input {
+    width: 100%;
+    height: auto;
+    position: relative;
+}
+.container-blog-input .container-buttons {
+    width: 100%;
+    height: 50px;
+    position: sticky;
+    border-radius: 10px 10px 0px 0px;
+    background: white;
+    border-width: 1px;
+    border-style: solid;
+    border-color: #cdcdcd b3;
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    align-items: center;
+    top: -10px;
+    z-index: 3;
+    transform: translateY(0px);
+}
+.container-blog-input .container-buttons .container-button, .container-blog-input .container-buttons .container-button-active {
+    height: 32px;
+    padding-left: 4px;
+    padding-right: 4px;
+    border-radius: 5px;
+    transition: all 0.5s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none !important;
+    cursor: pointer;
+}
+.container-blog-input .container-buttons .container-button .select-button, .container-blog-input .container-buttons .container-button-active .select-button {
+    background: transparent;
+    border: none !important;
+    outline: none !important;
+    border-width: 0px !important;
+}
+.container-blog-input .container-buttons .container-button .select-button:active, .container-blog-input .container-buttons .container-button-active .select-button:active, .container-blog-input .container-buttons .container-button .select-button:focus, .container-blog-input .container-buttons .container-button-active .select-button:focus, .container-blog-input .container-buttons .container-button .select-button:hover, .container-blog-input .container-buttons .container-button-active .select-button:hover {
+    outline: none !important;
+    border: none !important;
+    box-shadow: none;
+    border-width: 0px !important;
+}
+.container-blog-input .container-buttons .container-button .button-bold, .container-blog-input .container-buttons .container-button-active .button-bold {
+    height: 35px;
+    width: 35px;
+    background-image: url(../../../public/img/bold.svg);
+    background-size: 55% 55%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.container-blog-input .container-buttons .container-button .button-italic, .container-blog-input .container-buttons .container-button-active .button-italic {
+    height: 35px;
+    width: 35px;
+    background-image: url(../../../public/img/italic.svg);
+    background-size: 55% 55%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.container-blog-input .container-buttons .container-button .button-list, .container-blog-input .container-buttons .container-button-active .button-list {
+    height: 35px;
+    width: 35px;
+    background-image: url(../../../public/img/list.svg);
+    background-size: 55% 55%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.container-blog-input .container-buttons .container-button .button-listN, .container-blog-input .container-buttons .container-button-active .button-listN {
+    height: 35px;
+    width: 35px;
+    background-image: url(../../../public/img/listN.svg);
+    background-size: 55% 55%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.container-blog-input .container-buttons .container-button .button-blockquote, .container-blog-input .container-buttons .container-button-active .button-blockquote {
+    height: 35px;
+    width: 35px;
+    background-image: url(../../../public/img/comillas.svg);
+    background-size: 55% 55%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.container-blog-input .container-buttons .container-button .button-code, .container-blog-input .container-buttons .container-button-active .button-code {
+    height: 35px;
+    width: 35px;
+    background-image: url(../../../public/img/code.svg);
+    background-size: 55% 55%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.container-blog-input .container-buttons .container-button .button-divider, .container-blog-input .container-buttons .container-button-active .button-divider {
+    height: 35px;
+    width: 35px;
+    background-image: url(../../../public/img/divaider.svg);
+    background-size: 55% 55%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.container-blog-input .container-buttons .container-button .button-link, .container-blog-input .container-buttons .container-button-active .button-link {
+    height: 35px;
+    width: 35px;
+    background-image: url(../../../public/img/link.svg);
+    background-size: 55% 55%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.container-blog-input .container-buttons .container-button .button-insert, .container-blog-input .container-buttons .container-button-active .button-insert {
+    height: 35px;
+    width: 35px;
+    background-image: url(../../../public/img/insert.svg);
+    background-size: 55% 55%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.container-blog-input .container-buttons .container-button .button-image, .container-blog-input .container-buttons .container-button-active .button-image {
+    height: 35px;
+    width: 35px;
+    background-image: url(../../../public/img/importimage.svg);
+    background-size: 55% 55%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.container-blog-input .container-buttons .container-button-active {
+    background: #a5a5a5;
+}
+.container-blog-input .container-buttons .container-button:hover {
+    background: #ceccc9;
+    transition: all 0.5s ease-in-out;
+}
+.container-blog-input .container-html-editable {
+    width: 100%;
+    height: auto;
+    outline: none;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    white-space: break-spaces;
+    border-width: 0px 1px 1px 1px;
+    border-radius: 0px 0px 10px 10px;
+    padding: 15px;
+    border-style: solid;
+    border-color: #cdcdcd b3;
+    -webkit-font-variant-ligatures: none;
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0;
+    --scaffold-layout-gutter: 2.4rem;
+    position: relative;
+}
+.container-blog-input .container-html-editable p:empty::before, .container-blog-input .container-html-editable p:only-child:has(br)::before {
+    content: attr(data-placeholder);
+    color: #9b9797;
+}
+.container-blog-input .container-html-editable .parraf-text {
+    color: rgba(0, 0, 0, 0.9);
+    font-size: 14px;
+    line-height: 16px;
+}
+.container-blog-input .container-html-editable .h2-input-style, .container-blog-input .container-html-editable .h3-input-style {
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+.container-blog-input .container-html-editable .container-image {
+    margin: 10px 0px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    justify-content: flex-start;
+    height: auto;
+}
+.container-blog-input .container-html-editable .container-image .container-image-expand, .container-blog-input .container-html-editable .container-image .container-image-expand-2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.5s ease-in-out;
+}
+.container-blog-input .container-html-editable .container-image .container-image-expand .container-image-buttons, .container-blog-input .container-html-editable .container-image .container-image-expand-2 .container-image-buttons {
+    background-color: rgba(0, 0, 0, 0.6);
+    height: 100%;
+    opacity: 0;
+    position: absolute;
+    transition: all 1s ease-in-out;
+    width: 100%;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+.container-blog-input .container-html-editable .container-image .container-image-expand .container-image-buttons .container-image-buttons-inter, .container-blog-input .container-html-editable .container-image .container-image-expand-2 .container-image-buttons .container-image-buttons-inter {
+    display: flex;
+    justify-content: flex-end;
+    margin-right: 24px;
+    margin-top: 24px;
+}
+.container-blog-input .container-html-editable .container-image .container-image-expand .container-image-buttons .container-image-buttons-inter button, .container-blog-input .container-html-editable .container-image .container-image-expand-2 .container-image-buttons .container-image-buttons-inter button {
+    height: 35px;
+    width: 35px;
+    min-width: auto;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 17.5px 17.5px;
+    background: transparent;
+    border: 1px white solid;
+    transition: all 0.4s ease-in-out;
+    margin-left: 10px;
+    cursor: pointer;
+}
+.container-blog-input .container-html-editable .container-image .container-image-expand .container-image-buttons .container-image-buttons-inter button li-icon, .container-blog-input .container-html-editable .container-image .container-image-expand-2 .container-image-buttons .container-image-buttons-inter button li-icon {
+    display: inline-block;
+    overflow: hidden;
+    height: 16px;
+    width: 16px;
+    position: relative;
+}
+.container-blog-input .container-html-editable .container-image .container-image-expand .container-image-buttons .container-image-buttons-inter button li-icon svg, .container-blog-input .container-html-editable .container-image .container-image-expand-2 .container-image-buttons .container-image-buttons-inter button li-icon svg {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    color: white;
+}
+.container-blog-input .container-html-editable .container-image .container-image-expand .container-image-buttons .container-image-buttons-inter button:hover, .container-blog-input .container-html-editable .container-image .container-image-expand-2 .container-image-buttons .container-image-buttons-inter button:hover {
+    transition: all 0.4s ease-in-out;
+    border: 2px solid white;
+}
+.container-blog-input .container-html-editable .container-image .container-image-expand .container-image-buttons:hover, .container-blog-input .container-html-editable .container-image .container-image-expand-2 .container-image-buttons:hover {
+    opacity: 1;
+    transition: all 1s ease-in-out;
+}
+.container-blog-input .container-html-editable .container-image .container-image-expand a, .container-blog-input .container-html-editable .container-image .container-image-expand-2 a {
+    width: 100%;
+    height: auto;
+    padding: 0px;
+    margin: 0px;
+}
+.container-blog-input .container-html-editable .container-image .container-image-expand a img, .container-blog-input .container-html-editable .container-image .container-image-expand-2 a img {
+    height: auto;
+    width: 100%;
+}
+.container-blog-input .container-html-editable .container-image figcaption {
+    color: rgba(0, 0, 0, 0.6);
+    font-size: 14px;
+    margin-top: 2px;
+    line-height: 12px;
+    text-align: center;
+    height: 20px;
+    width: 100%;
+}
+.container-blog-input .container-html-editable .container-image figcaption:empty::before {
+    content: attr(data-placeholder);
+    color: #9b9797;
+}
+.container-blog-input .container-html-editable .container-insert .container-image-buttons {
+    background-color: rgba(0, 0, 0, 0.6);
+    height: 100%;
+    opacity: 0;
+    position: absolute;
+    transition: all 1s ease-in-out;
+    width: 100%;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+.container-blog-input .container-html-editable .container-insert .container-image-buttons .container-image-buttons-inter {
+    display: flex;
+    justify-content: flex-end;
+    margin-right: 24px;
+    margin-top: 24px;
+}
+.container-blog-input .container-html-editable .container-insert .container-image-buttons .container-image-buttons-inter button {
+    height: 35px;
+    width: 35px;
+    min-width: auto;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 17.5px 17.5px;
+    background: transparent;
+    border: 1px white solid;
+    transition: all 0.4s ease-in-out;
+    margin-left: 10px;
+    cursor: pointer;
+}
+.container-blog-input .container-html-editable .container-insert .container-image-buttons .container-image-buttons-inter button li-icon {
+    display: inline-block;
+    overflow: hidden;
+    height: 16px;
+    width: 16px;
+    position: relative;
+}
+.container-blog-input .container-html-editable .container-insert .container-image-buttons .container-image-buttons-inter button li-icon svg {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    color: white;
+}
+.container-blog-input .container-html-editable .container-insert .container-image-buttons .container-image-buttons-inter button:hover {
+    transition: all 0.4s ease-in-out;
+    border: 2px solid white;
+}
+.container-blog-input .container-html-editable .container-insert .container-image-buttons:hover {
+    opacity: 1;
+    transition: all 1s ease-in-out;
+}
+.container-blog-input .container-html-editable .blockquote-style {
+    border-left: 2px solid #56687a;
+    padding-left: 5px;
+    text-align: left;
+    color: #56687a;
+}
+.container-blog-input .container-html-editable .code-style {
+    white-space: pre-wrap;
+    color: #fff;
+    font-size: 16px;
+    line-height: 16px;
+    background: #293138;
+    border-radius: 15px;
+    display: block;
+    white-space: pre;
+    overflow-x: auto;
+}
+.container-blog-input .container-html-editable .inputWithoutBorderss {
+    border: none;
+    outline: none;
+    font-size: 30px;
+    width: 100%;
+}
+.container-blog-input .container-html-editable .inputWithoutBorderss:focus, .container-blog-input .container-html-editable .inputWithoutBorderss:hover, .container-blog-input .container-html-editable .inputWithoutBorderss:active {
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+.container-blog-input .container-html-editable .divider-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 0;
+}
+.container-blog-input .container-html-editable .divider-container .hr-divider {
+    margin: 0;
+}
+.container-blog-input .container-html-editable .divider-container .btn-delete-divider {
+    position: absolute;
+    top: -1px;
+    right: 2px;
+    background: #fff;
+    opacity: 0;
+    background-image: url(../../../public/img/icon-close.svg);
+    background-size: 100% 100%;
+    width: 27px;
+    height: 27px;
+    background-position: center;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+.container-blog-input .container-html-editable .divider-container .btn-delete-divider:hover {
+    opacity: 0.7 !important;
+}
+.container-blog-input .container-html-editable .divider-container:hover .btn-delete-divider {
+    opacity: 0.5;
+}
+.container-blog-input .container-modals {
+    width: 20%;
+    height: 150px;
+    background: white;
+    position: fixed;
+    left: calc(40% + 100px);
+    border-radius: 10px;
+    top: 480px;
+    box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
+    z-index: 50;
+}
+.container-blog-input .container-modals .container-distribution {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+}
+.container-blog-input .container-modals .container-distribution .container-header {
+    width: 100%;
+    height: 20px;
+    padding: 5px;
+    font-weight: bold;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+}
+.container-blog-input .container-modals .container-distribution .container-input {
+    width: 100%;
+    height: auto;
+    padding: 10px;
+}
+.container-blog-input .container-modals .container-distribution .container-buttons-modal {
+    position: absolute;
+    bottom: 0px;
+    width: 100%;
+    height: 40px;
+    border-top: 1px solid #c4c4c4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+}
+.container-blog-input .container-modals-image {
+    width: 100%;
+    max-width: 744px;
+    height: 600px;
+    background: white;
+    display: none;
+    position: fixed;
+    left: calc(50% - 372px + 110px);
+    border-radius: 10px;
+    top: 100px;
+    box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
+    z-index: 50;
+    overflow: hidden;
+}
+.container-blog-input .container-modals-image .container-distribution {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+}
+.container-blog-input .container-modals-image .container-distribution .container-header {
+    width: 100%;
+    height: 60px;
+    padding: 5px;
+    font-weight: bold;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    display: flex;
+    flex-direction: row;
+    padding: 20px;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    z-index: 1;
+}
+.container-blog-input .container-modals-image .container-distribution .container-input {
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+    display: flex;
+    padding: 40px;
+}
+.container-blog-input .container-modals-image .container-distribution .container-input img {
+    width: 100%;
+    position: absolute;
+    left: 0px;
+    top: 0px;
+}
+.container-blog-input .container-modals-image .container-distribution .container-input div {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+.container-blog-input .container-modals-image .container-distribution .container-input h3, .container-blog-input .container-modals-image .container-distribution .container-input p, .container-blog-input .container-modals-image .container-distribution .container-input input {
+    color: white;
+    z-index: 1;
+}
+.container-blog-input .container-modals-image .container-distribution .container-input h3 {
+    color: white !important;
+}
+.container-blog-input .container-modals-image .container-distribution .container-input input {
+    background: transparent;
+    border: 1px solid white;
+    border-radius: 5px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+.container-blog-input .container-modals-image .container-distribution .container-buttons-modal {
+    position: absolute;
+    bottom: 0px;
+    width: 100%;
+    height: 40px;
+    border-top: 1px solid #c4c4c4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    background: white;
+    z-index: 1;
+}

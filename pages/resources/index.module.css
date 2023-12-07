@@ -1,0 +1,474 @@
+.container-first-learningPrograms {
+  width: 100%;
+  height: max-content;
+  background-image: url(../../public/img/homebackground1.jpg);
+  background-size: 100% 200%;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  padding: 40px 30px;
+}
+
+.container-title-learningPrograms {
+  position: relative;
+  max-width: 1050px;
+  padding-top: 10px;
+  width: 100%;
+  padding-bottom: 10px;
+  text-align: center;
+  height: auto;
+  margin-top: 0px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.container-texts, .parraf-text-end{
+  width: 400px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: row;
+  margin-top: 30px;
+}
+
+.container-texts .element-contaniner-texts{
+  color: rgba(255, 255, 255, 0.767);
+  font-size: 16px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.container-texts .element-contaniner-texts div{
+  width: 14px;
+  height: 14px;
+  background-image: url(../../public/img/check-ebook.svg);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  margin-right: 10px;
+}
+
+.container-first-learningPrograms .container-title-learningPrograms .container-title-learningPrograms-div {
+  display: flex;
+  align-items: baseline;
+}
+
+.container-first-learningPrograms .container-title-learningPrograms h2 {
+  color: white;
+  font-weight: 600;
+  font-family: 'Manrope', sans-serif;
+  display: inline-block;
+  flex-direction: row;
+  font-size: 76.745px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 130%; /* 99.768px */
+  letter-spacing: -3.07px;
+}
+
+.container-first-learningPrograms .container-title-learningPrograms h2 span {
+  color: #f75b27;
+  margin-left: 20px;
+}
+
+.container-first-learningPrograms .container-title-learningPrograms .icon-arrow-down {
+  margin: 0 auto;
+  margin-top: 27px;
+  margin-left: 13px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  background-image: url(../../public/img/okhomelandin.svg);
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.container-title-learningPrograms .img-line {
+  width: 230px;
+  background-image: url(../../public/img/lineh1.svg);
+  background-size: 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  height: 35px;
+  margin: 10px auto;
+}
+.container-first-learningPrograms .parraf-learningPrograms {
+  width: 100%;
+  max-width: 800px;
+  margin-top: 27px;
+  color: #ffffff;
+  font-family: 'Manrope', sans-serif;
+  line-height: 150%;
+  opacity: 0.8;
+  font-weight: 400;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0px 50px;
+  font-size: 19.186px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 150%;
+  letter-spacing: -0.767px;
+  flex-direction: column;
+}
+
+.background {
+  background-image: url(../../public/img/Background-learningPrograms.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100%;
+}
+
+.container-learningPrograms {
+  width: 100%;
+  max-width: 1700px;
+  padding: 80px 120px;
+  height: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0 auto;
+  gap: 40px;
+}
+
+.container-learningPrograms .card-learningPrograms:nth-child(3n + 2) {
+  background: #222d52;
+}
+.container-learningPrograms .card-learningPrograms:nth-child(3n + 2) .main-content .container-letter {
+  background: #fff;
+  color: #f75b27;
+}
+.container-learningPrograms .card-learningPrograms:nth-child(3n + 2) .main-content .title,
+.container-learningPrograms .card-learningPrograms:nth-child(3n + 2) .main-content .parraf,
+.container-learningPrograms .card-learningPrograms:nth-child(3n + 2) .container-btn-more span {
+  color: #fff;
+}
+
+.body-resources {
+  width: 100%;
+  height: auto;
+  font-family: sans-serif;
+  padding: 62px 70px 94px;
+  width: 100%;
+  margin: 0 auto;
+  height: max-content;
+  background: linear-gradient(180deg, #4cb0ee 0.01%, rgba(240, 132, 132, 0.453) 100%);
+  background-image: url(../../public/img/background-case.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+}
+.body-resources .container-block {
+  background-color: #1a284210;
+  width: 70%;
+  max-width: 1010px;
+  height: 100px;
+  display: flex;
+  align-items: left;
+  flex-direction: row;
+  margin-left: 15%;
+  margin-top: 0px;
+  border-radius: 10px;
+  padding: 10px;
+  align-items: center;
+  margin: 0 auto;
+  margin-bottom: 100px;
+}
+.body-resources .container-p {
+  font-family: 'Manrope', sans-serif;
+  color: #202020;
+  width: 50%;
+  display: flex;
+  /* align-items: center; */
+  justify-content: center;
+  flex-direction: column;
+  padding-left: 78px;
+}
+.body-resources .container-block .search-by-keyword {
+  color: #1a2842d3;
+  font-size: 18px;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 7.5px;
+}
+.container-input-search,
+.button-search-key {
+  width: 100%;
+  height: 30px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.container-search {
+  width: 50%;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+}
+.container-search .container-input-search {
+  width: 100%;
+  height: 30px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+.container-input-block {
+  width: 50%;
+  position: relative;
+  /* margin-top: 30px; */
+}
+.container-search .container-input-search input {
+  width: 100%;
+  height: 130%;
+  border-radius: 10px;
+  background: white;
+  border: none;
+  padding-left: 30px;
+  position: absolute;
+}
+.container-search .container-input-search div {
+  background-image: url(../../public/img/searchblogs.svg);
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 12.5px;
+  height: 12.5px;
+  position: absolute;
+  left: 10px;
+  z-index: 10;
+}
+.container-button-block {
+  width: 50%;
+  position: relative;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.container-search .button-search-key {
+  width: 70%;
+  height: 40%;
+  background: #f75b27;
+  font-size: 14px;
+  font-family: 'Manrope', sans-serif;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 7.5px;
+  position: absolute;
+}
+
+.resource-pagination {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  margin-top:40px ;
+}
+
+.container-resources {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(270px,1fr));
+  grid-gap: 1rem;
+  gap: 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+  margin-top: 45px;
+}
+
+@media (max-width: 1024px) {
+  .container-first-learningPrograms .container-title-learningPrograms h2 {
+    font-size: 56px;
+  }
+
+  .container-first-learningPrograms .container-title-learningPrograms .icon-arrow-down {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+  }
+
+  .body-resources .container-block {
+    width: 100%;
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  .body-resources .container-block .search-by-keyword {
+    width: 100%;
+  }
+  .container-search {
+    height: 100%;
+  }
+  .container-button-block {
+    max-width: 110px;
+  }
+
+  .container-search .button-search-key {
+    height: 57%;
+  }
+}
+@media (max-width: 768px) {
+  .container-first-learningPrograms .container-title-learningPrograms h2 {
+    font-size: 52px;
+  }
+
+  .container-first-learningPrograms .container-title-learningPrograms .icon-arrow-down {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+  }
+
+  .container-first-learningPrograms .parraf-learningPrograms {
+    font-size: 17px;
+  }
+
+  .body-resources .container-block {
+    width: 100%;
+    margin-left: 0;
+    padding: 15px;
+  }
+
+  .body-resources .container-block .search-by-keyword {
+    width: 100%;
+  }
+}
+@media (max-width: 620px) {
+  .container-first-learningPrograms .container-title-learningPrograms h2 {
+    font-size: 48px;
+    line-height: 1.4;
+  }
+
+  .container-first-learningPrograms .container-title-learningPrograms .icon-arrow-down {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+  }
+
+  .container-first-learningPrograms .parraf-learningPrograms {
+    font-size: 16px;
+  }
+
+  .body-resources {
+    padding: 62px 40px 94px;
+  }
+
+  .body-resources .container-block {
+    margin-left: 0;
+    width: 100%;
+    padding: 20px;
+    height: auto;
+  }
+
+  .body-resources .container-block .search-by-keyword {
+    width: 100%;
+  }
+
+  .container-search {
+    gap: 10px;
+    flex-direction: column;
+  }
+
+  .container-input-block {
+    width: 100%;
+  }
+
+  .container-button-block {
+    width: 50%;
+    height: 38px;
+  }
+
+  .container-search .button-search-key {
+    height: 36px;
+    min-width: 85px;
+  }
+}
+@media (max-width: 425px) {
+
+  .container-texts, .parraf-text-end{
+    width: 300px;
+  }
+  .container-first-learningPrograms {
+    padding: 60px 30px;
+  }
+
+  .container-first-learningPrograms .container-title-learningPrograms .container-title-learningPrograms-div {
+    align-items: center;
+  }
+
+  .container-first-learningPrograms .container-title-learningPrograms h2 {
+    display: inline-block;
+    font-size: 43px;
+    line-height: 1.3;
+  }
+
+  .container-first-learningPrograms .container-title-learningPrograms .icon-arrow-down {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+  }
+
+  .container-title-learningPrograms .img-line {
+    width: 200px;
+  }
+
+  .container-first-learningPrograms .parraf-learningPrograms {
+    font-size: 15px;
+  }
+
+  .body-resources {
+    padding: 10px;
+    margin: 0 auto;
+  }
+
+  .body-resources .container-block {
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    height: auto;
+  }
+
+  .body-resources .container-p {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .body-resources .container-block .search-by-keyword {
+    width: 100%;
+    font-size: 16px;
+  }
+  .container-search {
+    width: 100%;
+    flex-direction: column;
+    gap: 18px;
+    height: 100px;
+  }
+
+  .container-input-block {
+    width: 100%;
+    max-width: 300px;
+    margin-top: auto;
+  }
+
+  .container-button-block {
+    height: 35px;
+  }
+
+  .container-search .button-search-key {
+    height: 100%;
+  }
+}

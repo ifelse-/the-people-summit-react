@@ -1,0 +1,94 @@
+.container-icons {
+    position: absolute;
+    width: 100%;
+    height: 40px;
+    background: #e6e4e3;
+}
+.custom-input, .custom-input-blog {
+    min-height: 52px !important;
+    padding: 0.75rem 1rem !important;
+    background: #fff;
+    border: 1px solid #e1e2ee !important;
+    border-radius: 0.5rem !important;
+    color: #697077 !important;
+}
+.custom-input:not(.mutiple), .custom-input-blog:not(.mutiple) {
+    max-height: 52px;
+}
+.custom-input .ant-input-group-addon, .custom-input-blog .ant-input-group-addon {
+    border: none !important;
+    padding: 0;
+    color: #697077;
+}
+.custom-input .ant-input, .custom-input-blog .ant-input {
+    border: none !important;
+    padding: 0;
+    color: #697077;
+}
+.custom-input .ant-input:focus, .custom-input-blog .ant-input:focus {
+    box-shadow: none !important;
+}
+.custom-input.sm, .custom-input-blog.sm {
+    min-height: 40px !important;
+    padding: 0.5rem 0.5rem !important;
+}
+@media (max-width: 575.98px) {
+    .custom-input, .custom-input-blog {
+        min-height: 44px !important;
+        height: 44px;
+   }
+}
+.custom-input-blog {
+    transform: translateY(40px);
+    margin-bottom: 40px;
+}
+.custom-input-blog-for-user {
+    font-size: 13px !important;
+    padding: 5px !important;
+    min-height: 40px !important;
+    height: 175px !important;
+}
+.ant-picker-input > input:hover {
+    border-color: #fe5621 !important;
+}
+.ant-picker-active-bar {
+    background: #fe5621 !important;
+}
+.ant-picker-cell {
+    opacity: 0;
+}
+.ant-picker-cell.ant-picker-cell-in-view {
+    opacity: 1;
+}
+.ant-picker-cell.ant-picker-cell-in-view .ant-picker-calendar-date-value {
+    color: #3c4752 !important;
+}
+.ant-picker-cell.ant-picker-cell-in-view .ant-picker-calendar-date-today {
+    border: 1px solid #fe5621 !important;
+    background: transparent;
+    border-radius: 4px;
+}
+.ant-picker-cell.ant-picker-cell-in-view .ant-picker-calendar-date-today .ant-picker-calendar-date-value {
+    color: #fe5621 !important;
+}
+.ant-picker-cell.ant-picker-cell-in-view .ant-picker-calendar-date-today::before {
+    display: none;
+}
+.ant-picker-cell.ant-picker-cell-in-view.ant-picker-cell-today .ant-picker-cell-inner::before {
+    border: 1px solid #fe5621 !important;
+}
+.ant-picker-cell-in-view.ant-picker-cell-range-start .ant-picker-cell-inner .ant-picker-cell.ant-picker-cell-selected .ant-picker-cell-inner, .ant-picker-cell.ant-picker-cell-in-view.ant-picker-cell-range-start .ant-picker-cell-inner {
+    background: #fe5621 !important;
+    border: 1px solid #fe5621 !important;
+    border-radius: 4px;
+}
+.ant-picker-cell-in-view.ant-picker-cell-range-start .ant-picker-cell-inner .ant-picker-cell.ant-picker-cell-selected .ant-picker-cell-inner .ant-picker-calendar-date-value, .ant-picker-cell.ant-picker-cell-in-view.ant-picker-cell-range-start .ant-picker-cell-inner .ant-picker-calendar-date-value {
+    color: #fff !important;
+}
+.ant-picker-cell-in-view.ant-picker-cell-range-start .ant-picker-cell-inner .ant-picker-cell.ant-picker-cell-selected .ant-picker-cell-inner::before, .ant-picker-cell.ant-picker-cell-in-view.ant-picker-cell-range-start .ant-picker-cell-inner::before {
+    display: none;
+}
+.ant-picker-ranges .ant-btn-primary {
+    background: #fe5621;
+    border-color: #fe5621;
+}

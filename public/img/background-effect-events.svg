@@ -1,0 +1,10 @@
+<svg width="1440" height="1159" viewBox="0 0 1440 1159" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1440" height="1150.52" fill="url(#paint0_linear_231_9371)"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1440 1159H0V1111.53C240 1126 480 1133.23 720 1133.23C960 1133.23 1200 1126 1440 1111.53V1159Z" fill="white"/>
+<defs>
+<linearGradient id="paint0_linear_231_9371" x1="0" y1="0" x2="0" y2="1150.52" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FAFBFB" stop-opacity="0.01"/>
+<stop offset="1" stop-color="#E8F2FF"/>
+</linearGradient>
+</defs>
+</svg>

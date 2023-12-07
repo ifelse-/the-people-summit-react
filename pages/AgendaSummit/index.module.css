@@ -1,0 +1,829 @@
+.container-agenda-page {
+  height: max-content;
+  background: linear-gradient(180deg, rgba(28, 3, 103, 0.82) 0%, #29003c 100%),
+    url(../../public/img/background-highlights-summit.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  padding: 134px 100px;
+  padding-bottom: 84px;
+  position: relative;
+  overflow: hidden;
+}
+
+.container-agenda-page .content {
+  text-align: center;
+}
+
+.container-agenda-page .content .container-title-year {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 13px;
+  margin-top: 20px;
+}
+
+.container-agenda-page .content .title {
+  color: #fff;
+  text-align: center;
+  font-family: "Plus Jakarta Sans";
+  font-size: 70px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: normal;
+}
+
+.container-agenda-page .content .text {
+  color: #fff;
+  text-align: center;
+  font-family: "Plus Jakarta Sans";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 25px;
+  opacity: 0.7;
+}
+
+.container-agenda-page .content .text-p {
+  color: rgba(255, 255, 255, 0.7);
+  font-family: "Plus Jakarta Sans";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  margin-top: 51px;
+}
+
+.container-agenda-page .content .text-p span {
+  color: #fff;
+  text-align: center;
+  font-family: "Plus Jakarta Sans";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.container-two-agenda-page {
+  background: #29023d;
+  background: linear-gradient(179deg, #29023d 3.72%, #1c003a 99.54%);
+  position: relative;
+  overflow: hidden;
+}
+
+.container-agenda-page .content-section-one {
+  max-width: 1245px;
+  margin: 111px auto 0;
+  flex-shrink: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(111, 0, 176, 0.32) 0%,
+    rgba(18, 38, 68, 0.6) 100%
+  );
+  padding: 32px 40px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.container-agenda-page .content-section-one .text-summit {
+  color: #fd2284;
+  font-family: "Plus Jakarta Sans";
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 150%;
+  letter-spacing: 0.8px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.container-agenda-page .content-section-one .subtitle {
+  color: #fff;
+  font-family: "Plus Jakarta Sans";
+  font-size: 48px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 120%;
+  letter-spacing: 0.96px;
+  max-width: 305px;
+}
+
+.container-agenda-page .content-section-one .paraf {
+  color: rgba(255, 255, 255, 0.64);
+  font-family: "Plus Jakarta Sans";
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 150%;
+  letter-spacing: -0.8px;
+  width: 540px;
+}
+
+.container-two-agenda-page .content-section-schedule {
+  min-height: 700px;
+  padding-top: 0;
+  position: relative;
+  max-width: 1245px;
+  margin: 0 auto;
+}
+
+.container-two-agenda-page .content-section-schedule .container-schedule {
+  display: flex;
+  justify-content: space-around;
+}
+
+.container-two-agenda-page
+  .content-section-schedule
+  .container-schedule
+  .content-left
+  .firt-text {
+  min-width: 330px;
+  color: #fd2284;
+  font-family: "Plus Jakarta Sans";
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 150%;
+  letter-spacing: 0.8px;
+  margin-bottom: 16px;
+}
+
+.container-two-agenda-page
+  .content-section-schedule
+  .container-schedule
+  .content-left
+  .subtitle {
+  color: #fff;
+  font-family: "Plus Jakarta Sans";
+  font-size: 48px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 120%;
+  letter-spacing: 0.96px;
+  max-width: 330px;
+  margin-bottom: 16px;
+}
+
+.container-two-agenda-page
+  .content-section-schedule
+  .container-schedule
+  .content-left
+  .second-text {
+  color: rgba(255, 255, 255, 0.64);
+  font-family: "Plus Jakarta Sans";
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 150%;
+  max-width: 320px;
+  margin-bottom: 64px;
+}
+
+.tab-container .day {
+  font-family: "Plus Jakarta Sans";
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 150%;
+  margin-bottom: 8px;
+  padding: 0 53px;
+}
+.tab-container .container-date {
+  margin-bottom: 20px;
+}
+
+.tab-container .container-date .p-date {
+  font-family: "Plus Jakarta Sans";
+  font-size: 32px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%;
+}
+
+.tab-container .container-date .p-date span {
+  font-family: "Plus Jakarta Sans";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 150%;
+}
+
+.dot-custom {
+  color: #fff;
+  text-align: center;
+  font-family: "Plus Jakarta Sans";
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%;
+  min-width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: linear-gradient(277deg, #6f00b0 6.75%, #a1094a 95.73%);
+}
+
+.date-custom {
+  color: rgba(255, 255, 255, 0.64);
+  font-family: "Plus Jakarta Sans";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  width: max-content;
+}
+
+.content-custom {
+  margin-left: 44px;
+  width: 485px;
+}
+
+.content-custom .title-custom {
+  color: #fff;
+  font-family: "Plus Jakarta Sans";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 150%;
+  margin-bottom: 11px;
+}
+
+.content-custom .text-custom {
+  color: rgba(255, 255, 255, 0.6);
+  font-family: "Plus Jakarta Sans";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 150%;
+}
+
+.container-agenda-page .content-section-one .meliuk-color-1 {
+  position: absolute;
+  background-image: url(../../public/img/Meliuk-liuk-color-summit.svg);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100%;
+  width: 328px;
+  height: 178px;
+  top: -77px;
+  left: -150px;
+  text-align: right;
+}
+
+.container-agenda-page .content-section-one .meliuk-color-2 {
+  position: absolute;
+  background-image: url(../../public/img/Meliuk-liuk-color-summit.svg);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100%;
+  width: 328px;
+  height: 178px;
+  bottom: -102px;
+  right: -190px;
+  text-align: right;
+  transform: rotateZ(180deg);
+}
+
+.container-agenda-page .round-tube-1 {
+  position: absolute;
+  background-image: url(../../public/img/Round-tube-summit-1.svg);
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 360px;
+  height: 244px;
+  top: 100px;
+  left: -60px;
+}
+
+.container-agenda-page .round-tube-2 {
+  position: absolute;
+  background-image: url(../../public/img/Round-tube-summit-2.svg);
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 454px;
+  width: 303px;
+  top: 10px;
+  right: 0px;
+}
+
+.container-two-agenda-page .content-section-schedule .meliuk-color-1 {
+  position: absolute;
+  background-image: url(../../public/img/Meliuk-liuk-color-summit.svg);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100%;
+  width: 196px;
+  height: 106px;
+  bottom: 60px;
+  left: -40px;
+  text-align: right;
+}
+
+@media (max-width: 1024px) {
+  .container-agenda-page .content-section-one {
+    max-width: 100%;
+    margin: 80px auto 0;
+    padding: 28px 36px 40px;
+    gap: 15px;
+  }
+
+  .container-agenda-page .content-section-one .content {
+    width: 100%;
+    text-align: left;
+  }
+
+  .container-agenda-page .content-section-one .text-summit {
+    font-size: 16px;
+  }
+
+  .container-agenda-page .content-section-one .subtitle {
+    font-size: 38px;
+    max-width: 100%;
+  }
+
+  .container-agenda-page .content-section-one .paraf {
+    font-size: 15px;
+    max-width: 100%;
+  }
+
+  .container-two-agenda-page .content-section-schedule {
+    padding: 0;
+  }
+
+  .container-two-agenda-page .content-section-schedule .container-schedule {
+    flex-direction: column;
+    max-width: 100vw;
+    padding: 31px 34px;
+    overflow: auto;
+    gap: 66px;
+  }
+
+  .container-two-agenda-page
+    .content-section-schedule
+    .container-schedule
+    .content-left
+    .firt-text {
+    font-size: 18px;
+  }
+
+  .container-two-agenda-page
+    .content-section-schedule
+    .container-schedule
+    .content-left
+    .subtitle {
+    font-size: 43px;
+    line-height: normal;
+    max-width: 100vw;
+  }
+
+  .container-two-agenda-page
+    .content-section-schedule
+    .container-schedule
+    .content-left
+    .second-text {
+    max-width: 100vw;
+    font-size: 17px;
+  }
+
+  /* tabs custom */
+  .tab-container .day {
+    font-size: 16px;
+  }
+  .tab-container .container-date {
+    margin-bottom: 10px;
+  }
+
+  .tab-container .container-date .p-date {
+    font-size: 28px;
+  }
+
+  .tab-container .container-date .p-date span {
+    font-size: 15px;
+  }
+
+  .dot-custom {
+    font-size: 11px;
+    min-width: 22px;
+    height: 22px;
+  }
+
+  .date-custom {
+    font-size: 14px;
+  }
+
+  .content-custom {
+    margin-left: 13px;
+    width: 385px;
+  }
+
+  .content-custom .title-custom {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  .content-custom .text-custom {
+    font-size: 15px;
+  }
+
+  .container-agenda-page .content-section-one .meliuk-color-1 {
+    width: 263px;
+    height: 163px;
+    top: -77px;
+    left: -150px;
+    background-size: contain;
+  }
+
+  .container-agenda-page .content-section-one .meliuk-color-2 {
+    width: 288px;
+    height: 145px;
+    bottom: -64px;
+    right: -161px;
+    background-size: contain;
+  }
+
+  .container-agenda-page .round-tube-1 {
+    width: 332px;
+    height: 254px;
+    top: 100px;
+    left: -60px;
+    background-size: contain;
+  }
+
+  .container-agenda-page .round-tube-2 {
+    height: 389px;
+    width: 215px;
+    top: 0px;
+    right: 0px;
+    background-size: contain;
+  }
+}
+
+@media (max-width: 768px) {
+  .container-agenda-page {
+    padding: 110px 30px 50px;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .container-agenda-page .content .container-title-year {
+    gap: 10;
+    margin-top: 10px;
+  }
+
+  .container-agenda-page .content .title {
+    font-size: 58px;
+  }
+
+  .container-agenda-page .content .text {
+    font-size: 16px;
+  }
+
+  .container-agenda-page .content .text-p {
+    font-size: 16px;
+  }
+
+  .container-agenda-page .content .text-p span {
+    font-size: 16px;
+  }
+
+  .container-agenda-page .content-section-one {
+    max-width: 100%;
+    margin: 80px auto 0;
+    padding: 28px 36px 40px;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .container-agenda-page .content-section-one .content {
+    width: 100%;
+    text-align: left;
+  }
+
+  .container-agenda-page .content-section-one .text-summit {
+    font-size: 16px;
+  }
+
+  .container-agenda-page .content-section-one .subtitle {
+    font-size: 38px;
+    max-width: 100%;
+  }
+
+  .container-agenda-page .content-section-one .paraf {
+    font-size: 15px;
+    max-width: 100%;
+  }
+
+  .container-two-agenda-page .content-section-schedule {
+    padding: 0;
+  }
+
+  .container-two-agenda-page .content-section-schedule .container-schedule {
+    flex-direction: column;
+    max-width: 100vw;
+    padding: 31px 34px;
+    overflow: auto;
+  }
+
+  .container-two-agenda-page
+    .content-section-schedule
+    .container-schedule
+    .content-left
+    .firt-text {
+    font-size: 18px;
+  }
+
+  .container-two-agenda-page
+    .content-section-schedule
+    .container-schedule
+    .content-left
+    .subtitle {
+    font-size: 43px;
+    line-height: normal;
+    max-width: 100vw;
+  }
+
+  .container-two-agenda-page
+    .content-section-schedule
+    .container-schedule
+    .content-left
+    .second-text {
+    max-width: 100vw;
+    font-size: 17px;
+  }
+
+  /* tabs custom */
+  .tab-container .day {
+    font-size: 16px;
+  }
+  .tab-container .container-date {
+    margin-bottom: 10px;
+  }
+
+  .tab-container .container-date .p-date {
+    font-size: 28px;
+  }
+
+  .tab-container .container-date .p-date span {
+    font-size: 15px;
+  }
+
+  .dot-custom {
+    font-size: 11px;
+    min-width: 22px;
+    height: 22px;
+  }
+
+  .date-custom {
+    font-size: 14px;
+  }
+
+  .content-custom {
+    margin-left: 13px;
+    width: 385px;
+  }
+
+  .content-custom .title-custom {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  .content-custom .text-custom {
+    font-size: 15px;
+  }
+
+  .container-agenda-page .content-section-one .meliuk-color-1 {
+    width: 348px;
+    height: 146px;
+    top: -57px;
+    left: -179px;
+    background-size: contain;
+  }
+
+  .container-agenda-page .content-section-one .meliuk-color-2 {
+    width: 305px;
+    height: 149px;
+    bottom: -74px;
+    right: -176px;
+    background-size: contain;
+  }
+
+  .container-agenda-page .round-tube-1 {
+    width: 332px;
+    height: 254px;
+    top: 100px;
+    left: -60px;
+    background-size: contain;
+  }
+
+  .container-agenda-page .round-tube-2 {
+    height: 389px;
+    width: 215px;
+    top: 0px;
+    right: 0px;
+    background-size: contain;
+  }
+}
+
+@media (max-width: 620px) {
+  .container-agenda-page .content-section-one .meliuk-color-1 {
+    width: 311px;
+    height: 129px;
+    top: -48px;
+    left: -179px;
+    background-size: contain;
+  }
+
+  .container-agenda-page .content-section-one .meliuk-color-2 {
+    width: 292px;
+    height: 115px;
+    bottom: -63px;
+    right: -175px;
+    background-size: contain;
+  }
+
+  .container-agenda-page .round-tube-1 {
+    width: 292px;
+    height: 207px;
+    top: 100px;
+    left: -60px;
+    background-size: contain;
+  }
+
+  .container-agenda-page .round-tube-2 {
+    height: 347px;
+    width: 198px;
+    top: 10px;
+    right: 0px;
+    background-size: contain;
+  }
+}
+
+@media (max-width: 425px) {
+  .container-agenda-page {
+    padding: 100px 30px 50px;
+    max-width: 100%;
+  }
+
+  .container-agenda-page .content .title {
+    font-size: 50px;
+  }
+
+  .container-agenda-page .content .text {
+    font-size: 14px;
+    line-height: normal;
+  }
+
+  .container-agenda-page .content .text-p {
+    font-size: 14px;
+    margin-top: 20px;
+  }
+
+  .container-agenda-page .content .text-p span {
+    font-size: 14px;
+  }
+
+  .container-agenda-page .content-section-one {
+    max-width: 100%;
+    margin: 80px auto 0;
+    padding: 28px 36px 40px;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .container-agenda-page .content-section-one .text-summit {
+    font-size: 16px;
+  }
+
+  .container-agenda-page .content-section-one .subtitle {
+    font-size: 38px;
+    max-width: 90%;
+  }
+
+  .container-agenda-page .content-section-one .paraf {
+    font-size: 15px;
+    max-width: 100%;
+  }
+
+  .container-two-agenda-page .content-section-schedule {
+    padding: 0;
+  }
+
+  .container-two-agenda-page .content-section-schedule .container-schedule {
+    flex-direction: column;
+    max-width: 100vw;
+    padding: 30px 15px;
+    overflow: auto;
+  }
+
+  .container-two-agenda-page
+    .content-section-schedule
+    .container-schedule
+    .content-left
+    .firt-text {
+    font-size: 16px;
+  }
+
+  .container-two-agenda-page
+    .content-section-schedule
+    .container-schedule
+    .content-left
+    .subtitle {
+    font-size: 38px;
+    line-height: normal;
+    max-width: 100vw;
+  }
+
+  .container-two-agenda-page
+    .content-section-schedule
+    .container-schedule
+    .content-left
+    .second-text {
+    max-width: 100vw;
+    font-size: 15px;
+  }
+
+  /* tabs custom */
+  .tab-container .day {
+    font-size: 13px;
+    line-height: 130%;
+    margin-bottom: 3px;
+  }
+  .tab-container .container-date {
+    margin-bottom: 0px;
+  }
+
+  .tab-container .container-date .p-date {
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 150%;
+  }
+
+  .tab-container .container-date .p-date span {
+    font-size: 14px;
+  }
+
+  .dot-custom {
+    font-size: 10px;
+    line-height: 130%;
+    min-width: 20px;
+    height: 20px;
+  }
+
+  .date-custom {
+    font-size: 13px;
+    line-height: 130%;
+  }
+
+  .content-custom {
+    margin-left: 8px;
+    width: 275px;
+  }
+
+  .content-custom .title-custom {
+    font-size: 15px;
+    line-height: 130%;
+    margin-bottom: 8px;
+  }
+
+  .content-custom .text-custom {
+    font-size: 14px;
+    line-height: 130%;
+  }
+
+  .container-agenda-page .content-section-one .meliuk-color-1 {
+    width: 311px;
+    height: 129px;
+    top: -48px;
+    left: -179px;
+    background-size: contain;
+  }
+
+  .container-agenda-page .content-section-one .meliuk-color-2 {
+    width: 292px;
+    height: 115px;
+    bottom: -63px;
+    right: -175px;
+    background-size: contain;
+  }
+
+  .container-agenda-page .round-tube-1 {
+    width: 269px;
+    height: 176px;
+    top: 100px;
+    left: -60px;
+    background-size: contain;
+  }
+
+  .container-agenda-page .round-tube-2 {
+    height: 305px;
+    width: 152px;
+    top: 10px;
+    right: 0px;
+    background-size: contain;
+  }
+}

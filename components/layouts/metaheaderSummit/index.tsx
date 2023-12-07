@@ -1,0 +1,61 @@
+import Head from 'next/head';
+import LandingHeader from '../../containers/headerSummit';
+import LandingFooter from '../../containers/footerSummit'
+import SideChangeText from '../SideChangeText';
+import { NextPage } from 'next';
+import Script from 'next/script';
+
+interface Props {
+  children?: any,
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+// const origin = (typeof window === 'undefined') ? '' : window.location.origin;
+
+const Layout: NextPage<Props> = ({ children, title, description, image }) => {
+
+  return (
+      <>
+        <Head>
+
+            <title>{`Hacking HR | ${ title }` || 'Hacking HR'}</title>
+            {/* <meta name="description" content={ description || 'We are a community of business and HR leaders, HR practitioners, technologists, entrepreneurs, consultants.' } /> */}
+
+            {/*<!-- Google / Search Engine Tags -->*/}
+            {/* <meta itemProp="name" content={`Hacking HR | ${ title }` || 'Hacking HR'} /> */}
+            {/* <meta itemProp="description" content={description || 'We are a community of business and HR leaders, HR practitioners, technologists, entrepreneurs, consultants.'} /> */}
+            {/* <meta itemProp="image" content={image || ''} /> */}
+
+             {/*<!-- Facebook Meta Tags -->*/}
+            {/* <meta property="og:title" content={`Hacking HR | ${ title }` || 'Hacking HR'} /> */}
+            {/* <meta property="og:description" content={description || 'We are a community of business and HR leaders, HR practitioners, technologists, entrepreneurs, consultants.'} /> */}
+            {/* <meta property="og:image" content={image || ''} /> */}
+            {/* <meta property="og:url" content={`Hacking HR | ${ title }` || 'Hacking HR'} /> */}
+            {/* <meta property="og:type" content="website" /> */}
+
+            {/* <meta property="twitter:title" content={`Hacking HR | ${ title }` || 'Hacking HR'} /> */}
+            {/* <meta property="twitter:description" content={description || 'We are a community of business and HR leaders, HR practitioners, technologists, entrepreneurs, consultants.'} /> */}
+            {/* <meta property="twitter:image" content={image || ''} /> */}
+            {/* <meta property="twitter:card" content="summary_large_image" /> */}
+
+             {/*<!-- Twitter Meta Tags -->*/}
+            {/* <meta name="twitter:title" content={`Hacking HR | ${ title }` || 'Hacking HR'} /> */}
+            {/* <meta name="twitter:description" content={description || 'We are a community of business and HR leaders, HR practitioners, technologists, entrepreneurs, consultants.'} /> */}
+            {/* <meta name="twitter:image" content={image || ''} /> */}
+            {/* <meta name="twitter:card" content="summary_large_image" /> */}
+        </Head>
+        {/* <SideChangeText> */}
+          <main>
+            <LandingHeader/>
+            {children}
+            <LandingFooter/>
+          </main> 
+        {/* </SideChangeText> */}
+        {/* <Script type="text/javascript" src="https://app.secureprivacy.ai/script/6514478c2b1db07cf53dc7d0.js"/> */}
+      </>
+  )
+};
+
+export default Layout

@@ -1,0 +1,555 @@
+.modal-speaker {
+  width: 700px !important;
+  height: auto;
+  flex-shrink: 0;
+  border-radius: 8.788px;
+  background: linear-gradient(180deg, #5b26e1 0%, #45009d 100%);
+  box-shadow: 0px 35.15px 52.725px 0px rgba(28, 40, 44, 0.2);
+  position: relative;
+  margin-top: 100px !important;
+  /* background-image: url(../../../public/img/img-linkedin-speaker-summit.svg); */
+}
+
+.icon-close {
+  width: 35px;
+  height: 35px;
+}
+
+.modal-speaker .background {
+  background-image: url(../../../public/img/img-linkedin-speaker-summit.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  position: absolute;
+  width: 117px;
+  height: 117px;
+  top: 70px;
+  right: 70px;
+}
+
+.modal-speaker .container {
+  margin: 27px 28px 15px 29px;
+}
+
+.modal-speaker .container .part-top {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-bottom: 10px;
+}
+
+.modal-speaker .container .part-top .image-profile {
+  border-radius: 50%;
+  width: 105px;
+  height: 105px;
+}
+
+.modal-speaker .container .part-top .text-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-speaker .container .part-top .text-right .name {
+  color: #fff;
+  font-feature-settings: "clig" off, "liga" off;
+  font-family: Inter;
+  font-size: 28.12px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: -0.879px;
+}
+
+.modal-speaker .container .part-top .text-right .profession {
+  color: rgba(255, 255, 255, 0.8);
+  font-family: Inter;
+  font-size: 24.605px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+  letter-spacing: -0.879px;
+}
+
+.modal-speaker .container .part-bottom .link {
+  color: rgba(255, 255, 255, 0.8);
+  font-family: "Plus Jakarta Sans";
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 70.3px;
+  letter-spacing: -0.879px;
+  margin-bottom: -8px;
+}
+.modal-speaker .container .part-bottom .link p {
+  display: inline-block;
+}
+
+.modal-speaker .container .part-bottom .link p:nth-child(1) {
+  color: #fff;
+  font-family: "Plus Jakarta Sans";
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 70.3px; /* 351.5% */
+  letter-spacing: -0.879px;
+}
+
+.modal-speaker .container .part-bottom .biography {
+  color: rgba(255, 255, 255, 0.8);
+  font-family: "Plus Jakarta Sans";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 24px; /* 133.333% */
+  letter-spacing: -0.879px;
+}
+
+.modal-speaker .container .part-bottom .biography p:nth-child(1) {
+  color: #fff;
+  font-family: "Plus Jakarta Sans";
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  /* line-height: 70.3px;  */
+  margin-bottom: 10px;
+
+  letter-spacing: -0.879px;
+}
+
+/* .ant-modal-content {
+  background-color: red !important;
+} */
+
+@media (max-width: 768px) {
+  .modal-speaker {
+    height: max-content;
+  }
+}
+
+@media (max-width: 426px) {
+  .modal-speaker {
+    width: 90%;
+    height: max-content;
+    margin-top: 50px !important;
+  }
+
+  .icon-close {
+    width: 30px;
+    height: 30px;
+  }
+
+  .modal-speaker .background {
+    width: 70px;
+    height: 70px;
+    top: 60px;
+    right: 40px;
+  }
+
+  .modal-speaker .container {
+    margin: 0px;
+  }
+
+  .modal-speaker .container .part-top {
+    margin: 0;
+    gap: 15px;
+  }
+
+  .modal-speaker .container .part-top .image-profile {
+    width: 80px;
+    height: 80px;
+  }
+
+  .modal-speaker .container .part-top .text-right {
+    gap: 5px;
+  }
+
+  .modal-speaker .container .part-top .text-right .name {
+    font-size: 20px;
+  }
+  .modal-speaker .container .part-top .text-right .profession {
+    font-size: 16px;
+  }
+
+  .modal-speaker .container .part-bottom .link,
+  .modal-speaker .container .part-bottom .link p:nth-child(1) {
+    font-size: 17px;
+  }
+
+  .modal-speaker .container .part-bottom .biography,
+  .modal-speaker .container .part-bottom .biography p:nth-child(1) {
+    font-size: 17px;
+  }
+}
+
+.modal-speaker .title-date {
+  padding: 0px;
+  padding-top: 30px;
+  padding-left: 0px;
+  transform: translateX(50px) translateY(18px);
+  width: 96%;
+  font-size: 28px;
+  margin: 0px;
+  font-weight: bold;
+  position: relative;
+  color: white;
+}
+.modal-speaker .title-date .container-arrow-title {
+  position: absolute;
+  width: 34px;
+  height: 100%;
+  top: 28px;
+  left: -35px;
+  perspective: 200;
+}
+.modal-speaker .title-date .container-arrow-title .arrow-title {
+  width: 22px;
+  height: 34px;
+  top: 20px;
+  left: -38px;
+  transform: rotateZ(0deg) rotateY(0deg);
+  transition: all 0.5s ease-in-out;
+}
+.modal-speaker .title-date .container-arrow-title .arrow-title-change {
+  width: 22px;
+  height: 34px;
+  top: 20px;
+  left: -38px;
+  transform: rotateZ(-90deg) rotateY(180deg);
+  transition: all 0.5s ease-in-out;
+}
+@media (max-width: 550px) {
+  .modal-speaker .title-date {
+    transform: translateX(10px) translateY(18px);
+  }
+}
+@media (max-width: 450px) {
+  .modal-speaker .title-date {
+    transform: translateX(50px) translateY(18px);
+    font-size: 20px;
+
+  }
+}
+.modal-speaker .data-height {
+  position: relative;
+  /* top: 0px; */
+  overflow: hidden;
+  top: 35px;
+  width: calc(100% - 50px);
+  transition: all 0.5s ease-in-out;
+  left: 50px;
+}
+.modal-speaker .space-around {
+  width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.modal-speaker-calendar {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 1rem;
+}
+.modal-speaker h1 {
+  text-align: center;
+  margin-bottom: 2rem !important;
+}
+.modal-speaker h5 {
+  margin-bottom: 2rem !important;
+}
+.modal-speaker .event-date,
+.modal-speaker .event-type {
+  margin-bottom: 20px !important;
+}
+.modal-speaker .event-card-topic-title {
+  margin-bottom: 0rem !important;
+  font-weight: bold !important;
+  margin-bottom: 2px !important;
+}
+.modal-speaker .event-card-topic-title span {
+  font-weight: 500 !important;
+  margin-left: 5px !important;
+}
+.modal-speaker .event-types-container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.modal-speaker .event-types-container h5 {
+  margin-right: 5px !important;
+}
+.modal-speaker .event-types-container .event-types-title {
+  font-weight: 500 !important;
+}
+.modal-speaker .event-topics {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 44px;
+}
+.modal-speaker .event-topics .specialty-item {
+  margin: 0 20px 1rem 0;
+}
+@media (max-width: 1024px) {
+  .modal-speaker {
+    width: calc(100% - 4rem);
+    margin: 0 2rem;
+  }
+}
+@media (max-width: 1024px) {
+  .modal-speaker {
+    width: 100%;
+    margin: 0;
+  }
+}
+.public-event-page-description-tabs {
+  width: 1158px;
+  margin: 0 auto;
+  padding: 15px 0rem 75px;
+}
+@media (max-width: 1024px) {
+  .public-event-page-description-tabs {
+    width: calc(100% - 4rem);
+  }
+}
+@media (max-width: 1024px) {
+  .public-event-page-description-tabs {
+    width: 100%;
+  }
+}
+.public-event-page-description {
+  width: 1158px;
+  margin: 0 auto;
+  box-shadow: 4px 0px 14px #37215714;
+  border-radius: 8px;
+  padding: 60px 2rem 120px;
+  margin-top: 1rem;
+}
+.public-event-page-description .event-description {
+  margin-top: 20px;
+}
+.public-event-page-description .event-description p {
+  width: 100% !important;
+  text-align: justify !important;
+}
+.public-event-page-description .event-title {
+  margin-bottom: 40px !important;
+  text-align: center;
+}
+@media (max-width: 1024px) {
+  .public-event-page-description {
+    width: calc(100% - 4rem);
+  }
+}
+@media (max-width: 1024px) {
+  .public-event-page-description {
+    width: 100%;
+  }
+}
+.public-event-page .public-event-page-instructors .event-peoples {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.public-event-page .public-event-page-instructors .event-peoples .event-instructor-name {
+  text-align: center;
+}
+.public-event-page-instructors {
+  width: 1158px;
+  margin: 0 auto;
+  box-shadow: 4px 0px 14px #37215714;
+  border-radius: 8px;
+  padding: 60px 2rem 120px;
+  margin-top: 1rem;
+}
+.public-event-page-instructors .event-people {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.public-event-page-instructors .event-people .event-instructor-name {
+  text-align: center;
+}
+.public-event-page-instructors .event-title {
+  margin-bottom: 40px !important;
+  text-align: center;
+}
+@media (min-width: 640px) {
+  .public-event-page-instructors .event-title {
+    margin-bottom: 1rem !important;
+  }
+  .public-event-page-instructors .event-people {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 768px) {
+  .public-event-page-instructors {
+    width: 100%;
+  }
+}
+@media (min-width: 768px) {
+  .public-event-page-instructors .event-people {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .public-event-page-instructors .event-title {
+    margin-bottom: 24px !important;
+  }
+  .public-event-page-instructors .event-people {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1536px) {
+  .public-event-page-instructors .event-people {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1024px) {
+  .public-event-page-instructors {
+    width: calc(100% - 4rem);
+  }
+}
+@media (max-width: 1024px) {
+  .public-event-page-instructors {
+    width: 100%;
+  }
+}
+@media (max-width: 1024px) {
+  .public-event-page {
+    padding-bottom: 0;
+  }
+}
+.modal-container-login {
+  width: 50% !important;
+  height: calc(100vh) !important;
+  padding: 20px;
+  top: 0px !important;
+}
+.modal-container-login .ant-modal-content {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+.modal-container-login .ant-modal-content .ant-modal-close {
+  display: none;
+}
+.modal-container-login .ant-modal-content .login-page {
+  background: transparent;
+}
+@media (max-width: 1024px) {
+  .modal-container-login {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+  .modal-container-login .ant-modal-body {
+    padding: 0 !important;
+  }
+}
+@media (max-width: 1023.98px) {
+  .modal-speaker .container-collapse-title {
+    height: auto;
+    clip-path: polygon(-15% 0%, 115% 0%, 115% 100%, -15% 100%);
+    width: 100%;
+    transition: all 0.5s ease-in-out;
+  }
+  .modal-speaker .container-collapse-title-change {
+    height: auto;
+    clip-path: polygon(-15% 0%, 115% 0%, 115% 0%, -15% 0%);
+    width: 100%;
+    transition: all 0.5s ease-in-out;
+  }
+  .modal-speaker .ajust-contain {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .modal-speaker .title-date {
+    padding: 0px;
+    padding-top: 30px;
+    padding-left: 0px;
+    transform: translateX(50px) translateY(18px);
+    width: 96%;
+    font-size: 28px;
+    margin: 0px;
+    font-weight: bold;
+    position: relative;
+  }
+  .modal-speaker .title-date .container-arrow-title {
+    position: absolute;
+    width: 34px;
+    height: 100%;
+    top: 28px;
+    left: -65px;
+    perspective: 200;
+  }
+  .modal-speaker .title-date .container-arrow-title .arrow-title {
+    width: 22px;
+    height: 34px;
+    top: 20px;
+    left: -58px;
+    transform: rotateZ(0deg) rotateY(0deg);
+    transition: all 0.5s ease-in-out;
+  }
+  .modal-speaker .title-date .container-arrow-title .arrow-title-change {
+    width: 22px;
+    height: 34px;
+    top: 20px;
+    left: -58px;
+    transform: rotateZ(-90deg) rotateY(180deg);
+    transition: all 0.5s ease-in-out;
+  }
+  .modal-speaker .data-height {
+    position: relative;
+    top: 0px;
+    width: calc(100%);
+    transition: all 0.5s ease-in-out;
+    left: 0px;
+  }
+  .modal-speaker .space-around {
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+}
+@media (max-width: 1023.98px) and (max-width: 550px) {
+  .modal-speaker .title-date {
+    transform: translateX(10px) translateY(18px);
+  }
+}
+@media (max-width: 1023.98px) and (max-width: 450px) {
+  .modal-speaker .title-date {
+    transform: translateX(50px) translateY(18px);
+  }
+}
+
+.modal-speaker .title-agenda {
+  color:white;
+  font-size: 29px;
+  font-weight: 600;
+  padding: 20px 20px 0px;
+  margin-bottom: -20px;
+}
+
+@media (max-width: 620px) {
+  .modal-speaker .title-date {
+    font-size: 26px;
+  }
+
+  .modal-speaker .title-agenda{
+    font-size: 27px;
+  }
+}
+
+@media (max-width: 450px) {
+  .modal-speaker .title-date {
+    font-size: 23px;
+  }
+
+  .modal-speaker .title-agenda{
+    font-size: 25px;
+  }
+}

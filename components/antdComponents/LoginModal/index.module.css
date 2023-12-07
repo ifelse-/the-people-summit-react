@@ -1,0 +1,11 @@
+.modal-login iframe {
+    border: none;
+}
+
+.modal-login div:nth-child(2){
+    background-color: transparent;
+    padding: 0px;
+    box-shadow: none;
+    border-radius: 7.5px;
+    overflow: hidden;
+}

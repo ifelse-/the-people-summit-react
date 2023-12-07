@@ -1,0 +1,570 @@
+.container-sponsors-page {
+  height: max-content;
+  background: linear-gradient(
+      180deg,
+      rgba(28, 3, 103, 0.83) -31.57%,
+      #26003a 68.43%
+    ),
+    url(../../public/img/background-sponsors-summit.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  padding: 134px 100px;
+  position: relative;
+  min-height: 768px;
+  overflow: hidden;
+}
+
+.container-sponsors-page .content {
+  text-align: center;
+}
+
+.container-sponsors-page .content .container-title-year {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 13px;
+  margin-top: 20px;
+}
+
+.container-sponsors-page .content .title {
+  color: #fff;
+  text-align: center;
+  font-family: "Plus Jakarta Sans";
+  font-size: 70px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: normal;
+}
+
+.container-sponsors-page .content .text {
+  color: #fff;
+  text-align: center;
+  font-family: "Plus Jakarta Sans";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 25px;
+  opacity: 0.7;
+  max-width: 618px;
+  margin: 0 auto;
+}
+
+.container-sponsors-page .content .text-p {
+  color: rgba(255, 255, 255, 0.7);
+  font-family: "Plus Jakarta Sans";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  margin-top: 51px;
+}
+
+.container-sponsors-page .content .text-p span {
+  color: #fff;
+  text-align: center;
+  font-family: "Plus Jakarta Sans";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.container-two-sponsors-page {
+  width: 100%;
+  text-align: center;
+  min-height: 605px;
+  background: linear-gradient(180deg, #250136 0%, #250136 0.01%, #1c003a 100%);
+}
+
+.container-two-sponsors-page .content-section-sponsors {
+  max-width: 95%;
+  margin: -300px auto 0;
+  background: linear-gradient(
+    180deg,
+    rgba(93, 39, 234, 0.8) 0%,
+    rgba(31, 0, 78, 0.8) 100%
+  );
+  width: 1245px;
+  height: 509px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  flex-direction: column;
+  padding: 79px;
+}
+
+.container-two-sponsors-page .content-section-sponsors .title {
+  color: #fff;
+  text-align: center;
+  font-family: "Plus Jakarta Sans";
+  font-size: 38px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 25px;
+  text-transform: uppercase;
+}
+
+.container-two-sponsors-page .content-section-sponsors .title span {
+  font-weight: 600;
+}
+
+.container-two-sponsors-page
+  .content-section-sponsors
+  .container-sponsors-imgs {
+  display: flex;
+  gap: 103px;
+  align-items: center;
+}
+
+.container-two-sponsors-page
+  .content-section-sponsors
+  .container-sponsors-imgs
+  .sponsor-1-img {
+  width: 241px;
+  height: auto;
+}
+
+.container-two-sponsors-page
+  .content-section-sponsors
+  .container-sponsors-imgs
+  .sponsor-2-img {
+  width: 115px;
+  height: auto;
+}
+
+.container-two-sponsors-page
+  .content-section-sponsors
+  .container-sponsors-imgs
+  .sponsor-3-img {
+  width: 347px;
+  height: auto;
+}
+
+.container-sponsors-page .content-section-sponsors .meliuk-color-1 {
+  position: absolute;
+  background-image: url(../../public/img/Meliuk-liuk-color-summit.svg);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100%;
+  width: 328px;
+  height: 178px;
+  top: -77px;
+  left: -150px;
+  text-align: right;
+}
+
+.container-sponsors-page .content-section-sponsors .meliuk-color-2 {
+  position: absolute;
+  background-image: url(../../public/img/Meliuk-liuk-color-summit.svg);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100%;
+  width: 328px;
+  height: 178px;
+  bottom: -102px;
+  right: -190px;
+  text-align: right;
+  transform: rotateZ(180deg);
+}
+
+.container-sponsors-page .round-tube-1 {
+  position: absolute;
+  background-image: url(../../public/img/Round-tube-summit-1.svg);
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 360px;
+  height: 244px;
+  top: 100px;
+  left: -60px;
+}
+
+.container-sponsors-page .round-tube-2 {
+  position: absolute;
+  background-image: url(../../public/img/Round-tube-summit-2.svg);
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 454px;
+  width: 303px;
+  top: 10px;
+  right: 0px;
+}
+
+.container-two-sponsors-page .meliuk-1 {
+  position: absolute;
+  background-image: url(../../public/img/Meliuk-liuk-summit.svg);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100%;
+  width: 250px;
+  height: 135px;
+  bottom: 0px;
+  left: -110px;
+  text-align: right;
+  transform: rotateZ(180deg);
+}
+
+@media (max-width: 1024px) {
+  .container-sponsors-page {
+    padding: 120px 30px 50px;
+    max-width: 100%;
+    min-height: 400px;
+  }
+
+  .container-sponsors-page .content .title {
+    font-size: 58px;
+  }
+
+  .container-sponsors-page .content .text {
+    font-size: 18px;
+    line-height: normal;
+  }
+
+  .container-sponsors-page .content .text-p {
+    font-size: 18px;
+    margin-top: 20px;
+  }
+
+  .container-sponsors-page .content .text-p span {
+    font-size: 18px;
+  }
+
+  .container-two-sponsors-page {
+    min-height: 400px;
+    padding-bottom: 100px;
+  }
+
+  .container-two-sponsors-page .content-section-sponsors {
+    width: 85%;
+    height: max-content;
+    margin: 0 auto;
+  }
+
+  .container-two-sponsors-page .content-section-sponsors .title {
+    font-size: 27px;
+    max-width: 100%;
+  }
+
+  .container-two-sponsors-page
+    .content-section-sponsors
+    .container-sponsors-imgs {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 35px;
+    margin: 55px 0 50px;
+  }
+
+  .container-two-sponsors-page
+    .content-section-sponsors
+    .container-sponsors-imgs
+    .sponsor-1-img {
+    width: 200px;
+    height: auto;
+  }
+
+  .container-two-sponsors-page
+    .content-section-sponsors
+    .container-sponsors-imgs
+    .sponsor-2-img {
+    width: 90px;
+    height: auto;
+  }
+
+  .container-two-sponsors-page
+    .content-section-sponsors
+    .container-sponsors-imgs
+    .sponsor-3-img {
+    width: 300px;
+    height: auto;
+  }
+
+  .container-sponsors-page .round-tube-1 {
+    width: 332px;
+    height: 254px;
+    top: 100px;
+    left: -60px;
+    background-size: contain;
+  }
+
+  .container-sponsors-page .round-tube-2 {
+    height: 389px;
+    width: 215px;
+    top: 0px;
+    right: 0px;
+    background-size: contain;
+  }
+}
+
+@media (max-width: 768px) {
+  .container-sponsors-page {
+    padding: 100px 30px 50px;
+    max-width: 100%;
+    min-height: 360px;
+  }
+
+  .container-sponsors-page .content .title {
+    font-size: 53px;
+  }
+
+  .container-sponsors-page .content .text {
+    font-size: 16px;
+    line-height: normal;
+  }
+
+  .container-sponsors-page .content .text-p {
+    font-size: 16px;
+    margin-top: 20px;
+  }
+
+  .container-sponsors-page .content .text-p span {
+    font-size: 16px;
+  }
+
+  .container-two-sponsors-page {
+    min-height: 375px;
+  }
+
+  .container-two-sponsors-page .content-section-sponsors {
+    width: 90%;
+    height: max-content;
+    margin: 0 auto;
+    padding: 30px 15px;
+  }
+
+  .container-two-sponsors-page .content-section-sponsors .title {
+    font-size: 20px;
+    max-width: 100%;
+  }
+
+  .container-two-sponsors-page
+    .content-section-sponsors
+    .container-sponsors-imgs {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0 30px;
+  }
+
+  .container-two-sponsors-page
+    .content-section-sponsors
+    .container-sponsors-imgs
+    .sponsor-1-img {
+    width: 150px;
+    height: auto;
+  }
+
+  .container-two-sponsors-page
+    .content-section-sponsors
+    .container-sponsors-imgs
+    .sponsor-2-img {
+    width: 60px;
+    height: auto;
+  }
+
+  .container-two-sponsors-page
+    .content-section-sponsors
+    .container-sponsors-imgs
+    .sponsor-3-img {
+    width: 247px;
+    height: auto;
+  }
+
+  .container-sponsors-page .round-tube-1 {
+    width: 332px;
+    height: 254px;
+    top: 100px;
+    left: -60px;
+    background-size: contain;
+  }
+
+  .container-sponsors-page .round-tube-2 {
+    height: 389px;
+    width: 215px;
+    top: 0px;
+    right: 0px;
+    background-size: contain;
+  }
+}
+
+@media (max-width: 620px) {
+  .container-sponsors-page {
+    padding: 100px 30px 50px;
+    max-width: 100%;
+    min-height: 360px;
+  }
+
+  .container-sponsors-page .content .title {
+    font-size: 53px;
+  }
+
+  .container-sponsors-page .content .text {
+    font-size: 16px;
+    line-height: normal;
+  }
+
+  .container-sponsors-page .content .text-p {
+    font-size: 16px;
+    margin-top: 20px;
+  }
+
+  .container-sponsors-page .content .text-p span {
+    font-size: 16px;
+  }
+
+  .container-two-sponsors-page {
+    min-height: 375px;
+  }
+
+  .container-two-sponsors-page .content-section-sponsors {
+    width: 90%;
+    height: max-content;
+    margin: 0 auto;
+    padding: 30px 15px;
+  }
+
+  .container-two-sponsors-page .content-section-sponsors .title {
+    font-size: 20px;
+    max-width: 100%;
+  }
+
+  .container-two-sponsors-page
+    .content-section-sponsors
+    .container-sponsors-imgs {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0 30px;
+  }
+
+  .container-two-sponsors-page
+    .content-section-sponsors
+    .container-sponsors-imgs
+    .sponsor-1-img {
+    width: 150px;
+    height: auto;
+  }
+
+  .container-two-sponsors-page
+    .content-section-sponsors
+    .container-sponsors-imgs
+    .sponsor-2-img {
+    width: 60px;
+    height: auto;
+  }
+
+  .container-two-sponsors-page
+    .content-section-sponsors
+    .container-sponsors-imgs
+    .sponsor-3-img {
+    width: 247px;
+    height: auto;
+  }
+
+  .container-sponsors-page .round-tube-1 {
+    width: 292px;
+    height: 207px;
+    top: 100px;
+    left: -60px;
+    background-size: contain;
+  }
+
+  .container-sponsors-page .round-tube-2 {
+    height: 347px;
+    width: 198px;
+    top: 10px;
+    right: 0px;
+    background-size: contain;
+  }
+}
+
+@media (max-width: 425px) {
+  .container-sponsors-page {
+    padding: 100px 30px 50px;
+    max-width: 100%;
+    min-height: 360px;
+  }
+
+  .container-sponsors-page .content .title {
+    font-size: 50px;
+  }
+
+  .container-sponsors-page .content .text {
+    font-size: 14px;
+    line-height: normal;
+  }
+
+  .container-sponsors-page .content .text-p {
+    font-size: 14px;
+    margin-top: 20px;
+  }
+
+  .container-sponsors-page .content .text-p span {
+    font-size: 14px;
+  }
+
+  .container-two-sponsors-page {
+    min-height: 375px;
+  }
+
+  .container-two-sponsors-page .content-section-sponsors {
+    width: 90%;
+    height: max-content;
+    margin: 0 auto;
+    padding: 30px 15px;
+  }
+
+  .container-two-sponsors-page .content-section-sponsors .title {
+    font-size: 18px;
+    max-width: 100%;
+  }
+
+  .container-two-sponsors-page
+    .content-section-sponsors
+    .container-sponsors-imgs {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0 30px;
+  }
+
+  .container-two-sponsors-page
+    .content-section-sponsors
+    .container-sponsors-imgs
+    .sponsor-1-img {
+    width: 150px;
+    height: auto;
+  }
+
+  .container-two-sponsors-page
+    .content-section-sponsors
+    .container-sponsors-imgs
+    .sponsor-2-img {
+    width: 60px;
+    height: auto;
+  }
+
+  .container-two-sponsors-page
+    .content-section-sponsors
+    .container-sponsors-imgs
+    .sponsor-3-img {
+    width: 247px;
+    height: auto;
+  }
+
+  .container-sponsors-page .round-tube-1 {
+    width: 269px;
+    height: 176px;
+    top: 100px;
+    left: -60px;
+    background-size: contain;
+  }
+
+  .container-sponsors-page .round-tube-2 {
+    height: 305px;
+    width: 152px;
+    top: 10px;
+    right: 0px;
+    background-size: contain;
+  }
+}

@@ -1,0 +1,69 @@
+/* @import "styles/main.scss";
+
+.no-items-card {
+  width: 100%;
+  height: auto;
+  background: red;
+  border: 1px solid red;
+  border-radius: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 20px;
+
+  &-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &-desc {
+    @include app-font(26px, 39px);
+    color: red;
+    margin-top: 1.5rem;
+    text-align: center;
+
+    @media (max-width: 767.98px) {
+      @include app-font(20px, 30px);
+    }
+  }
+} */
+
+.no-items-card {
+  width: 100%;
+  height: auto;
+  background: red;
+  border: 1px solid red;
+  border-radius: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 20px;
+}
+.no-items-card-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.no-items-card-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.no-items-card-desc {
+  color: red;
+  margin-top: 1.5rem;
+  text-align: center;
+}
