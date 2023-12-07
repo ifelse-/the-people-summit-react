@@ -55,13 +55,18 @@
 }
 
 .container-highlights-page .content .text-p span {
-  color: #fff;
+  color: #ffffffc2;
   text-align: center;
   font-family: "Plus Jakarta Sans";
   font-size: 18px;
   font-style: normal;
   font-weight: 600;
   line-height: normal;
+  cursor: pointer;
+}
+
+.container-highlights-page .content .text-p span:hover {
+  color: #fff;
 }
 
 .container-two-highlights-page {
