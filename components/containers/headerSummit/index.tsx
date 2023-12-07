@@ -8,7 +8,7 @@ import { Dropdown, MenuProps, Avatar } from "antd";
 
 import { Context } from "../../../context";
 
-import { INTERNAL_LINKS, CASE_PARRAF } from "../../../enum";
+import { INTERNAL_LINKS_SUMMIT, CASE_PARRAF } from "../../../enum";
 import { CustomButtonSummit } from "../../index";
 import IconMenu from "../../../public/img/icon-menu-outline.svg";
 import { CloseCircleFilled } from "@ant-design/icons";
@@ -68,41 +68,6 @@ const LandingHeader = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const items: MenuProps["items"] = [
-    {
-      key: "1",
-      label: (
-        <Link legacyBehavior href={`${INTERNAL_LINKS.COMMUNITY}#about`}>
-          {text[3]}
-        </Link>
-      ),
-    },
-    {
-      key: "2",
-      label: (
-        <Link legacyBehavior href={`${INTERNAL_LINKS.COMMUNITY}#howitworks`}>
-          {text[4]}
-        </Link>
-      ),
-    },
-    {
-      key: "3",
-      label: (
-        <Link legacyBehavior href={`${INTERNAL_LINKS.COMMUNITY}#community`}>
-          {text[5]}
-        </Link>
-      ),
-    },
-    {
-      key: "4",
-      label: (
-        <Link legacyBehavior href={`${INTERNAL_LINKS.COMMUNITY}#council`}>
-          {text[6]}
-        </Link>
-      ),
-    },
-  ];
-
   return (
     <>
       <div
@@ -116,7 +81,7 @@ const LandingHeader = () => {
         <div className={Style["container"]}>
           <div className={Style["public-header-left-conference"]}>
             <div className={Style["hr-logo"]}>
-              <Link href={`${INTERNAL_LINKS.HOME_SUMMIT}`} passHref>
+              <Link href={`${INTERNAL_LINKS_SUMMIT.HOME_SUMMIT}`} passHref>
                 <Image
                   src={LogoSidebar}
                   width={227}
@@ -137,10 +102,10 @@ const LandingHeader = () => {
           </label>
           <div className={Style["public-header-right"]}>
             <div className={Style["public-conference-links"]}>
-              <Link legacyBehavior href={INTERNAL_LINKS.HOME_SUMMIT}>
+              <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT.HOME_SUMMIT}>
                 <a
                   className={`${Style["description-header"]} ${
-                    pathname === INTERNAL_LINKS.HOME_SUMMIT // cambiar por el path correcto  ej: INTERNAL_LINKS.LANDING_PAGUE
+                    pathname === INTERNAL_LINKS_SUMMIT.HOME_SUMMIT // cambiar por el path correcto  ej: INTERNAL_LINKS_SUMMIT.LANDING_PAGUE
                       ? Style["nav-link-active"]
                       : ""
                   }`}
@@ -150,10 +115,13 @@ const LandingHeader = () => {
               </Link>
             </div>
             <div className={Style["public-conference-links"]}>
-              <Link legacyBehavior href={`${INTERNAL_LINKS.HIGHLIGHTS_SUMMIT}`}>
+              <Link
+                legacyBehavior
+                href={`${INTERNAL_LINKS_SUMMIT.HIGHLIGHTS_SUMMIT}`}
+              >
                 <a
                   className={`${Style["description-header"]} ${
-                    pathname === INTERNAL_LINKS.HIGHLIGHTS_SUMMIT
+                    pathname === INTERNAL_LINKS_SUMMIT.HIGHLIGHTS_SUMMIT
                       ? Style["nav-link-active"]
                       : ""
                   }`}
@@ -163,10 +131,10 @@ const LandingHeader = () => {
               </Link>
             </div>
             <div className={Style["public-conference-links"]}>
-              <Link legacyBehavior href={INTERNAL_LINKS.SPEAKERS_SUMMIT}>
+              <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT.SPEAKERS_SUMMIT}>
                 <a
                   className={`${Style["description-header"]} ${
-                    pathname === INTERNAL_LINKS.SPEAKERS_SUMMIT
+                    pathname === INTERNAL_LINKS_SUMMIT.SPEAKERS_SUMMIT
                       ? Style["nav-link-active"]
                       : ""
                   }`}
@@ -176,10 +144,10 @@ const LandingHeader = () => {
               </Link>
             </div>
             <div className={Style["public-conference-links"]}>
-              <Link legacyBehavior href={INTERNAL_LINKS.AGENDA_SUMMIT}>
+              <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT.AGENDA_SUMMIT}>
                 <a
                   className={`${Style["description-header"]} ${
-                    pathname === INTERNAL_LINKS.AGENDA_SUMMIT
+                    pathname === INTERNAL_LINKS_SUMMIT.AGENDA_SUMMIT
                       ? Style["nav-link-active"]
                       : ""
                   }`}
@@ -189,10 +157,10 @@ const LandingHeader = () => {
               </Link>
             </div>
             <div className={Style["public-conference-links"]}>
-              <Link legacyBehavior href={INTERNAL_LINKS.SPONSORS_SUMMIT}>
+              <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT.SPONSORS_SUMMIT}>
                 <a
                   className={`${Style["description-header"]} ${
-                    pathname === INTERNAL_LINKS.SPONSORS_SUMMIT
+                    pathname === INTERNAL_LINKS_SUMMIT.SPONSORS_SUMMIT
                       ? Style["nav-link-active"]
                       : ""
                   }`}

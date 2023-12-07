@@ -5,7 +5,7 @@ import { CustomButtonSummit, LayoutSummit } from "../../components";
 import CustomSpeakerSummit from "../../components/antdComponents/CustomSpeakerSummit";
 import PopupSpeakerSummit from "../../components/antdComponents/PopupSpeakerSummit";
 import Link from "next/link";
-import { INTERNAL_LINKS } from "../../enum";
+import { INTERNAL_LINKS_SUMMIT } from "../../enum";
 
 const Speakers = () => {
   const [openModal, setOpenModal] = useState(false);
@@ -22,7 +22,11 @@ const Speakers = () => {
             </p>
           </div>
           <p className={Style["text-p"]}>
-            <Link legacyBehavior href={INTERNAL_LINKS.HOME_SUMMIT} passHref>
+            <Link
+              legacyBehavior
+              href={INTERNAL_LINKS_SUMMIT.HOME_SUMMIT}
+              passHref
+            >
               <span>Home </span>
             </Link>{" "}
             / Speakers

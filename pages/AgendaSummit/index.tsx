@@ -5,7 +5,7 @@ import { Tabs, Timeline } from "antd";
 import type { TabsProps } from "antd";
 import { CustomButtonSummit, LayoutSummit } from "../../components";
 import Link from "next/link";
-import { INTERNAL_LINKS } from "../../enum";
+import { INTERNAL_LINKS_SUMMIT } from "../../enum";
 
 const Agenda = () => {
   const onChange = (key: string) => {
@@ -166,7 +166,11 @@ const Agenda = () => {
             <p className={Style["text"]}>Conference Highlights</p>
           </div>
           <p className={Style["text-p"]}>
-            <Link legacyBehavior href={INTERNAL_LINKS.HOME_SUMMIT} passHref>
+            <Link
+              legacyBehavior
+              href={INTERNAL_LINKS_SUMMIT.HOME_SUMMIT}
+              passHref
+            >
               <span>Home </span>
             </Link>{" "}
             / Agenda

@@ -18,7 +18,7 @@ import IconArrowRight from "../../public/img/fluent_arrow-up-16-filled-rigth-sum
 import CustomSpeakerSummit from "../../components/antdComponents/CustomSpeakerSummit";
 import PopupSpeakerSummit from "../../components/antdComponents/PopupSpeakerSummit";
 import Link from "next/link";
-import { INTERNAL_LINKS } from "../../enum";
+import { INTERNAL_LINKS_SUMMIT } from "../../enum";
 import { useRouter } from "next/router";
 
 const HomeSummit = () => {
@@ -128,7 +128,7 @@ const HomeSummit = () => {
 
                   <Link
                     legacyBehavior
-                    href={INTERNAL_LINKS.AGENDA_SUMMIT}
+                    href={INTERNAL_LINKS_SUMMIT.AGENDA_SUMMIT}
                     passHref
                   >
                     <p
@@ -346,7 +346,7 @@ const HomeSummit = () => {
                     "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
                 }}
                 onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
-                  router.push(INTERNAL_LINKS.SPEAKERS_SUMMIT);
+                  router.push(INTERNAL_LINKS_SUMMIT.SPEAKERS_SUMMIT);
                 }}
               />
             </div>

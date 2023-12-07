@@ -8,7 +8,7 @@ import Sponsor3 from "../../public/img/img-sponsor-3-summit.svg";
 import { CustomButtonSummit, LayoutSummit } from "../../components";
 import Image from "next/image";
 import Link from "next/link";
-import { INTERNAL_LINKS } from "../../enum";
+import { INTERNAL_LINKS_SUMMIT } from "../../enum";
 
 const Sponsors = () => {
   const [openModal, setOpenModal] = useState(false);
@@ -24,7 +24,11 @@ const Sponsors = () => {
             </p>
           </div>
           <p className={Style["text-p"]}>
-            <Link legacyBehavior href={INTERNAL_LINKS.HOME_SUMMIT} passHref>
+            <Link
+              legacyBehavior
+              href={INTERNAL_LINKS_SUMMIT.HOME_SUMMIT}
+              passHref
+            >
               <span>Home </span>
             </Link>
             / Sponsors

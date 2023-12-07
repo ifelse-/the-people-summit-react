@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 
 import { Context } from "../../../context";
 
-import { INTERNAL_LINKS } from "../../../enum";
+import { INTERNAL_LINKS_SUMMIT } from "../../../enum";
 
 import Style from "./index.module.css";
 import { Divider, Input } from "antd";
@@ -127,10 +127,14 @@ const LandingFooter = () => {
           <div className={Style["container"]}>
             <h4 className={Style["sub-title"]}>Quick Links</h4>
             <div className={Style["link-footer"]}>
-              <Link legacyBehavior href={INTERNAL_LINKS.HOME_SUMMIT} passHref>
+              <Link
+                legacyBehavior
+                href={INTERNAL_LINKS_SUMMIT.HOME_SUMMIT}
+                passHref
+              >
                 <p
                   className={`${Style["description-header"]} ${
-                    pathname === INTERNAL_LINKS.HOME_SUMMIT
+                    pathname === INTERNAL_LINKS_SUMMIT.HOME_SUMMIT
                       ? Style["nav-link-active"]
                       : ""
                   }`}
@@ -144,12 +148,12 @@ const LandingFooter = () => {
             <div className={Style["link-footer"]}>
               <Link
                 legacyBehavior
-                href={INTERNAL_LINKS.HIGHLIGHTS_SUMMIT}
+                href={INTERNAL_LINKS_SUMMIT.HIGHLIGHTS_SUMMIT}
                 passHref
               >
                 <p
                   className={`${Style["description-header"]} ${
-                    pathname === INTERNAL_LINKS.HIGHLIGHTS_SUMMIT
+                    pathname === INTERNAL_LINKS_SUMMIT.HIGHLIGHTS_SUMMIT
                       ? Style["nav-link-active"]
                       : ""
                   }`}
@@ -163,12 +167,12 @@ const LandingFooter = () => {
             <div className={Style["link-footer"]}>
               <Link
                 legacyBehavior
-                href={INTERNAL_LINKS.SPEAKERS_SUMMIT}
+                href={INTERNAL_LINKS_SUMMIT.SPEAKERS_SUMMIT}
                 passHref
               >
                 <p
                   className={`${Style["description-header"]} ${
-                    pathname === INTERNAL_LINKS.SPEAKERS_SUMMIT
+                    pathname === INTERNAL_LINKS_SUMMIT.SPEAKERS_SUMMIT
                       ? Style["nav-link-active"]
                       : ""
                   }`}
@@ -180,10 +184,14 @@ const LandingFooter = () => {
             </div>
             <Divider className={Style["divider-links"]} />
             <div className={Style["link-footer"]}>
-              <Link legacyBehavior href={INTERNAL_LINKS.AGENDA_SUMMIT} passHref>
+              <Link
+                legacyBehavior
+                href={INTERNAL_LINKS_SUMMIT.AGENDA_SUMMIT}
+                passHref
+              >
                 <p
                   className={`${Style["description-header"]} ${
-                    pathname === INTERNAL_LINKS.AGENDA_SUMMIT
+                    pathname === INTERNAL_LINKS_SUMMIT.AGENDA_SUMMIT
                       ? Style["nav-link-active"]
                       : ""
                   }`}
@@ -197,12 +205,12 @@ const LandingFooter = () => {
             <div className={Style["link-footer"]}>
               <Link
                 legacyBehavior
-                href={INTERNAL_LINKS.SPONSORS_SUMMIT}
+                href={INTERNAL_LINKS_SUMMIT.SPONSORS_SUMMIT}
                 passHref
               >
                 <p
                   className={`${Style["description-header"]} ${
-                    pathname === INTERNAL_LINKS.SPONSORS_SUMMIT
+                    pathname === INTERNAL_LINKS_SUMMIT.SPONSORS_SUMMIT
                       ? Style["nav-link-active"]
                       : ""
                   }`}
