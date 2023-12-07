@@ -49,26 +49,13 @@ const LandingFooter = () => {
             <div className={Style["button-input"]}>
               <CustomButtonSummit
                 className={Style["button-send"]}
-                // text={"PARTNERS"}
                 size="sm"
                 type="primary"
-                // style={{ width: "100px", heigth: "100px !important" }}
                 onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
                   console.log("sending...");
                 }}
               />
-              <div className={Style["icon"]}></div>
             </div>
-            {/* <div className={Style["button-input"]}>
-              <div>
-                <Image
-                  src={IconArrow}
-                  width={28}
-                  height={28}
-                  alt="Icon-arrow"
-                />
-              </div>
-            </div> */}
           </div>
           <div className={Style["container-social-media"]}>
             <a
