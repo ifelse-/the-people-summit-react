@@ -169,7 +169,7 @@ const Highlights = () => {
             of speakers, dozens of sessions and thousands of participants.
           </p>
           <CustomButtonSummit
-            text={"PARTICIPATE"}
+            text={"REGISTER NOW"}
             size="lg"
             type="primary"
             style={{

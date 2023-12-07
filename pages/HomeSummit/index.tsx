@@ -230,7 +230,7 @@ const HomeSummit = () => {
           <div className={Style["section-btn-logo"]}>
             <CustomButtonSummit
               // className={Style["button-speaker"]}
-              text={"PARTICIPATE"}
+              text={"REGISTER NOW"}
               size="lg"
               type="primary"
               style={{
@@ -242,16 +242,14 @@ const HomeSummit = () => {
               //   handleClick(e)
               // }}
             />
-            <div className={Style["container-logo"]}>
+            {/* <div className={Style["container-logo"]}>
               <Image
                 src={IconLogoHacking}
                 alt="icon-logo"
                 className={Style["icon-logo"]}
-                // width={81}
-                // height={81}
               />
               <p>HACKING HR&#39;S 2024 GLOBAL VIRTUAL CONFERENCE</p>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
@@ -307,7 +305,7 @@ const HomeSummit = () => {
             of speakers, dozens of sessions and thousands of participants.
           </p>
           <CustomButtonSummit
-            text={"PARTICIPATE"}
+            text={"REGISTER NOW"}
             size="lg"
             type="primary"
             style={{
@@ -839,7 +837,7 @@ const HomeSummit = () => {
           </div> */}
           <div className={Style["btn-participate"]}>
             <CustomButtonSummit
-              text={"PARTICIPATE"}
+              text={"REGISTER NOW"}
               size="lg"
               type="primary"
               style={{

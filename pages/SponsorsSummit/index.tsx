@@ -44,23 +44,21 @@ const Sponsors = () => {
             Become a <span>sponsor</span> and <span>gain visibility</span>
           </p>
           <div className={Style["container-sponsors-imgs"]}>
-            <Image
+            {/* <Image
               src={Sponsor1}
               alt="test-img"
               className={Style["sponsor-1-img"]}
             />
             <Image
               src={Sponsor2}
-              // width={115}
               alt="test-img"
               className={Style["sponsor-2-img"]}
             />
             <Image
               src={Sponsor3}
-              // width={347}
               alt="test-img"
               className={Style["sponsor-3-img"]}
-            />
+            /> */}
           </div>
 
           <div className={Style["container-btn"]}>
