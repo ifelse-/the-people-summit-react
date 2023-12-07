@@ -21,9 +21,9 @@ import Link from "next/link";
 import { INTERNAL_LINKS } from "../../enum";
 import { useRouter } from "next/router";
 
-const Home = () => {
+const HomeSummit = () => {
   const [openModal, setOpenModal] = useState(false);
-  const router = useRouter()
+  const router = useRouter();
 
   // const [openModal, setOpenModal] = useState(false);
   // const [text, setText] = useState([]);
@@ -345,8 +345,8 @@ const Home = () => {
                   background:
                     "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
                 }}
-                onClick={(e:React.MouseEvent<HTMLButtonElement>) => {
-                  router.push(INTERNAL_LINKS.SPEAKERS_SUMMIT)
+                onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
+                  router.push(INTERNAL_LINKS.SPEAKERS_SUMMIT);
                 }}
               />
             </div>
@@ -367,8 +367,20 @@ const Home = () => {
           <Carousel
             className={Style["custom-carousel-desktop"]}
             dots={false}
-            nextArrow={<Image src={IconArrowRight} alt="icon-right" className={Style["icon-right"]} />}
-            prevArrow={<Image src={IconArrowLeft} alt="icon-left" className={Style["icon-left"]} />}
+            nextArrow={
+              <Image
+                src={IconArrowRight}
+                alt="icon-right"
+                className={Style["icon-right"]}
+              />
+            }
+            prevArrow={
+              <Image
+                src={IconArrowLeft}
+                alt="icon-left"
+                className={Style["icon-left"]}
+              />
+            }
             arrows={true}
           >
             <div className={Style["container-card"]}>
@@ -566,8 +578,20 @@ const Home = () => {
           <Carousel
             className={Style["custom-carousel-mobile"]}
             dots={false}
-            nextArrow={<Image src={IconArrowRight} alt="icon-right" className={Style["icon-right"]} />}
-            prevArrow={<Image src={IconArrowLeft} alt="icon-left" className={Style["icon-left"]} />}
+            nextArrow={
+              <Image
+                src={IconArrowRight}
+                alt="icon-right"
+                className={Style["icon-right"]}
+              />
+            }
+            prevArrow={
+              <Image
+                src={IconArrowLeft}
+                alt="icon-left"
+                className={Style["icon-left"]}
+              />
+            }
             arrows={true}
           >
             <div className={Style["container-card"]}>
@@ -846,7 +870,12 @@ const Home = () => {
               />
             </div>
             <div className={Style["content-right"]}>
-              <Tabs defaultActiveKey="1" items={items} onChange={onChange}  style={{overflow:'auto'}}/>
+              <Tabs
+                defaultActiveKey="1"
+                items={items}
+                onChange={onChange}
+                style={{ overflow: "auto" }}
+              />
             </div>
           </div>
         </div>
@@ -922,4 +951,4 @@ const Home = () => {
   );
 };
 
-export default Home;
+export default HomeSummit;
