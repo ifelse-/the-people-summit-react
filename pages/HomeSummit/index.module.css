@@ -302,10 +302,7 @@
   justify-content: center;
 }
 
-.container-two-home-page
-  .content-section-speakers
-  .container-speakers-cards
-  .container-button-participate {
+.container-two-home-page .content-section-speakers .container-speakers-cards .container-button-participate {
   width: 100%;
   text-align: center;
 }
@@ -381,28 +378,16 @@
   position: relative;
 }
 
-.container-two-home-page
-  .content-section-attend
-  .container-card
-  .card:nth-child(2) {
+.container-two-home-page .content-section-attend .container-card .card:nth-child(2) {
   margin-top: 68px;
 }
 
-.container-two-home-page
-  .content-section-attend
-  .container-card
-  .card
-  .part-top {
+.container-two-home-page .content-section-attend .container-card .card .part-top {
   overflow: hidden;
   border-radius: 20px;
 }
 
-.container-two-home-page
-  .content-section-attend
-  .container-card
-  .card
-  .part-top
-  .label {
+.container-two-home-page .content-section-attend .container-card .card .part-top .label {
   display: flex;
   padding: 8.648px 25.943px;
   justify-content: center;
@@ -414,23 +399,13 @@
   margin: 0 auto;
 }
 
-.container-two-home-page
-  .content-section-attend
-  .container-card
-  .card:nth-child(1)
-  .part-top
-  .label {
+.container-two-home-page .content-section-attend .container-card .card:nth-child(1) .part-top .label {
   margin-top: -30px;
   border-radius: 12px;
   background: #5b26e1;
 }
 
-.container-two-home-page
-  .content-section-attend
-  .container-card
-  .card:nth-child(2)
-  .part-top
-  .label {
+.container-two-home-page .content-section-attend .container-card .card:nth-child(2) .part-top .label {
   display: flex;
   width: 328.957px;
   padding: 8.648px 25.943px;
@@ -442,12 +417,7 @@
   margin-top: -30px;
 }
 
-.container-two-home-page
-  .content-section-attend
-  .container-card
-  .card:nth-child(3)
-  .part-top
-  .label {
+.container-two-home-page .content-section-attend .container-card .card:nth-child(3) .part-top .label {
   display: flex;
   padding: 8.648px 25.943px;
   justify-content: center;
@@ -458,13 +428,7 @@
   margin-top: -30px;
 }
 
-.container-two-home-page
-  .content-section-attend
-  .container-card
-  .card
-  .part-top
-  .label
-  p {
+.container-two-home-page .content-section-attend .container-card .card .part-top .label p {
   color: #fff;
   text-align: center;
   font-family: "Plus Jakarta Sans";
@@ -475,11 +439,7 @@
   text-transform: uppercase;
 }
 
-.container-two-home-page
-  .content-section-attend
-  .container-card
-  .card
-  .part-bottom {
+.container-two-home-page .content-section-attend .container-card .card .part-bottom {
   color: rgba(255, 255, 255, 0.7);
   text-align: center;
   font-family: "Plus Jakarta Sans";
@@ -492,11 +452,7 @@
   margin-top: 30px;
 }
 
-.container-two-home-page
-  .content-section-attend
-  .container-card
-  .card
-  .Ellipse {
+.container-two-home-page .content-section-attend .container-card .card .Ellipse {
   background-image: url(../../public/img/Ellipse-77-card-attend-summit.svg);
   background-repeat: no-repeat;
   background-position: center right;
@@ -506,19 +462,11 @@
   opacity: 0.3;
 }
 
-.container-two-home-page
-  .content-section-attend
-  .container-card
-  .card
-  .btn-back {
+.container-two-home-page .content-section-attend .container-card .card .btn-back {
   width: 62px;
   height: 62px;
   flex-shrink: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(64, 14, 138, 0.6) 0%,
-    rgba(154, 9, 78, 0.6) 100%
-  );
+  background: linear-gradient(180deg, rgba(64, 14, 138, 0.6) 0%, rgba(154, 9, 78, 0.6) 100%);
   width: 62px;
   height: 62px;
   border-radius: 50%;
@@ -530,12 +478,7 @@
   align-items: center;
 }
 
-.container-two-home-page
-  .content-section-attend
-  .container-card
-  .card
-  .btn-back
-  .icon {
+.container-two-home-page .content-section-attend .container-card .card .btn-back .icon {
   background-position: center;
   width: 30px;
   height: 30px;
@@ -544,11 +487,7 @@
   background-image: url(../../public/img/fluent_arrow-up-16-filled-left-summit.svg);
 }
 
-.container-two-home-page
-  .content-section-attend
-  .container-card
-  .card
-  .btn-next {
+.container-two-home-page .content-section-attend .container-card .card .btn-next {
   width: 62px;
   height: 62px;
   flex-shrink: 0;
@@ -564,12 +503,7 @@
   align-items: center;
 }
 
-.container-two-home-page
-  .content-section-attend
-  .container-card
-  .card
-  .btn-next
-  .icon {
+.container-two-home-page .content-section-attend .container-card .card .btn-next .icon {
   background-position: center;
   width: 30px;
   height: 30px;
@@ -594,11 +528,7 @@
   gap: 66px;
 }
 
-.container-two-home-page
-  .content-section-schedule
-  .container-schedule
-  .content-left
-  .firt-text {
+.container-two-home-page .content-section-schedule .container-schedule .content-left .firt-text {
   color: #fd2284;
   font-family: "Plus Jakarta Sans";
   font-size: 20px;
@@ -609,11 +539,7 @@
   margin-bottom: 16px;
 }
 
-.container-two-home-page
-  .content-section-schedule
-  .container-schedule
-  .content-left
-  .subtitle {
+.container-two-home-page .content-section-schedule .container-schedule .content-left .subtitle {
   color: #fff;
   font-family: "Plus Jakarta Sans";
   font-size: 48px;
@@ -625,11 +551,7 @@
   margin-bottom: 16px;
 }
 
-.container-two-home-page
-  .content-section-schedule
-  .container-schedule
-  .content-left
-  .second-text {
+.container-two-home-page .content-section-schedule .container-schedule .content-left .second-text {
   color: rgba(255, 255, 255, 0.64);
   font-family: "Plus Jakarta Sans";
   font-size: 20px;
@@ -640,10 +562,7 @@
   margin-bottom: 64px;
 }
 
-.container-two-home-page
-  .content-section-schedule
-  .container-schedule
-  .content-right {
+.container-two-home-page .content-section-schedule .container-schedule .content-right {
   max-width: 100vw;
 }
 
@@ -783,18 +702,12 @@
   align-items: center;
 }
 
-.container-two-home-page
-  .content-section-conferences
-  .container-card
-  .img-hacking-hr {
+.container-two-home-page .content-section-conferences .container-card .img-hacking-hr {
   width: 170px;
   height: 170px;
 }
 
-.container-two-home-page
-  .content-section-conferences
-  .container-card
-  .img-changing-work {
+.container-two-home-page .content-section-conferences .container-card .img-changing-work {
   width: 410px;
   height: auto;
 }
@@ -813,35 +726,22 @@
   padding-bottom: 8px;
 }
 
-.container-two-home-page
-  .content-section-conferences
-  .container-card
-  .card:nth-child(1) {
+.container-two-home-page .content-section-conferences .container-card .card:nth-child(1) {
   background-image: url(../../public/img/Global-conference-summit-4.svg);
 }
 
-.container-two-home-page
-  .content-section-conferences
-  .container-card
-  .card:nth-child(2) {
+.container-two-home-page .content-section-conferences .container-card .card:nth-child(2) {
   background-image: url(../../public/img/Global-conference-summit-5.svg);
   margin-top: 68px;
   background-color: black;
 }
 
-.container-two-home-page
-  .content-section-conferences
-  .container-card
-  .card:nth-child(3) {
+.container-two-home-page .content-section-conferences .container-card .card:nth-child(3) {
   background-image: url(../../public/img/Global-conference-summit-6.svg);
   background-color: #121a2d;
 }
 
-.container-two-home-page
-  .content-section-conferences
-  .container-card
-  .card
-  .footer-card {
+.container-two-home-page .content-section-conferences .container-card .card .footer-card {
   width: 389px;
   height: 70px;
   flex-shrink: 0;
@@ -859,12 +759,7 @@
   padding: 0 18px 0 24px;
 }
 
-.container-two-home-page
-  .content-section-conferences
-  .container-card
-  .card
-  .footer-card
-  p {
+.container-two-home-page .content-section-conferences .container-card .card .footer-card p {
   display: flex;
   max-width: 171.189px;
   height: 39.525px;
@@ -879,12 +774,7 @@
   line-height: 120%; /* 23.164px */
 }
 
-.container-two-home-page
-  .content-section-conferences
-  .container-card
-  .card
-  .footer-card
-  p:nth-child(1) {
+.container-two-home-page .content-section-conferences .container-card .card .footer-card p:nth-child(1) {
   color: #fff;
   font-family: "Plus Jakarta Sans";
   font-size: 27.025px;
@@ -967,6 +857,14 @@
   height: 109px;
   bottom: 90px;
   right: 20px;
+}
+
+.divider {
+  background: rgba(255, 255, 255, 0.2);
+  height: 0;
+  margin: 10px !important;
+  min-width: 90% !important;
+  max-width: 90% !important;
 }
 
 @media (max-width: 1024px) {
@@ -1132,10 +1030,7 @@
     margin: 0 auto;
   }
 
-  .container-two-home-page
-    .content-section-attend
-    .custom-carousel-mobile
-    .icon-right {
+  .container-two-home-page .content-section-attend .custom-carousel-mobile .icon-right {
     width: 1px !important;
     height: 1px;
   }
@@ -1148,21 +1043,11 @@
     width: 90%;
   }
 
-  .container-two-home-page
-    .content-section-attend
-    .container-card
-    .card
-    .part-top
-    .label
-    p {
+  .container-two-home-page .content-section-attend .container-card .card .part-top .label p {
     font-size: 21px;
   }
 
-  .container-two-home-page
-    .content-section-attend
-    .container-card
-    .card
-    .part-bottom {
+  .container-two-home-page .content-section-attend .container-card .card .part-bottom {
     font-size: 15px;
     width: auto;
     padding: 0 20px;
@@ -1179,29 +1064,17 @@
     overflow: auto;
   }
 
-  .container-two-home-page
-    .content-section-schedule
-    .container-schedule
-    .content-left
-    .firt-text {
+  .container-two-home-page .content-section-schedule .container-schedule .content-left .firt-text {
     font-size: 18px;
   }
 
-  .container-two-home-page
-    .content-section-schedule
-    .container-schedule
-    .content-left
-    .subtitle {
+  .container-two-home-page .content-section-schedule .container-schedule .content-left .subtitle {
     font-size: 43px;
     line-height: normal;
     max-width: 100vw;
   }
 
-  .container-two-home-page
-    .content-section-schedule
-    .container-schedule
-    .content-left
-    .second-text {
+  .container-two-home-page .content-section-schedule .container-schedule .content-left .second-text {
     max-width: 100vw;
     font-size: 17px;
   }
@@ -1272,18 +1145,12 @@
     gap: 10px;
   }
 
-  .container-two-home-page
-    .content-section-conferences
-    .container-card
-    .img-hacking-hr {
+  .container-two-home-page .content-section-conferences .container-card .img-hacking-hr {
     width: 120px;
     height: 120px;
   }
 
-  .container-two-home-page
-    .content-section-conferences
-    .container-card
-    .img-changing-work {
+  .container-two-home-page .content-section-conferences .container-card .img-changing-work {
     width: 320px;
     height: auto;
   }
@@ -1487,10 +1354,7 @@
     margin: 0 auto;
   }
 
-  .container-two-home-page
-    .content-section-attend
-    .custom-carousel-mobile
-    .icon-right {
+  .container-two-home-page .content-section-attend .custom-carousel-mobile .icon-right {
     width: 1px !important;
     height: 1px;
   }
@@ -1503,21 +1367,11 @@
     width: 90%;
   }
 
-  .container-two-home-page
-    .content-section-attend
-    .container-card
-    .card
-    .part-top
-    .label
-    p {
+  .container-two-home-page .content-section-attend .container-card .card .part-top .label p {
     font-size: 21px;
   }
 
-  .container-two-home-page
-    .content-section-attend
-    .container-card
-    .card
-    .part-bottom {
+  .container-two-home-page .content-section-attend .container-card .card .part-bottom {
     font-size: 15px;
     width: auto;
     padding: 0 20px;
@@ -1534,29 +1388,17 @@
     overflow: auto;
   }
 
-  .container-two-home-page
-    .content-section-schedule
-    .container-schedule
-    .content-left
-    .firt-text {
+  .container-two-home-page .content-section-schedule .container-schedule .content-left .firt-text {
     font-size: 18px;
   }
 
-  .container-two-home-page
-    .content-section-schedule
-    .container-schedule
-    .content-left
-    .subtitle {
+  .container-two-home-page .content-section-schedule .container-schedule .content-left .subtitle {
     font-size: 43px;
     line-height: normal;
     max-width: 100vw;
   }
 
-  .container-two-home-page
-    .content-section-schedule
-    .container-schedule
-    .content-left
-    .second-text {
+  .container-two-home-page .content-section-schedule .container-schedule .content-left .second-text {
     max-width: 100vw;
     font-size: 17px;
   }
@@ -1627,18 +1469,12 @@
     gap: 10px;
   }
 
-  .container-two-home-page
-    .content-section-conferences
-    .container-card
-    .img-hacking-hr {
+  .container-two-home-page .content-section-conferences .container-card .img-hacking-hr {
     width: 120px;
     height: 120px;
   }
 
-  .container-two-home-page
-    .content-section-conferences
-    .container-card
-    .img-changing-work {
+  .container-two-home-page .content-section-conferences .container-card .img-changing-work {
     width: 320px;
     height: auto;
   }
@@ -1866,10 +1702,7 @@
     display: block !important;
   }
 
-  .container-two-home-page
-    .content-section-attend
-    .custom-carousel-mobile
-    .icon-right {
+  .container-two-home-page .content-section-attend .custom-carousel-mobile .icon-right {
     width: 1px !important;
     height: 1px;
   }
@@ -1882,21 +1715,11 @@
     width: 90%;
   }
 
-  .container-two-home-page
-    .content-section-attend
-    .container-card
-    .card
-    .part-top
-    .label
-    p {
+  .container-two-home-page .content-section-attend .container-card .card .part-top .label p {
     font-size: 20px;
   }
 
-  .container-two-home-page
-    .content-section-attend
-    .container-card
-    .card
-    .part-bottom {
+  .container-two-home-page .content-section-attend .container-card .card .part-bottom {
     font-size: 14px;
     width: auto;
     padding: 0 20px;
@@ -1913,29 +1736,17 @@
     overflow: auto;
   }
 
-  .container-two-home-page
-    .content-section-schedule
-    .container-schedule
-    .content-left
-    .firt-text {
+  .container-two-home-page .content-section-schedule .container-schedule .content-left .firt-text {
     font-size: 16px;
   }
 
-  .container-two-home-page
-    .content-section-schedule
-    .container-schedule
-    .content-left
-    .subtitle {
+  .container-two-home-page .content-section-schedule .container-schedule .content-left .subtitle {
     font-size: 38px;
     line-height: normal;
     max-width: 100vw;
   }
 
-  .container-two-home-page
-    .content-section-schedule
-    .container-schedule
-    .content-left
-    .second-text {
+  .container-two-home-page .content-section-schedule .container-schedule .content-left .second-text {
     max-width: 100vw;
     font-size: 15px;
   }
@@ -2015,18 +1826,12 @@
     gap: 0;
   }
 
-  .container-two-home-page
-    .content-section-conferences
-    .container-card
-    .img-hacking-hr {
+  .container-two-home-page .content-section-conferences .container-card .img-hacking-hr {
     width: 80px;
     height: 80px;
   }
 
-  .container-two-home-page
-    .content-section-conferences
-    .container-card
-    .img-changing-work {
+  .container-two-home-page .content-section-conferences .container-card .img-changing-work {
     width: 200px;
     height: auto;
   }

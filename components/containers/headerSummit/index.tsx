@@ -114,7 +114,7 @@ const LandingHeader = () => {
                 </a>
               </Link>
             </div>
-            <div className={Style["public-conference-links"]}>
+            {/* <div className={Style["public-conference-links"]}>
               <Link
                 legacyBehavior
                 href={`${INTERNAL_LINKS_SUMMIT.HIGHLIGHTS_SUMMIT}`}
@@ -129,7 +129,7 @@ const LandingHeader = () => {
                   HIGHLIGHTS
                 </a>
               </Link>
-            </div>
+            </div> */}
             <div className={Style["public-conference-links"]}>
               <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT.SPEAKERS_SUMMIT}>
                 <a
@@ -171,7 +171,7 @@ const LandingHeader = () => {
             </div>
 
             <div className={Style["public-header-right-channel2"]}>
-              <CustomButtonSummit
+              {/* <CustomButtonSummit
                 className={Style["button-speaker-1"]}
                 text={"PARTNERS"}
                 size="lg"
@@ -180,7 +180,7 @@ const LandingHeader = () => {
                   setIsLoginBul(true);
                   handleClick(e);
                 }}
-              />
+              /> */}
               <CustomButtonSummit
                 className={Style["button-speaker-2"]}
                 text={"REGISTER NOW"}

@@ -15,7 +15,7 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps }) => {
   const [openModal, setOpenModal] = useState(false);
 
   return (
-    <LayoutSummit title="Speakers | The People Summit">
+    <LayoutSummit title="Speakers">
       <div className={Style["container-speakers-page"]}>
         <div className={Style["content"]}>
           <div className={Style["container-title-year"]}>

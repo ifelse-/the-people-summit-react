@@ -158,7 +158,7 @@ const Agenda = () => {
   ];
 
   return (
-    <LayoutSummit title="Agenda | The People Summit">
+    <LayoutSummit title="Agenda">
       <div className={Style["container-agenda-page"]}>
         <div className={Style["content"]}>
           <div className={Style["container-title-year"]}>

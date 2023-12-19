@@ -63,57 +63,44 @@ const HomeSummit = () => {
           items={[
             {
               dot: <div className={Style["dot-custom"]}>1</div>,
-              label: (
-                <p className={Style["date-custom"]}>09:00 AM - 10:00 AM</p>
-              ),
+              label: <p className={Style["date-custom"]}>09:00 AM - 10:00 AM</p>,
               children: (
                 <div className={Style["content-custom"]}>
                   <p className={Style["title-custom"]}>Registration & Coffee</p>
                   <p className={Style["text-custom"]}>
-                    Register your personal data in customer service and take
-                    coffee before entering the room
+                    Register your personal data in customer service and take coffee before entering the room
                   </p>
                 </div>
               ),
             },
             {
               dot: <div className={Style["dot-custom"]}>2</div>,
-              label: (
-                <p className={Style["date-custom"]}>10:00 AM - 11:30 AM</p>
-              ),
+              label: <p className={Style["date-custom"]}>10:00 AM - 11:30 AM</p>,
               children: (
                 <div className={Style["content-custom"]}>
-                  <p className={Style["title-custom"]}>
-                    Plan & Conduct User Research
-                  </p>
+                  <p className={Style["title-custom"]}>Plan & Conduct User Research</p>
                   <p className={Style["text-custom"]}>
-                    Many early researchers are challanged by aspect of the
-                    design and implementation of research studies as well the
-                    efective dissemination ...
+                    Many early researchers are challanged by aspect of the design and implementation of research studies
+                    as well the efective dissemination ...
                   </p>
                 </div>
               ),
             },
             {
               dot: <div className={Style["dot-custom"]}>3</div>,
-              label: (
-                <p className={Style["date-custom"]}>11:30 AM - 12:00 PM</p>
-              ),
+              label: <p className={Style["date-custom"]}>11:30 AM - 12:00 PM</p>,
               children: (
                 <div className={Style["content-custom"]}>
                   <p className={Style["title-custom"]}>Q&A For Speaker</p>
                   <p className={Style["text-custom"]}>
-                    Register your personal data in customer service and take
-                    food before entering the room
+                    Register your personal data in customer service and take food before entering the room
                   </p>
                 </div>
               ),
             },
             {
               dot: <div className={Style["dot-custom"]}>4</div>,
-              label: (
-                <p className={Style["date-custom"]}>12:00 PM - 13:00 PM</p>
-              ),
+              label: <p className={Style["date-custom"]}>12:00 PM - 13:00 PM</p>,
               children: (
                 <div className={Style["content-custom"]}>
                   <p className={Style["title-custom"]}>Launch Break</p>
@@ -126,11 +113,7 @@ const HomeSummit = () => {
                 <>
                   <p className={Style["date-custom"]}>11:30 AM - 12:00 PM</p>
 
-                  <Link
-                    legacyBehavior
-                    href={INTERNAL_LINKS_SUMMIT.AGENDA_SUMMIT}
-                    passHref
-                  >
+                  <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT.AGENDA_SUMMIT} passHref>
                     <p
                       style={{
                         cursor: "pointer",
@@ -149,12 +132,10 @@ const HomeSummit = () => {
               ),
               children: (
                 <div className={Style["content-custom"]}>
-                  <p className={Style["title-custom"]}>
-                    Research For The Right Thing
-                  </p>
+                  <p className={Style["title-custom"]}>Research For The Right Thing</p>
                   <p className={Style["text-custom"]}>
-                    Research encompasses a cariety of investigative methods used
-                    to add context and insight to the design process
+                    Research encompasses a cariety of investigative methods used to add context and insight to the
+                    design process
                   </p>
                 </div>
               ),
@@ -208,7 +189,7 @@ const HomeSummit = () => {
   ];
 
   return (
-    <LayoutSummit title="Home | The People Summit">
+    <LayoutSummit title="Home">
       <div className={Style["container-home-page"]}>
         <div className={Style["content"]}>
           <p className={Style["date"]}>25 - 28 MARCH, 2024</p>
@@ -223,8 +204,7 @@ const HomeSummit = () => {
             </div>
           </div>
           <p className={Style["text-p"]}>
-            <span>At the intersection</span> of culture, business, and
-            technology
+            <span>At the intersection</span> of culture, business, and technology
           </p>
 
           <div className={Style["section-btn-logo"]}>
@@ -234,8 +214,7 @@ const HomeSummit = () => {
               size="lg"
               type="primary"
               style={{
-                background:
-                  "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
+                background: "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
               }}
               // onClick={(e:React.MouseEvent<HTMLButtonElement>) => {
               //   setIsLoginBul(true)
@@ -301,36 +280,32 @@ const HomeSummit = () => {
             <h4 className={Style["subtitle"]}>THE PEOPLE SUMMIT</h4>
           </div>
           <p className={Style["paraf"]}>
-            This is the largest online HR conference in the world with hundreds
-            of speakers, dozens of sessions and thousands of participants.
+            This is the largest online HR conference in the world with hundreds of speakers, dozens of sessions and
+            thousands of participants.
           </p>
           <CustomButtonSummit
             text={"REGISTER NOW"}
             size="lg"
             type="primary"
             style={{
-              background:
-                "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
+              background: "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
             }}
           />
         </div>
 
         <div className={Style["content-section-speakers"]}>
-          <p className={Style["firt-text"]}>EVENT CONFERENCE SPEAKERS</p>
+          {/* <p className={Style["firt-text"]}>EVENT CONFERENCE SPEAKERS</p> */}
           <h3 className={Style["subtitle"]}>The Speakers</h3>
-          <p className={Style["second-text"]}>
-            8+ inspiring talks, meet the best product people around the world,
-            and party together after the event!
-          </p>
+          <p className={Style["second-text"]}>Keynote Speakers</p>
           <div className={Style["container-speakers-cards"]}>
-            {[1, 2, 3, 4, 5, 6, 7, 8].map((speaker, index) => {
-              return (
-                <CustomSpeakerSummit
-                  speaker={{}}
-                  funModal={setOpenModal}
-                  key={index}
-                />
-              );
+            {[1, 2, 3].map((speaker, index) => {
+              return <CustomSpeakerSummit speaker={{}} funModal={setOpenModal} key={index} />;
+            })}
+
+            <Divider className={Style["divider"]} />
+
+            {[1, 2, 3, 4, 5].map((speaker, index) => {
+              return <CustomSpeakerSummit speaker={{}} funModal={setOpenModal} key={index} />;
             })}
 
             <div className={Style["container-button-participate"]}>
@@ -340,8 +315,7 @@ const HomeSummit = () => {
                 size="lg"
                 type="primary"
                 style={{
-                  background:
-                    "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
+                  background: "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
                 }}
                 onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
                   router.push(INTERNAL_LINKS_SUMMIT.SPEAKERS_SUMMIT);
@@ -358,27 +332,14 @@ const HomeSummit = () => {
           <p className={Style["firt-text"]}>TO ATTEND</p>
           <h3 className={Style["subtitle"]}>WHY TO ATTEND</h3>
           <p className={Style["second-text"]}>
-            8+ inspiring talks, meet the best product people around the world,
-            and party together after the event!
+            8+ inspiring talks, meet the best product people around the world, and party together after the event!
           </p>
           {/* <Carousel /> */}
           <Carousel
             className={Style["custom-carousel-desktop"]}
             dots={false}
-            nextArrow={
-              <Image
-                src={IconArrowRight}
-                alt="icon-right"
-                className={Style["icon-right"]}
-              />
-            }
-            prevArrow={
-              <Image
-                src={IconArrowLeft}
-                alt="icon-left"
-                className={Style["icon-left"]}
-              />
-            }
+            nextArrow={<Image src={IconArrowRight} alt="icon-right" className={Style["icon-right"]} />}
+            prevArrow={<Image src={IconArrowLeft} alt="icon-left" className={Style["icon-left"]} />}
             arrows={true}
           >
             <div className={Style["container-card"]}>
@@ -391,10 +352,8 @@ const HomeSummit = () => {
                 </div>
                 <div className={Style["part-bottom"]}>
                   <p>
-                    We built in the agenda of the conference numerous
-                    opportunities for you to connect with HR leaders and
-                    professionals from all over the world and expand your
-                    network!
+                    We built in the agenda of the conference numerous opportunities for you to connect with HR leaders
+                    and professionals from all over the world and expand your network!
                   </p>
                 </div>
                 {/* <div className={Style["btn-back"]}>
@@ -404,21 +363,16 @@ const HomeSummit = () => {
 
               <div className={Style["card"]}>
                 <div className={Style["part-top"]}>
-                  <Image
-                    src={ImgCard2}
-                    alt="test"
-                    style={{ borderRadius: "20px" }}
-                  />
+                  <Image src={ImgCard2} alt="test" style={{ borderRadius: "20px" }} />
                   <div className={Style["label"]}>
                     <p>THOUGHT LEADERSHIP</p>
                   </div>
                 </div>
                 <div className={Style["part-bottom"]}>
                   <p>
-                    We are bringing the most talented, world-class global
-                    leaders to share their ideas, insights, stories, data,
-                    experiences with you. We have more than 500 global
-                    influencers coming to speak at the conference!
+                    We are bringing the most talented, world-class global leaders to share their ideas, insights,
+                    stories, data, experiences with you. We have more than 500 global influencers coming to speak at the
+                    conference!
                   </p>
                 </div>
               </div>
@@ -432,10 +386,8 @@ const HomeSummit = () => {
                 </div>
                 <div className={Style["part-bottom"]}>
                   <p>
-                    You will walk away with information, knowledge and ideas
-                    that will be critical for your work in HR. This conference
-                    is, after all, a remarkable learning experience with more
-                    than 100 sessions!
+                    You will walk away with information, knowledge and ideas that will be critical for your work in HR.
+                    This conference is, after all, a remarkable learning experience with more than 100 sessions!
                   </p>
                 </div>
                 {/* <div className={Style["btn-next"]}>
@@ -454,10 +406,8 @@ const HomeSummit = () => {
                 </div>
                 <div className={Style["part-bottom"]}>
                   <p>
-                    We built in the agenda of the conference numerous
-                    opportunities for you to connect with HR leaders and
-                    professionals from all over the world and expand your
-                    network!
+                    We built in the agenda of the conference numerous opportunities for you to connect with HR leaders
+                    and professionals from all over the world and expand your network!
                   </p>
                 </div>
                 {/* <div className={Style["btn-back"]}>
@@ -467,21 +417,16 @@ const HomeSummit = () => {
 
               <div className={Style["card"]}>
                 <div className={Style["part-top"]}>
-                  <Image
-                    src={ImgCard2}
-                    alt="test"
-                    style={{ borderRadius: "20px" }}
-                  />
+                  <Image src={ImgCard2} alt="test" style={{ borderRadius: "20px" }} />
                   <div className={Style["label"]}>
                     <p>THOUGHT LEADERSHIP</p>
                   </div>
                 </div>
                 <div className={Style["part-bottom"]}>
                   <p>
-                    We are bringing the most talented, world-class global
-                    leaders to share their ideas, insights, stories, data,
-                    experiences with you. We have more than 500 global
-                    influencers coming to speak at the conference!
+                    We are bringing the most talented, world-class global leaders to share their ideas, insights,
+                    stories, data, experiences with you. We have more than 500 global influencers coming to speak at the
+                    conference!
                   </p>
                 </div>
               </div>
@@ -495,10 +440,8 @@ const HomeSummit = () => {
                 </div>
                 <div className={Style["part-bottom"]}>
                   <p>
-                    You will walk away with information, knowledge and ideas
-                    that will be critical for your work in HR. This conference
-                    is, after all, a remarkable learning experience with more
-                    than 100 sessions!
+                    You will walk away with information, knowledge and ideas that will be critical for your work in HR.
+                    This conference is, after all, a remarkable learning experience with more than 100 sessions!
                   </p>
                 </div>
                 {/* <div className={Style["btn-next"]}>
@@ -518,10 +461,8 @@ const HomeSummit = () => {
                 </div>
                 <div className={Style["part-bottom"]}>
                   <p>
-                    We built in the agenda of the conference numerous
-                    opportunities for you to connect with HR leaders and
-                    professionals from all over the world and expand your
-                    network!
+                    We built in the agenda of the conference numerous opportunities for you to connect with HR leaders
+                    and professionals from all over the world and expand your network!
                   </p>
                 </div>
                 {/* <div className={Style["btn-back"]}>
@@ -531,21 +472,16 @@ const HomeSummit = () => {
 
               <div className={Style["card"]}>
                 <div className={Style["part-top"]}>
-                  <Image
-                    src={ImgCard2}
-                    alt="test"
-                    style={{ borderRadius: "20px" }}
-                  />
+                  <Image src={ImgCard2} alt="test" style={{ borderRadius: "20px" }} />
                   <div className={Style["label"]}>
                     <p>THOUGHT LEADERSHIP</p>
                   </div>
                 </div>
                 <div className={Style["part-bottom"]}>
                   <p>
-                    We are bringing the most talented, world-class global
-                    leaders to share their ideas, insights, stories, data,
-                    experiences with you. We have more than 500 global
-                    influencers coming to speak at the conference!
+                    We are bringing the most talented, world-class global leaders to share their ideas, insights,
+                    stories, data, experiences with you. We have more than 500 global influencers coming to speak at the
+                    conference!
                   </p>
                 </div>
               </div>
@@ -559,10 +495,8 @@ const HomeSummit = () => {
                 </div>
                 <div className={Style["part-bottom"]}>
                   <p>
-                    You will walk away with information, knowledge and ideas
-                    that will be critical for your work in HR. This conference
-                    is, after all, a remarkable learning experience with more
-                    than 100 sessions!
+                    You will walk away with information, knowledge and ideas that will be critical for your work in HR.
+                    This conference is, after all, a remarkable learning experience with more than 100 sessions!
                   </p>
                 </div>
                 {/* <div className={Style["btn-next"]}>
@@ -576,20 +510,8 @@ const HomeSummit = () => {
           <Carousel
             className={Style["custom-carousel-mobile"]}
             dots={false}
-            nextArrow={
-              <Image
-                src={IconArrowRight}
-                alt="icon-right"
-                className={Style["icon-right"]}
-              />
-            }
-            prevArrow={
-              <Image
-                src={IconArrowLeft}
-                alt="icon-left"
-                className={Style["icon-left"]}
-              />
-            }
+            nextArrow={<Image src={IconArrowRight} alt="icon-right" className={Style["icon-right"]} />}
+            prevArrow={<Image src={IconArrowLeft} alt="icon-left" className={Style["icon-left"]} />}
             arrows={true}
           >
             <div className={Style["container-card"]}>
@@ -602,10 +524,8 @@ const HomeSummit = () => {
                 </div>
                 <div className={Style["part-bottom"]}>
                   <p>
-                    We built in the agenda of the conference numerous
-                    opportunities for you to connect with HR leaders and
-                    professionals from all over the world and expand your
-                    network!
+                    We built in the agenda of the conference numerous opportunities for you to connect with HR leaders
+                    and professionals from all over the world and expand your network!
                   </p>
                 </div>
                 {/* <div className={Style["btn-back"]}>
@@ -673,21 +593,16 @@ const HomeSummit = () => {
 
               <div className={Style["card"]}>
                 <div className={Style["part-top"]}>
-                  <Image
-                    src={ImgCard2}
-                    alt="test"
-                    style={{ borderRadius: "20px" }}
-                  />
+                  <Image src={ImgCard2} alt="test" style={{ borderRadius: "20px" }} />
                   <div className={Style["label"]}>
                     <p>THOUGHT LEADERSHIP</p>
                   </div>
                 </div>
                 <div className={Style["part-bottom"]}>
                   <p>
-                    We are bringing the most talented, world-class global
-                    leaders to share their ideas, insights, stories, data,
-                    experiences with you. We have more than 500 global
-                    influencers coming to speak at the conference!
+                    We are bringing the most talented, world-class global leaders to share their ideas, insights,
+                    stories, data, experiences with you. We have more than 500 global influencers coming to speak at the
+                    conference!
                   </p>
                 </div>
               </div>
@@ -760,10 +675,8 @@ const HomeSummit = () => {
                 </div>
                 <div className={Style["part-bottom"]}>
                   <p>
-                    You will walk away with information, knowledge and ideas
-                    that will be critical for your work in HR. This conference
-                    is, after all, a remarkable learning experience with more
-                    than 100 sessions!
+                    You will walk away with information, knowledge and ideas that will be critical for your work in HR.
+                    This conference is, after all, a remarkable learning experience with more than 100 sessions!
                   </p>
                 </div>
 
@@ -841,8 +754,7 @@ const HomeSummit = () => {
               size="lg"
               type="primary"
               style={{
-                background:
-                  "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
+                background: "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
               }}
             />
           </div>
@@ -854,26 +766,18 @@ const HomeSummit = () => {
             <div className={Style["content-left"]}>
               <p className={Style["firt-text"]}>SCHEDULE</p>
               <h3 className={Style["subtitle"]}>SCHEDULE AND AGENDA</h3>
-              <p className={Style["second-text"]}>
-                A representation of the event planning of Design Conference
-              </p>
+              <p className={Style["second-text"]}>A representation of the event planning of Design Conference</p>
               <CustomButtonSummit
                 text={"VIEW ALL SCHEDULED"}
                 size="lg"
                 type="primary"
                 style={{
-                  background:
-                    "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
+                  background: "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
                 }}
               />
             </div>
             <div className={Style["content-right"]}>
-              <Tabs
-                defaultActiveKey="1"
-                items={items}
-                onChange={onChange}
-                style={{ overflow: "auto" }}
-              />
+              <Tabs defaultActiveKey="1" items={items} onChange={onChange} style={{ overflow: "auto" }} />
             </div>
           </div>
         </div>
@@ -882,16 +786,11 @@ const HomeSummit = () => {
           <p className={Style["firt-text"]}>Conferences</p>
           <h3 className={Style["subtitle"]}>CONFERENCE ORGANIZERS</h3>
           <p className={Style["second-text"]}>
-            8+ inspiring talks, meet the best product people around the world,
-            and party together after the event!
+            8+ inspiring talks, meet the best product people around the world, and party together after the event!
           </p>
 
           <div className={Style["container-card"]}>
-            <a
-              href="https://www.hackinghrlab.io"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href="https://www.hackinghrlab.io" target="_blank" rel="noreferrer">
               <Image
                 src={IconLogoHacking}
                 // width={170}
@@ -900,11 +799,7 @@ const HomeSummit = () => {
                 className={Style["img-hacking-hr"]}
               />
             </a>
-            <a
-              href="https://www.changingwork.org/"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href="https://www.changingwork.org/" target="_blank" rel="noreferrer">
               <Image
                 src={IconLogoChangingWork}
                 // width={410}
@@ -939,12 +834,7 @@ const HomeSummit = () => {
           <div className={Style["meliuk-2"]} />
         </div>
       </div>
-      <PopupSpeakerSummit
-        updatedEvent={{}}
-        open={openModal}
-        funModal={setOpenModal}
-        speaker={{}}
-      />
+      <PopupSpeakerSummit updatedEvent={{}} open={openModal} funModal={setOpenModal} speaker={{}} />
     </LayoutSummit>
   );
 };
