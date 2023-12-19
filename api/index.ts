@@ -64,6 +64,10 @@ import {
   getFilePostByIdEndPoint,
 } from "./module/files"
 
+import {
+  getAllSpeakersFromAPI
+} from "./module/speakers"
+
 export {
   //files
   searchFilesEndPoint,
@@ -129,4 +133,7 @@ export {
   //user
   getUserFromId,
   attendToGlobalConferenceEndPoint,
+
+  //speakers
+  getAllSpeakersFromAPI
 };
