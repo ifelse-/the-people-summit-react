@@ -4,6 +4,8 @@ import Style from "./index.module.css";
 // import { Context } from "../../context";
 
 import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/router";
 import { Carousel, Divider, Modal, Steps, Tabs, Timeline } from "antd";
 import type { TabsProps } from "antd";
 import { CustomButtonSummit, LayoutSummit } from "../../components";
@@ -17,12 +19,19 @@ import IconArrowLeft from "../../public/img/fluent_arrow-up-16-filled-left-summi
 import IconArrowRight from "../../public/img/fluent_arrow-up-16-filled-rigth-summit.svg";
 import CustomSpeakerSummit from "../../components/antdComponents/CustomSpeakerSummit";
 import PopupSpeakerSummit from "../../components/antdComponents/PopupSpeakerSummit";
-import Link from "next/link";
 import { INTERNAL_LINKS_SUMMIT } from "../../enum";
-import { useRouter } from "next/router";
+import { SpeakerProps } from "../../interfaces/speakers";
 
-const HomeSummit = () => {
+interface Props {
+  speakersProps: {
+    speakers: [SpeakerProps];
+    keynote: [SpeakerProps];
+  };
+}
+
+const HomeSummit = ({ speakersProps }: Props) => {
   const [openModal, setOpenModal] = useState(false);
+  const [userSelected, setUserSelected] = useState({});
   const router = useRouter();
 
   // const [openModal, setOpenModal] = useState(false);
@@ -37,6 +46,11 @@ const HomeSummit = () => {
   //     setText(JSON.parse(parrafPricing.text));
   //   }
   // }, [parrafPricing]);
+
+  const handleModalShowUser = (visible = false, speaker = {}) => {
+    setOpenModal(visible);
+    setUserSelected(speaker);
+  };
 
   const onChange = (key: string) => {
     console.log(key);
@@ -298,14 +312,12 @@ const HomeSummit = () => {
           <h3 className={Style["subtitle"]}>The Speakers</h3>
           <p className={Style["second-text"]}>Keynote Speakers</p>
           <div className={Style["container-speakers-cards"]}>
-            {[1, 2, 3].map((speaker, index) => {
-              return <CustomSpeakerSummit speaker={{}} funModal={setOpenModal} key={index} />;
+            {(speakersProps?.keynote || []).map((speaker: SpeakerProps, index: number) => {
+              return <CustomSpeakerSummit speaker={speaker} funModal={handleModalShowUser} key={index} />;
             })}
-
             <Divider className={Style["divider"]} />
-
-            {[1, 2, 3, 4, 5].map((speaker, index) => {
-              return <CustomSpeakerSummit speaker={{}} funModal={setOpenModal} key={index} />;
+            {(speakersProps?.speakers || []).map((speaker: SpeakerProps, index: number) => {
+              return <CustomSpeakerSummit speaker={speaker} funModal={handleModalShowUser} key={index} />;
             })}
 
             <div className={Style["container-button-participate"]}>
@@ -834,7 +846,7 @@ const HomeSummit = () => {
           <div className={Style["meliuk-2"]} />
         </div>
       </div>
-      <PopupSpeakerSummit updatedEvent={{}} open={openModal} funModal={setOpenModal} speaker={{}} />
+      <PopupSpeakerSummit updatedEvent={{}} open={openModal} funModal={setOpenModal} speaker={userSelected} />
     </LayoutSummit>
   );
 };

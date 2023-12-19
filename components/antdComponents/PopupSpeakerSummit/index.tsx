@@ -1,5 +1,5 @@
 import React, { Dispatch, SetStateAction, useState } from "react";
-import { Dropdown, Modal, Space, Tabs } from "antd";
+import { Avatar, Dropdown, Modal, Space, Tabs } from "antd";
 
 import Style from "./index.module.css";
 import IconClose from "../../../public/img/icon-close-modal-summit.svg";
@@ -13,6 +13,7 @@ import moment from "moment";
 import { DownOutlined } from "@ant-design/icons";
 import MemberSpeakers from "../../containers/templateEvent/MembersSpeakers";
 import downloadDropdownOptions from "../../containers/downloadDropdownOptions";
+import { SpeakerProps } from "../../../interfaces/speakers";
 
 const EventTypesData = {
   presentation: "Presentation",
@@ -28,12 +29,33 @@ const PopupSpeakerSummit = ({
   open = false,
   funModal,
 }: {
-  speaker: any;
-  updatedEvent: any,
+  speaker: SpeakerProps | any;
+  updatedEvent: any;
   open: boolean;
-  funModal: Dispatch<SetStateAction<boolean>>;
+  funModal: (visible?: boolean, speaker?: {}) => void;
 }) => {
-  const [eventCouncil, setEvent] = useState({CouncilEventPanels:[{id: 1, startDate: '2022-05-17 14:55:00.000 +00:00', endDate: '2022-05-17 19:00:00.000 +00:00', panelName:'panel name' , hrCreditsBoolean: 'No', descriptionPanel: 'This session focuses on enhancing HR effectiveness through the integration of mindfulness and continuous learning strategies. Participants will explore the impact of mindfulness in fostering a more focused, empathetic, and adaptable HR environment. The learning objectives include understanding mindfulness techniques, examining the benefits of lifelong learning in HR, and implementing these practices to improve personal and organizational outcomes. Attendees will leave with actionable insights on incorporating mindfulness and learning into their HR toolkit for better results.'},{id: 2,startDate: '2022-06-17 14:55:00.000 +00:00', endDate: '2022-06-17 19:00:00.000 +00:00', panelName:'panel name 2 '}], timezone: 'America/Los_Angeles'});
+  const [eventCouncil, setEvent] = useState({
+    CouncilEventPanels: [
+      {
+        id: 1,
+        startDate: "2022-05-17 14:55:00.000 +00:00",
+        endDate: "2022-05-17 19:00:00.000 +00:00",
+        panelName: "panel name",
+        hrCreditsBoolean: "No",
+        descriptionPanel:
+          "This session focuses on enhancing HR effectiveness through the integration of mindfulness and continuous learning strategies. Participants will explore the impact of mindfulness in fostering a more focused, empathetic, and adaptable HR environment. The learning objectives include understanding mindfulness techniques, examining the benefits of lifelong learning in HR, and implementing these practices to improve personal and organizational outcomes. Attendees will leave with actionable insights on incorporating mindfulness and learning into their HR toolkit for better results.",
+      },
+      {
+        id: 2,
+        startDate: "2022-06-17 14:55:00.000 +00:00",
+        endDate: "2022-06-17 19:00:00.000 +00:00",
+        panelName: "panel name 2 ",
+      },
+    ],
+    timezone: "America/Los_Angeles",
+  });
+
+  console.log(speaker);
 
   let userTimezone = moment.tz.guess();
   let clockAnimation;
@@ -43,7 +65,6 @@ const PopupSpeakerSummit = ({
     userTimezone = userTimezone?.split("_")?.join(" ");
   }
 
-
   const functionOrderPanels = (panels) => {
     if (panels !== undefined) {
       let arrayFixed = [];
@@ -51,20 +72,11 @@ const PopupSpeakerSummit = ({
       let titlesDateReady;
 
       const arrayOrderTime = panels?.sort((a, b) => {
-        let aTime = convertToLocalTime(
-          a?.startDate,
-          eventCouncil?.timezone
-        )?.format("YYYY");
+        let aTime = convertToLocalTime(a?.startDate, eventCouncil?.timezone)?.format("YYYY");
         let bTime = convertToLocalTime(b?.startDate, undefined)?.format("YYYY");
 
-        let aTimeRest = convertToLocalTime(
-          a?.startDate,
-          eventCouncil?.timezone
-        )?.format("MMDDHHmm");
-        let bTimeRest = convertToLocalTime(
-          b?.startDate,
-          eventCouncil?.timezone
-        )?.format("MMDDHHmm");
+        let aTimeRest = convertToLocalTime(a?.startDate, eventCouncil?.timezone)?.format("MMDDHHmm");
+        let bTimeRest = convertToLocalTime(b?.startDate, eventCouncil?.timezone)?.format("MMDDHHmm");
 
         return Number(Number(bTime) - Number(bTimeRest)) - Number(Number(aTime) - Number(aTimeRest));
       });
@@ -72,13 +84,8 @@ const PopupSpeakerSummit = ({
       for (let i = 0; i < arrayOrderTime?.length; i++) {
         let dateNow = arrayOrderTime[i].startDate;
         let timezone = eventCouncil?.timezone;
-        if (
-          titlesDateReady !==
-          convertToLocalTime(dateNow, timezone)?.format()?.substring(0, 10)
-        ) {
-          titlesDateReady = convertToLocalTime(dateNow, timezone)
-            ?.format()
-            ?.substring(0, 10);
+        if (titlesDateReady !== convertToLocalTime(dateNow, timezone)?.format()?.substring(0, 10)) {
+          titlesDateReady = convertToLocalTime(dateNow, timezone)?.format()?.substring(0, 10);
           num++;
           if (!arrayFixed[num]) {
             arrayFixed.push([]);
@@ -96,14 +103,8 @@ const PopupSpeakerSummit = ({
   };
 
   const containerActions = (panel) => {
-    const libraySelected = updatedEvent?.Libraries?.filter(
-      (data) => data?.idPanelCouncilRelation === panel?.id
-    );
-    if (
-      libraySelected?.length > 0 &&
-      updatedEvent?.showPopupMyLearning &&
-      libraySelected?.length !== undefined
-    ) {
+    const libraySelected = updatedEvent?.Libraries?.filter((data) => data?.idPanelCouncilRelation === panel?.id);
+    if (libraySelected?.length > 0 && updatedEvent?.showPopupMyLearning && libraySelected?.length !== undefined) {
       return (
         <div
           style={{
@@ -205,8 +206,8 @@ const PopupSpeakerSummit = ({
                 "HH:mm a"
               )} (${userTimezone})`}
               <Dropdown
-                menu={{items:
-                  downloadDropdownOptions(
+                menu={{
+                  items: downloadDropdownOptions(
                     startTime,
                     endTime,
                     1,
@@ -214,7 +215,7 @@ const PopupSpeakerSummit = ({
                     updatedEvent,
                     eventCouncil,
                     panels?.panelName
-                  ) as any
+                  ) as any,
                 }}
               >
                 <div
@@ -296,7 +297,7 @@ const PopupSpeakerSummit = ({
         </p>
         <div className={Style["data-height"]} style={{ height: "0px" }}>
           <div className={Style["container-collapse-title-change"]} style={{ position: "absolute" }}>
-            {panels?.map((panel,index) => {
+            {panels?.map((panel, index) => {
               return (
                 <CollapseComponent
                   index={panel?.id}
@@ -304,7 +305,7 @@ const PopupSpeakerSummit = ({
                   informationCollapse={content(panel)}
                   buttons={<div></div>}
                   className={"container-panel"}
-                  style={{background: 'red'}}
+                  style={{ background: "red" }}
                   bulShowMore={false}
                   bulMessage={panel?.type === "Simulations" ? false : true}
                 />
@@ -320,7 +321,7 @@ const PopupSpeakerSummit = ({
     <Modal
       open={open}
       footer={<></>}
-      onCancel={() => funModal(false)}
+      onCancel={() => funModal()}
       className={Style["modal-speaker"]}
       // bodyStyle={{ background: "red" }}
       // style={{ background: "red" }
@@ -337,38 +338,52 @@ const PopupSpeakerSummit = ({
       <div className={Style["container"]}>
         <div className={Style["part-top"]}>
           <div className={Style["img"]}>
-            <Image
-              src={Profile}
-              alt="image-profile"
-              className={Style["image-profile"]}
-            />
+            {speaker?.img ? (
+              <Avatar src={speaker?.img} alt="image-profile" className={Style["image-profile"]} />
+            ) : (
+              <Avatar
+                alt="picture-profile"
+                className={Style["image-profile"]}
+                style={{
+                  borderRadius: "50%",
+                  fontSize: "30px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  textTransform: "uppercase",
+                }}
+              >{`${speaker?.abbrName}`}</Avatar>
+            )}
           </div>
           <div className={Style["text-right"]}>
-            <p className={Style["name"]}>Jajang Miharja</p>
-            <p className={Style["profession"]}>Software Engineer</p>
+            <p className={Style["name"]}>{`${speaker?.firstName} ${speaker?.lastName}`}</p>
+            <p className={Style["profession"]}>{speaker?.titleProfessions}</p>
           </div>
         </div>
         <div className={Style["part-bottom"]}>
           <div className={Style["link"]}>
-            <p>Link:</p> <p>https://www.linkedin.com/</p>
+            {speaker?.personalLinks?.linkedin ? (
+              <>
+                <p style={{ userSelect: "none" }}>Link:</p> <p>{speaker?.personalLinks?.linkedin}</p>
+              </>
+            ) : (
+              <div style={{ height: "25px" }} />
+            )}
           </div>
           <div className={Style["biography"]}>
             <p>Biography:</p>
             <p>
-              Lorem Ipsum has been the industry&#39;s standard dummy text ever
-              since the 1500s, when an unknown printer took a galley of type and
-              scrambled it to make a type specimen book. It has survived not
-              only five centuries, but also the leap into electronic
-              typesetting, remaining essentially unchanged. It was popularised
-              in the 1960s with the release of Letraset sheets containing Lorem
-              Ipsum passages, and more recently with desktop publishing software
-              like Aldus PageMaker including versions of Lorem Ipsum.
+              Lorem Ipsum has been the industry&#39;s standard dummy text ever since the 1500s, when an unknown printer
+              took a galley of type and scrambled it to make a type specimen book. It has survived not only five
+              centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was
+              popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more
+              recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
             </p>
           </div>
         </div>
       </div>
       <div className={Style["title-agenda"]}>
-        <p className={Style["title"]}>{`${'Jajang Miharja'}'s Agenda`}</p>
+        <p className={Style["title"]}>{`${speaker?.firstName} ${speaker?.lastName}'s Agenda`}</p>
       </div>
       <div>{allPanelsConcil}</div>
       <div className={Style["background"]}></div>

@@ -13,6 +13,13 @@ import { SpeakerProps } from "../../interfaces/speakers";
 
 const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps }) => {
   const [openModal, setOpenModal] = useState(false);
+  const [userSelected, setUserSelected] = useState({});
+
+  const handleModalShowUser = async (visible = false, speaker = {}) => {
+    setOpenModal(visible);
+    setUserSelected(speaker);
+    await getAllSpeakersFromAPI(true, 51);
+  };
 
   return (
     <LayoutSummit title="Speakers">
@@ -67,17 +74,17 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps }) => {
           <p className={Style["second-text"]}>Keynote Speakers</p>
           <div className={Style["container-speakers-cards"]}>
             {(speakersProps?.keynote || []).map((speaker: SpeakerProps, index: number) => {
-              return <CustomSpeakerSummit speaker={speaker} funModal={setOpenModal} key={index} />;
+              return <CustomSpeakerSummit speaker={speaker} funModal={handleModalShowUser} key={index} />;
             })}
             <Divider className={Style["divider"]} />
             {(speakersProps?.speakers || []).map((speaker: SpeakerProps, index: number) => {
-              return <CustomSpeakerSummit speaker={speaker} funModal={setOpenModal} key={index} />;
+              return <CustomSpeakerSummit speaker={speaker} funModal={handleModalShowUser} key={index} />;
             })}
             <div className={Style["meliuk-1"]} />
           </div>
         </div>
       </div>
-      <PopupSpeakerSummit updatedEvent={{}} open={openModal} funModal={setOpenModal} speaker={{}} />
+      <PopupSpeakerSummit updatedEvent={{}} open={openModal} funModal={handleModalShowUser} speaker={userSelected} />
     </LayoutSummit>
   );
 };

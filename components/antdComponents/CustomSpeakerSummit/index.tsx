@@ -16,10 +16,10 @@ interface IProps {
 
 interface SProps {
   speaker: SpeakerProps;
-  funModal: Dispatch<SetStateAction<boolean>>;
+  funModal: (visible?: boolean, speaker?: {}) => void;
 }
 
-const CustomSpeakerSummit = ({ speaker, funModal }:SProps) => {
+const CustomSpeakerSummit = ({ speaker, funModal }: SProps) => {
   const { firstName = "", lastName = "", titleProfessions = "", id = 1, img, abbrName } = speaker;
 
   return (
@@ -49,7 +49,7 @@ const CustomSpeakerSummit = ({ speaker, funModal }:SProps) => {
           <p
             className={Style["text-click-here"]}
             onClick={() => {
-              funModal(true);
+              funModal(true, speaker);
             }}
           >
             Click here to see Bio/Session
