@@ -1,19 +1,19 @@
-import React, { Dispatch, SetStateAction, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Avatar, Dropdown, Modal, Space, Tabs } from "antd";
 
-import Style from "./index.module.css";
 import IconClose from "../../../public/img/icon-close-modal-summit.svg";
 import Arrow from "../../../public/img/arrow-conference-Summit.svg";
+import { DownOutlined } from "@ant-design/icons";
 
-import Profile from "../../../public/img/cheerful-indian-businessman-smiling-closeup-portrait-jobs-career-campaign 1.png";
 import Image from "next/image";
 import CollapseComponent from "../CollapseComponent";
 import { capitalizeWord, convertToLocalTime } from "../../../utils/format";
 import moment from "moment";
-import { DownOutlined } from "@ant-design/icons";
 import MemberSpeakers from "../../containers/templateEvent/MembersSpeakers";
 import downloadDropdownOptions from "../../containers/downloadDropdownOptions";
 import { SpeakerProps } from "../../../interfaces/speakers";
+import { Context } from "../../../context";
+import Style from "./index.module.css";
 
 const EventTypesData = {
   presentation: "Presentation",
@@ -28,12 +28,18 @@ const PopupSpeakerSummit = ({
   updatedEvent,
   open = false,
   funModal,
+  speakerId,
+  idConferenceRelation,
 }: {
   speaker: SpeakerProps | any;
   updatedEvent: any;
   open: boolean;
   funModal: (visible?: boolean, speaker?: {}) => void;
+  speakerId: number | string;
+  idConferenceRelation?: string | undefined;
 }) => {
+  const { speakers, getAllPanelsOfOneUser } = useContext(Context);
+
   const [eventCouncil, setEvent] = useState({
     CouncilEventPanels: [
       {
@@ -55,7 +61,17 @@ const PopupSpeakerSummit = ({
     timezone: "America/Los_Angeles",
   });
 
-  console.log(speaker);
+  const hadleFilterStatus = (data) => {
+    return data?.allPanelsOfOneUser?.filter((object) => object?.SpeakerPanel?.status === "active");
+  };
+
+  useEffect(() => {
+    const loadDataForPopUpSpeaker = (id: any, type: "speakers") => {
+      getAllPanelsOfOneUser(id, type, idConferenceRelation);
+    };
+
+    loadDataForPopUpSpeaker(speakerId, "speakers");
+  }, [speakerId]);
 
   let userTimezone = moment.tz.guess();
   let clockAnimation;
@@ -278,8 +294,8 @@ const PopupSpeakerSummit = ({
     }
   };
 
-  const allPanelsConcil = functionOrderPanels(eventCouncil?.CouncilEventPanels)?.map((panels, index) => {
-    let startTime = convertToLocalTime(panels[0]?.startDate, eventCouncil?.timezone);
+  const allPanelsConcil = hadleFilterStatus(speakers)?.map((panels, index) => {
+    let startTime = convertToLocalTime(panels?.SpeakerPanel?.startDate, eventCouncil?.timezone);
 
     return (
       <div key={index} id={index}>
@@ -297,7 +313,9 @@ const PopupSpeakerSummit = ({
         </p>
         <div className={Style["data-height"]} style={{ height: "0px" }}>
           <div className={Style["container-collapse-title-change"]} style={{ position: "absolute" }}>
-            {panels?.map((panel, index) => {
+            {/* aqui borre */}
+            <div className={Style["container-panel"]}>{content(panels?.SpeakerPanel)}</div>
+            {/* {panels?.map((panel, index) => {
               return (
                 <CollapseComponent
                   index={panel?.id}
@@ -310,12 +328,51 @@ const PopupSpeakerSummit = ({
                   bulMessage={panel?.type === "Simulations" ? false : true}
                 />
               );
-            })}
+            })} */}
           </div>
         </div>
       </div>
     );
   });
+
+  // const allPanelsConcil = functionOrderPanels(eventCouncil?.CouncilEventPanels)?.map((panels, index) => {
+  //   let startTime = convertToLocalTime(panels[0]?.startDate, eventCouncil?.timezone);
+
+  //   return (
+  //     <div key={index} id={index}>
+  //       <p className={Style["title-date"]}>
+  //         <div className={Style["container-arrow-title"]}>
+  //           <img
+  //             src={Arrow.src}
+  //             className={Style["arrow-title"]}
+  //             alt="arrow-title"
+  //             onClick={(e) => activeCollapse(e)}
+  //           />
+  //         </div>
+  //         {startTime?.format("dddd, MMMM DD")}
+  //         <sup>{startTime?.format("Do")?.slice(-2)}</sup>
+  //       </p>
+  //       <div className={Style["data-height"]} style={{ height: "0px" }}>
+  //         <div className={Style["container-collapse-title-change"]} style={{ position: "absolute" }}>
+  //           {panels?.map((panel, index) => {
+  //             return (
+  //               <CollapseComponent
+  //                 index={panel?.id}
+  //                 key={index}
+  //                 informationCollapse={content(panel)}
+  //                 buttons={<div></div>}
+  //                 className={"container-panel"}
+  //                 style={{ background: "red" }}
+  //                 bulShowMore={false}
+  //                 bulMessage={panel?.type === "Simulations" ? false : true}
+  //               />
+  //             );
+  //           })}
+  //         </div>
+  //       </div>
+  //     </div>
+  //   );
+  // });
 
   return (
     <Modal
@@ -367,18 +424,14 @@ const PopupSpeakerSummit = ({
                 <p style={{ userSelect: "none" }}>Link:</p> <p>{speaker?.personalLinks?.linkedin}</p>
               </>
             ) : (
-              <div style={{ height: "25px" }} />
+              <>
+                <p style={{ userSelect: "none" }}>Link:</p> <p>{speaker?.linkedin}</p>
+              </>
             )}
           </div>
           <div className={Style["biography"]}>
             <p>Biography:</p>
-            <p>
-              Lorem Ipsum has been the industry&#39;s standard dummy text ever since the 1500s, when an unknown printer
-              took a galley of type and scrambled it to make a type specimen book. It has survived not only five
-              centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was
-              popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more
-              recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
-            </p>
+            <p>{speaker?.about}</p>
           </div>
         </div>
       </div>

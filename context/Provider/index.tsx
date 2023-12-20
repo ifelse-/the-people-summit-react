@@ -9,6 +9,7 @@ import {
   ObjectChannel,
   ObjectUserProfile,
   ObjectFiles,
+  ObjectSpeakers,
   ObjectParraf,
   ObjectNext
 } from "../../interfaces";
@@ -20,6 +21,7 @@ import { channel, channelFunctionsProvider } from "./channel";
 import { userProfile, authFunctionsProvider } from "./auth";
 import { userFunctionsProvider } from "./user";
 import { files, filesFunctionsProvider } from "./files"
+import { speakers, speakerFunctionsProvider } from "./speaker"
 import { parraf, parrafFunctionsProvider } from "./parraf"
 import { next, nextFunctionsProvider } from "./next"
 
@@ -31,6 +33,7 @@ export interface State {
   channel: ObjectChannel;
   userProfile: ObjectUserProfile;
   files: ObjectFiles;
+  speakers: ObjectSpeakers;
   parraf: ObjectParraf;
   next: ObjectNext;
 }
@@ -42,6 +45,7 @@ const INITIAL_STATE: State = {
   blog,
   channel,
   userProfile,
+  speakers,
   files,
   parraf,
   next,
@@ -82,6 +86,7 @@ export const Provider: FC<Props> = ({ children }) => {
         ...authFunctionsProvider(state, dispatch),
         ...userFunctionsProvider(state, dispatch),
         ...filesFunctionsProvider(state, dispatch),
+        ...speakerFunctionsProvider(state, dispatch),
         ...parrafFunctionsProvider(state, dispatch),
         ...nextFunctionsProvider(state, dispatch),
       }}

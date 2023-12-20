@@ -11,14 +11,14 @@ import { getAllSpeakersFromAPI } from "../../api";
 import { Divider } from "antd";
 import { SpeakerProps } from "../../interfaces/speakers";
 
-const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps }) => {
+const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConferenceRelation }) => {
   const [openModal, setOpenModal] = useState(false);
-  const [userSelected, setUserSelected] = useState({});
+  const [userSelected, setUserSelected] = useState<any>({});
 
   const handleModalShowUser = async (visible = false, speaker = {}) => {
     setOpenModal(visible);
     setUserSelected(speaker);
-    await getAllSpeakersFromAPI(true, 51);
+    // await getAllSpeakersFromAPI(true, 51);
   };
 
   return (
@@ -84,22 +84,30 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps }) => {
           </div>
         </div>
       </div>
-      <PopupSpeakerSummit updatedEvent={{}} open={openModal} funModal={handleModalShowUser} speaker={userSelected} />
+      <PopupSpeakerSummit
+        updatedEvent={{}}
+        open={openModal}
+        funModal={handleModalShowUser}
+        speaker={userSelected}
+        speakerId={userSelected?.id}
+        idConferenceRelation={idConferenceRelation}
+      />
     </LayoutSummit>
   );
 };
 
 export const getStaticProps: GetStaticProps = async () => {
   // const response:any = await getOneParrafEndPoint( CASE_PARRAF["/community"], true);
-  const response2: any = await getAllSpeakersFromAPI(true, 51);
+  const response2: any = await getAllSpeakersFromAPI(true, 53);
 
   return {
     props: {
       // parrafCommunityP: response.data.parraf,
       speakersProps: {
-        speakers: response2.data.speakers,
-        keynote: response2.data.keynoteSpeakers,
+        speakers: response2.data.speakers || null,
+        keynote: response2.data.keynoteSpeakers || null,
       },
+      idConferenceRelation: response2.data.idConferenceRelation || null,
     },
   };
 };

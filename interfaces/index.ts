@@ -5,5 +5,6 @@ export * from "./blog";
 export * from "./channel";
 export * from "./auth";
 export * from "./file";
+export * from "./speaker";
 export * from "./parraf";
 export * from "./next";

@@ -6,6 +6,7 @@ import functionBlogReducer from "./blogs";
 import functionChannelReducer from "./channel";
 import functionAuthReducer from "./auth";
 import functionFilesReducer from "./files"
+import functionSpeakersReducer from "./speaker"
 import functionParrafReducer from './parraf'
 import functionNextReducer from "./next";
 
@@ -30,6 +31,7 @@ export type ActionType =
   | { type: "SET_FILES"; payload: any}
   | { type: "SIGN_IN"; payload: any }
   | { type: "SIGN_UP"; payload: any }
+  | { type: "SET_ALL_PANELS_OF_ONE_USER"; payload: any }
 
 const functionCase = (state: State, action: ActionType): State => {
   return {
@@ -40,6 +42,7 @@ const functionCase = (state: State, action: ActionType): State => {
     ...functionChannelReducer(state, action),
     ...functionAuthReducer(state, action),
     ...functionFilesReducer(state,action),
+    ...functionSpeakersReducer(state,action),
     ...functionParrafReducer(state,action),
     ...functionNextReducer(state,action),
   };

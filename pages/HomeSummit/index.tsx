@@ -24,14 +24,15 @@ import { SpeakerProps } from "../../interfaces/speakers";
 
 interface Props {
   speakersProps: {
-    speakers: [SpeakerProps];
+    speakers: any;
     keynote: [SpeakerProps];
   };
+  idConferenceRelation: string | null;
 }
 
-const HomeSummit = ({ speakersProps }: Props) => {
+const HomeSummit = ({ speakersProps, idConferenceRelation }: Props) => {
   const [openModal, setOpenModal] = useState(false);
-  const [userSelected, setUserSelected] = useState({});
+  const [userSelected, setUserSelected] = useState<any>({});
   const router = useRouter();
 
   // const [openModal, setOpenModal] = useState(false);
@@ -846,7 +847,14 @@ const HomeSummit = ({ speakersProps }: Props) => {
           <div className={Style["meliuk-2"]} />
         </div>
       </div>
-      <PopupSpeakerSummit updatedEvent={{}} open={openModal} funModal={setOpenModal} speaker={userSelected} />
+      <PopupSpeakerSummit
+        updatedEvent={{}}
+        open={openModal}
+        funModal={setOpenModal}
+        speaker={userSelected}
+        speakerId={userSelected?.id}
+        idConferenceRelation={idConferenceRelation}
+      />
     </LayoutSummit>
   );
 };
