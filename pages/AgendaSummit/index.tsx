@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Style from "./index.module.css";
 
 import { Tabs, Timeline } from "antd";
@@ -6,11 +6,292 @@ import type { TabsProps } from "antd";
 import { CustomButtonSummit, LayoutSummit } from "../../components";
 import Link from "next/link";
 import { INTERNAL_LINKS_SUMMIT } from "../../enum";
+import { capitalizeWord, convertToLocalTime } from "../../utils/format";
+import { DownOutlined } from "@ant-design/icons";
+import MemberSpeakers from "../../components/containers/templateEvent/MembersSpeakers";
+import downloadDropdownOptions from "../../components/containers/downloadDropdownOptions";
+import moment from "moment";
 
-const Agenda = () => {
+const EventTypesData = {
+  presentation: "Presentation",
+  workshop: "Workshop",
+  panel: "Panel",
+  "peer-to-peer": "Peer-to-Peer Conversation",
+  conference: "Conference",
+};
+
+import { GetStaticProps, NextPage } from "next";
+import { getAllPanelSpeakersAdminEndPonit, getAllPanelsOfOneUserEndPoint } from "../../api";
+const Agenda: NextPage<any> = ({agendaProps}) => {
+  const {agenda} = agendaProps
+
   const onChange = (key: string) => {
     console.log(key);
   };
+
+  useEffect(() => {
+    console.log(agenda)
+  },[agenda])
+
+  let userTimezone = moment.tz.guess();
+  let clockAnimation;
+  let clockAnimation2;
+
+  if (userTimezone.includes("_")) {
+    userTimezone = userTimezone?.split("_")?.join(" ");
+  }
+
+  const functionOrderPanels = (panels) => {
+    if (panels !== undefined) {
+      let arrayFixed = [];
+      let num = -1;
+      let titlesDateReady;
+
+      const arrayOrderTime = panels?.sort((a, b) => {
+        let aTime = convertToLocalTime(a?.startDate, panels?.timeZone)?.format("YYYY");
+        let bTime = convertToLocalTime(b?.startDate, undefined)?.format("YYYY");
+
+        let aTimeRest = convertToLocalTime(a?.startDate, panels?.timeZone)?.format("MMDDHHmm");
+        let bTimeRest = convertToLocalTime(b?.startDate, panels?.timeZone)?.format("MMDDHHmm");
+
+        return Number(Number(bTime) - Number(bTimeRest)) - Number(Number(aTime) - Number(aTimeRest));
+      });
+
+      for (let i = 0; i < arrayOrderTime?.length; i++) {
+        let dateNow = arrayOrderTime[i].startDate;
+        let timezone = panels?.timeZone;
+        if (titlesDateReady !== convertToLocalTime(dateNow, timezone)?.format()?.substring(0, 10)) {
+          titlesDateReady = convertToLocalTime(dateNow, timezone)?.format()?.substring(0, 10);
+          num++;
+          if (!arrayFixed[num]) {
+            arrayFixed.push([]);
+          }
+          arrayFixed[num].push(arrayOrderTime[i]);
+        } else {
+          arrayFixed[num].push(arrayOrderTime[i]);
+        }
+      }
+
+      return arrayFixed;
+    } else {
+      return panels;
+    }
+  };
+
+  const containerActions = (panel) => {
+    const libraySelected = updatedEvent?.Libraries?.filter((data) => data?.idPanelCouncilRelation === panel?.id);
+    if (libraySelected?.length > 0 && updatedEvent?.showPopupMyLearning && libraySelected?.length !== undefined) {
+      return (
+        <div
+          style={{
+            width: "100%",
+            height: "auto",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            flexDirection: "column",
+          }}
+        >
+          {/* <EventVideo
+            library={libraySelected[0]}
+            key={libraySelected[0]?.id}
+            isPublicEvent={true}
+          /> */}
+          {/* <MicroConferenceVideoWrapper
+            url={
+              libraySelected[0]?.videoUrl ? libraySelected[0]?.videoUrl : null
+            }
+            id={libraySelected[0]?.id}
+          /> */}
+        </div>
+      );
+    } else {
+      return <div></div>;
+    }
+  };
+
+  const content = (panels: any) => {
+    let startTime = convertToLocalTime(panels?.startDate, panels?.timeZone);
+    let endTime = convertToLocalTime(panels?.endDate, panels?.timeZone);
+
+    let linkToConnect = "";
+
+    if (updatedEvent?.bulLinkForEachDay === "true") {
+      let day = moment(panels?.startDate).utc().format("DD");
+      let daySelectec = updatedEvent?.startAndEndTimes?.filter(
+        (item) =>
+          (item?.startTime === null || item?.startTime === undefined
+            ? 0
+            : Number(moment(item?.startTime).utc().format("DD"))) === Number(day)
+      );
+
+      linkToConnect = daySelectec[0]?.link;
+    } else {
+      linkToConnect = updatedEvent?.link;
+    }
+
+    return (
+      <div className={Style["content-collapse"]} key={panels?.id}>
+        <p style={{ margin: "0px", marginTop: "3px" }}>
+          <b>Session</b>: {panels?.panelName}
+        </p>
+        <p style={{ margin: "0px", marginTop: "3px" }}>
+          <b>Session Date</b>:{` ${startTime?.format("LL")}`}
+        </p>
+        <p className={Style["title-collapse"]} style={{ margin: "0px", marginTop: "3px" }}>
+          <b>Session Start Time:</b> {startTime?.format("HH:mm")} {moment.tz.guess()}
+        </p>
+        <p className={Style["title-collapse"]} style={{ margin: "0px", marginTop: "3px" }}>
+          <b>Session End Time:</b> {endTime?.format("HH:mm")} {moment.tz.guess()}
+        </p>
+        {panels?.typePanel?.length !== 0 && (
+          <p className={Style["title-collapse"]} style={{ margin: "0px", marginTop: "3px" }}>
+            <b>Session Type:</b>{" "}
+            {EventTypesData !== undefined &&
+              panels?.typePanel?.map((category, index) => (
+                <span key={index}>
+                  {capitalizeWord(EventTypesData[category])} {panels?.typePanel[index + 1] && `| `}
+                </span>
+              ))}
+          </p>
+        )}
+        {panels?.hrCreditsBoolean !== undefined && panels?.hrCreditsBoolean !== "" && (
+          <p className={Style["title-collapse"]} style={{ margin: "0px", marginTop: "3px" }}>
+            <b>Does this session offer HR credits?: </b>{" "}
+            {panels?.hrCreditsBoolean === "No"
+              ? "NO"
+              : `YES (${panels?.numberOfHRCredits} SHRM + ${panels?.numberOfHRCredits} HRCI | Credit Type: ${panels?.typeHrCredits})`}
+          </p>
+        )}
+        {panels?.descriptionPanel !== undefined && panels?.descriptionPanel !== "" && (
+          <p className={Style["title-collapse"]} style={{ margin: "0px", marginTop: "20px", marginBottom: "30px" }}>
+            <b>Session Description: </b> {panels?.descriptionPanel}
+          </p>
+        )}
+        <Space direction="vertical">
+          <div className={`${Style["d-flex"]} ${Style["calendar"]}`}>
+            <Space
+              size="middle"
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "flex-start",
+              }}
+            >
+              {`${startTime?.format("MMMM DD")} From ${startTime?.format("HH:mm a")} to ${endTime?.format(
+                "HH:mm a"
+              )} (${userTimezone})`}
+              <Dropdown
+                menu={{
+                  items: downloadDropdownOptions(
+                    startTime,
+                    endTime,
+                    1,
+                    linkToConnect,
+                    updatedEvent,
+                    eventCouncil,
+                    panels?.panelName
+                  ) as any,
+                }}
+              >
+                <div
+                  // href="/#"
+                  className={Style["ant-dropdown-link"]}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                  }}
+                >
+                  <Space>
+                    {"Download Calendar"}
+                    <DownOutlined />
+                  </Space>
+                </div>
+              </Dropdown>
+            </Space>
+          </div>
+        </Space>
+        <div className={Style["ajust-contain"]} style={{ paddingTop: "20px" }}>
+          {panels?.CouncilEventPanelists?.filter((user) => user?.isModerator === false)?.map((user) => {
+            return <MemberSpeakers key={user?.id} usersPanel={user} isAdmin={false} remove={() => {}} />;
+          })}
+        </div>
+        <div className={Style["ajust-contain-22"]}>
+          {panels?.CouncilEventPanelists?.filter((user) => user?.isModerator === true)?.map((user) => {
+            return <MemberSpeakers key={user?.id} usersPanel={user} isAdmin={false} remove={() => {}} />;
+          })}
+        </div>
+        {containerActions(panels)}
+      </div>
+    );
+  };
+
+  const activeCollapse = (e) => {
+    let targetContainer = e?.target?.parentElement?.parentElement?.parentElement?.children[1]?.children[0];
+    let targetHeight = e?.target?.parentElement?.parentElement?.parentElement?.children[1];
+    let targetContainerHeight = targetContainer?.clientHeight;
+
+    targetHeight.style.cssText = `height: ${targetContainerHeight}px;`;
+
+    if (e.target.className?.includes("arrow-title") && !e.target.className?.includes("arrow-title-change")) {
+      clearTimeout(clockAnimation);
+      clockAnimation2 = setTimeout(() => {
+        targetHeight.style.cssText = `height: auto;`;
+      }, 500);
+      targetContainer.style.cssText = "position:relative;";
+      e.target.className = Style["arrow-title-change"];
+      targetContainer.className = Style["container-collapse-title"];
+    } else {
+      clockAnimation = setTimeout(() => {
+        targetContainer.style.cssText = "position:absolute;";
+      }, 490);
+      clearTimeout(clockAnimation2);
+      setTimeout(() => {
+        targetHeight.style.cssText = "height: 0px;";
+      }, 10);
+      e.target.className = Style["arrow-title"];
+      targetContainer.className = Style["container-collapse-title-change"];
+    }
+  };
+
+  const allPanelsConcil = functionOrderPanels(agenda)?.map((panels, index) => {
+    let startTime = convertToLocalTime(panels[0]?.startDate, panels?.timeZone);
+
+    return (
+      <div key={index} id={index}>
+        <p className={Style["title-date"]}>
+          <div className={Style["container-arrow-title"]}>
+            <img
+              src={Arrow.src}
+              className={Style["arrow-title"]}
+              alt="arrow-title"
+              onClick={(e) => activeCollapse(e)}
+            />
+          </div>
+          {startTime?.format("dddd, MMMM DD")}
+          <sup>{startTime?.format("Do")?.slice(-2)}</sup>
+        </p>
+        <div className={Style["data-height"]} style={{ height: "0px" }}>
+          <div className={Style["container-collapse-title-change"]} style={{ position: "absolute" }}>
+            {panels?.map((panel, index) => {
+              return (
+                <CollapseComponent
+                  index={panel?.id}
+                  key={index}
+                  informationCollapse={content(panel)}
+                  buttons={<div></div>}
+                  className={"container-panel"}
+                  style={{ background: "red" }}
+                  bulShowMore={false}
+                  bulMessage={panel?.type === "Simulations" ? false : true}
+                />
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    );
+  });
 
   const items: TabsProps["items"] = [
     {
@@ -244,5 +525,21 @@ const Agenda = () => {
     </LayoutSummit>
   );
 };
+
+
+export const getStaticProps: GetStaticProps = async () => {
+
+  const responses3:any = await getAllPanelSpeakersAdminEndPonit(true,'e2fc36b9-bc40-441b-80c0-f0fc5f754cd3')
+
+  return {
+    props: {
+      // parrafCommunityP: response.data.parraf,
+      agendaProps: {
+        agenda: responses3?.data?.panelsSpeakers ? responses3?.data?.panelsSpeakers : []
+      },
+    },
+  };
+};
+
 
 export default Agenda;

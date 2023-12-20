@@ -55,7 +55,27 @@ const PopupSpeakerSummit = ({
     timezone: "America/Los_Angeles",
   });
 
-  console.log(speaker);
+  const [dataCategoriesState, setDataCategoriesState] = useState()
+  const [bulModalConfirmDetail, setBulModalConfirmDetail] = useState(false)
+  const [bulModal, setBulModal] = useState(false)
+  const [startDate, setStartDate] = useState('')
+  const [changeSituation, setChangeSituation] = useState(false)
+  const [timeZone, setTmeZone] = useState('')
+  const [statePanel, setStatePanel] = useState({
+      id: '',
+      link: '',
+      type: ''
+  })
+
+  useEffect(() => {
+    let objectAllCategories = {}
+
+    allCategories.forEach((category) => {
+        objectAllCategories[`${category.value}`] = category.title
+    })
+
+    setDataCategoriesState(objectAllCategories)
+}, [allCategories, setDataCategoriesState])
 
   let userTimezone = moment.tz.guess();
   let clockAnimation;
@@ -103,150 +123,94 @@ const PopupSpeakerSummit = ({
   };
 
   const containerActions = (panel) => {
-    const libraySelected = updatedEvent?.Libraries?.filter((data) => data?.idPanelCouncilRelation === panel?.id);
-    if (libraySelected?.length > 0 && updatedEvent?.showPopupMyLearning && libraySelected?.length !== undefined) {
-      return (
-        <div
-          style={{
-            width: "100%",
-            height: "auto",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            flexDirection: "column",
-          }}
-        >
-          {/* <EventVideo
-            library={libraySelected[0]}
-            key={libraySelected[0]?.id}
-            isPublicEvent={true}
-          /> */}
-          {/* <MicroConferenceVideoWrapper
-            url={
-              libraySelected[0]?.videoUrl ? libraySelected[0]?.videoUrl : null
-            }
-            id={libraySelected[0]?.id}
-          /> */}
-        </div>
-      );
-    } else {
-      return <div></div>;
-    }
+    <div></div>
   };
 
   const content = (panels: any) => {
-    let startTime = convertToLocalTime(panels?.startDate, eventCouncil?.timezone);
-    let endTime = convertToLocalTime(panels?.endDate, eventCouncil?.timezone);
+    let categories
+        let bulTime
 
-    let linkToConnect = "";
+        if (dataCategoriesState !== undefined) {
+            categories = panels?.category?.map((data, index) => {
+                if (panels?.category?.length !== index + 1) {
+                    return (<span className="date-panels" key={index}> {dataCategoriesState[data]} |</span>)
+                } else {
+                    return (<span className="date-panels" key={index}> {dataCategoriesState[data]}</span>)
+                }
+            })
+        }
 
-    if (updatedEvent?.bulLinkForEachDay === "true") {
-      let day = moment(panels?.startDate).utc().format("DD");
-      let daySelectec = updatedEvent?.startAndEndTimes?.filter(
-        (item) =>
-          (item?.startTime === null || item?.startTime === undefined
-            ? 0
-            : Number(moment(item?.startTime).utc().format("DD"))) === Number(day)
-      );
+        const dateNow = moment(moment.utc(), 'YYYY-MM-DD hh:mm a').tz(searchTimeZone(panels?.timeZone))?.format('YYYYMMDDHHmm')
 
-      linkToConnect = daySelectec[0]?.link;
-    } else {
-      linkToConnect = updatedEvent?.link;
-    }
+        if (panels?.type === "Panels") {
+            bulTime = ((Number(dateNow) >= Number(moment(panels?.startDate, "YYYY-MM-DD hh:mm a")?.subtract(5, 'minute')?.format('YYYYMMDDHHmm'))) === true)
+        } else {
+            bulTime = ((Number(dateNow) >= Number(moment(panels?.startDate, "YYYY-MM-DD hh:mm a")?.subtract(5, 'minute')?.format('YYYYMMDDHHmm'))) === true
+                && (Number(dateNow) < Number(moment(panels?.endDate, "YYYY-MM-DD hh:mm a")?.add(1, 'minute')?.format('YYYYMMDDHHmm'))) === true)
+        }
 
-    return (
-      <div className={Style["content-collapse"]} key={panels?.id}>
-        <p style={{ margin: "0px", marginTop: "3px" }}>
-          <b>Session</b>: {panels?.panelName}
-        </p>
-        <p style={{ margin: "0px", marginTop: "3px" }}>
-          <b>Session Date</b>:{` ${startTime?.format("LL")}`}
-        </p>
-        <p className={Style["title-collapse"]} style={{ margin: "0px", marginTop: "3px" }}>
-          <b>Session Start Time:</b> {startTime?.format("HH:mm")} {moment.tz.guess()}
-        </p>
-        <p className={Style["title-collapse"]} style={{ margin: "0px", marginTop: "3px" }}>
-          <b>Session End Time:</b> {endTime?.format("HH:mm")} {moment.tz.guess()}
-        </p>
-        {panels?.typePanel?.length !== 0 && (
-          <p className={Style["title-collapse"]} style={{ margin: "0px", marginTop: "3px" }}>
-            <b>Session Type:</b>{" "}
-            {EventTypesData !== undefined &&
-              panels?.typePanel?.map((category, index) => (
-                <span key={index}>
-                  {capitalizeWord(EventTypesData[category])} {panels?.typePanel[index + 1] && `| `}
-                </span>
-              ))}
-          </p>
-        )}
-        {panels?.hrCreditsBoolean !== undefined && panels?.hrCreditsBoolean !== "" && (
-          <p className={Style["title-collapse"]} style={{ margin: "0px", marginTop: "3px" }}>
-            <b>Does this session offer HR credits?: </b>{" "}
-            {panels?.hrCreditsBoolean === "No"
-              ? "NO"
-              : `YES (${panels?.numberOfHRCredits} SHRM + ${panels?.numberOfHRCredits} HRCI | Credit Type: ${panels?.typeHrCredits})`}
-          </p>
-        )}
-        {panels?.descriptionPanel !== undefined && panels?.descriptionPanel !== "" && (
-          <p className={Style["title-collapse"]} style={{ margin: "0px", marginTop: "20px", marginBottom: "30px" }}>
-            <b>Session Description: </b> {panels?.descriptionPanel}
-          </p>
-        )}
-        <Space direction="vertical">
-          <div className={`${Style["d-flex"]} ${Style["calendar"]}`}>
-            <Space
-              size="middle"
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-start",
-              }}
-            >
-              {`${startTime?.format("MMMM DD")} From ${startTime?.format("HH:mm a")} to ${endTime?.format(
-                "HH:mm a"
-              )} (${userTimezone})`}
-              <Dropdown
-                menu={{
-                  items: downloadDropdownOptions(
-                    startTime,
-                    endTime,
-                    1,
-                    linkToConnect,
-                    updatedEvent,
-                    eventCouncil,
-                    panels?.panelName
-                  ) as any,
-                }}
-              >
-                <div
-                  // href="/#"
-                  className={Style["ant-dropdown-link"]}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                  }}
-                >
-                  <Space>
-                    {"Download Calendar"}
-                    <DownOutlined />
-                  </Space>
+        return (
+            <div className="content-collapse" key={panels?.id}>
+                <p className="title-collapse">{panels?.panelName}</p>
+                <div className="content-information">
+                    <div className="content-first-information">
+                        <button
+                            className={"button-add-2"}
+                            style={{ marginTop: '-5px', marginBottom: '15px' }}
+                            onClick={(e) => {
+                                e.preventDefault()
+                                if (bulTime) {
+                                    if (localStorage.getItem("community") === null) {
+                                        setStatePanel({
+                                            id: panels?.id,
+                                            link: panels?.link,
+                                            type: panels?.type
+                                        })
+                                        setChangeSituation(true)
+                                        setBulModal(true)
+                                    } else {
+                                        if (panels?.type === 'Panels') {
+                                            window.open(`${INTERNAL_LINKS.MICRO_CONFERENCE}/${panels?.id}?type=2023`, "_blank");
+                                        } else {
+                                            window.open(`${panels?.link}`, "_blank");
+                                        }
+                                    }
+                                } else {
+                                    setTmeZone(panels?.timeZone)
+                                    setStartDate(panels?.startDate)
+                                    setBulModalConfirmDetail(true)
+                                }
+                            }}
+                        >JOIN SESSION</button>
+                        <p className="p-content">Start Time:
+                            <span className="date"> {convertToLocalTime(panels?.startDate, panels?.timeZone).format("MM-DD-YYYY hh:mm a")}</span>
+                        </p>
+                        <p className="p-content">End Time:
+                            <span className="date"> {convertToLocalTime(panels?.endDate, panels?.timeZone).format("MM-DD-YYYY hh:mm a")}</span>
+                        </p>
+                        <p className="p-content">Timezone:
+                            <span className="date2">{moment.tz.guess()}</span>
+                        </p>
+                        <p className="p-content">Session type:
+                            <span className="date">{panels?.type}</span>
+                        </p>
+                        {(panels.type === "Panels") &&
+                            <p className="p-content">Panel Topics: {categories}</p>
+                        }
+                        {(panels.type === "Simulations") &&
+                            <p className="p-content">Simulation Topics: {categories}</p>
+                        }
+                        {(panels?.hrCreditsBoolean !== undefined && panels?.hrCreditsBoolean !== '')
+                            &&
+                            <p className="p-content">Does this session offer HR credits?:  <span className="date-panels">{(panels?.hrCreditsBoolean === 'No')
+                                ? 'NO'
+                                : `YES (${panels?.numberOfHRCredits} SHRM + ${panels?.numberOfHRCredits} HRCI | Credit Type: ${panels?.typeHrCredits})`
+                            }</span></p>}
+                    </div>
+
                 </div>
-              </Dropdown>
-            </Space>
-          </div>
-        </Space>
-        <div className={Style["ajust-contain"]} style={{ paddingTop: "20px" }}>
-          {panels?.CouncilEventPanelists?.filter((user) => user?.isModerator === false)?.map((user) => {
-            return <MemberSpeakers key={user?.id} usersPanel={user} isAdmin={false} remove={() => {}} />;
-          })}
-        </div>
-        <div className={Style["ajust-contain-22"]}>
-          {panels?.CouncilEventPanelists?.filter((user) => user?.isModerator === true)?.map((user) => {
-            return <MemberSpeakers key={user?.id} usersPanel={user} isAdmin={false} remove={() => {}} />;
-          })}
-        </div>
-        {containerActions(panels)}
-      </div>
+            </div>
+        )
     );
   };
 

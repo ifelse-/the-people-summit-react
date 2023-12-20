@@ -65,8 +65,14 @@ import {
 } from "./module/files"
 
 import {
-  getAllSpeakersFromAPI
+  getAllSpeakersFromAPI,
+  getAllPanelSpeakersAdminEndPonit,
+  getAllPanelsOfOneUserEndPoint,
 } from "./module/speakers"
+
+import {
+  getCategoriesEndPoint
+} from "./module/category"
 
 export {
   //files
@@ -135,5 +141,10 @@ export {
   attendToGlobalConferenceEndPoint,
 
   //speakers
-  getAllSpeakersFromAPI
+  getAllSpeakersFromAPI,
+  getAllPanelSpeakersAdminEndPonit,
+  getAllPanelsOfOneUserEndPoint,
+
+  //category
+  getCategoriesEndPoint,
 };

@@ -8,6 +8,7 @@ import functionAuthReducer from "./auth";
 import functionFilesReducer from "./files"
 import functionParrafReducer from './parraf'
 import functionNextReducer from "./next";
+import functionCategoryReducer from "./category";
 
 export type ActionType =
   | { type: "SET_ALL_EVENTS_CHANNELS"; payload: any }
@@ -21,6 +22,7 @@ export type ActionType =
   | { type: "SET_MY_EVENTS"; payload: any }
   | { type: "SET_BUL_SIDE", payload: any }
   | { type: "SET_CHANNELS"; payload: any }
+  | { type: "SET_CATEGORY", payload: any }
   | { type: "SET_BLOGPOST"; payload: any }
   | { type: "UPDATE_BOXES"; payload: any }
   | { type: "SET_LOADING"; payload: any }
@@ -42,6 +44,7 @@ const functionCase = (state: State, action: ActionType): State => {
     ...functionFilesReducer(state,action),
     ...functionParrafReducer(state,action),
     ...functionNextReducer(state,action),
+    ...functionCategoryReducer(state,action),
   };
 };
 

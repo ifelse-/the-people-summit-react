@@ -97,8 +97,8 @@ export const getStaticProps: GetStaticProps = async () => {
     props: {
       // parrafCommunityP: response.data.parraf,
       speakersProps: {
-        speakers: response2.data.speakers,
-        keynote: response2.data.keynoteSpeakers,
+        speakers: response2?.data?.speakers ? response2?.data?.speakers : [],
+        keynote: response2?.data?.keynoteSpeakers ? response2?.data?.keynoteSpeakers : [],
       },
     },
   };

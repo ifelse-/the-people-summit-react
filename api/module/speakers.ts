@@ -8,6 +8,22 @@ export const getAllSpeakersFromAPI = (bul: boolean=false, id: number) => {
   }
 };
 
+export const getAllPanelSpeakersAdminEndPonit = (bul, code='') => {
+  if(bul){
+    return fetchClient("GET",`public/speakers/all-panel/All?code=${code}`)
+  }else{
+    return httpClient.get(`public/speakers/all-panel/All?code=${code}`)
+  }
+};
+
+export const getAllPanelsOfOneUserEndPoint = (bul,id) => {
+  if(bul){
+    return fetchClient("GET",`public/speakers/all-panel-of-user?id=${id}&type=All`);
+  }else{
+    return httpClient.get(`public/speakers/all-panel-of-user?id=${id}&type=All`);
+  }
+};
+
 // export const addUserSpeakerToPanelEndPoint = (payload) => {
 //   return httpClient.post("private/speakers/add-speaker-to-panel", {
 //     ...payload,
