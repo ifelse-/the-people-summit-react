@@ -69,8 +69,9 @@ const PopupSpeakerSummit = ({
     const loadDataForPopUpSpeaker = (id: any, type: "speakers") => {
       getAllPanelsOfOneUser(id, type, idConferenceRelation);
     };
-
-    loadDataForPopUpSpeaker(speakerId, "speakers");
+    if (speakerId !== undefined) {
+      loadDataForPopUpSpeaker(speakerId, "speakers");
+    }
   }, [speakerId]);
 
   let userTimezone = moment.tz.guess();
