@@ -1,13 +1,15 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Style from "./index.module.css";
 
 import { Tabs, Timeline } from "antd";
 import type { TabsProps } from "antd";
 import { CustomButtonSummit, LayoutSummit } from "../../components";
 import Link from "next/link";
+import { useRouter } from 'next/navigation';
 import { INTERNAL_LINKS_SUMMIT } from "../../enum";
 
 const Highlights = () => {
+  const router = useRouter();
   const onChange = (key: string) => {
     console.log(key);
   };
@@ -140,8 +142,12 @@ const Highlights = () => {
     },
   ];
 
+  useEffect(() => {
+    router.replace('/')
+  },[])
+
   return (
-    <LayoutSummit title="Highlights | The People Summit">
+    <LayoutSummit title="Highlights">
       <div className={Style["container-highlights-page"]}>
         <div className={Style["content"]}>
           <div className={Style["container-title-year"]}>

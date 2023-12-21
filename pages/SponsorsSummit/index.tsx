@@ -14,7 +14,7 @@ const Sponsors = () => {
   const [openModal, setOpenModal] = useState(false);
 
   return (
-    <LayoutSummit title="Speakers | The People Summit">
+    <LayoutSummit title="Sponsors">
       <div className={Style["container-sponsors-page"]}>
         <div className={Style["content"]}>
           <div className={Style["container-title-year"]}>

@@ -114,7 +114,7 @@ const LandingHeader = () => {
                 </a>
               </Link>
             </div>
-            <div className={Style["public-conference-links"]}>
+            {/* <div className={Style["public-conference-links"]}>
               <Link
                 legacyBehavior
                 href={`${INTERNAL_LINKS_SUMMIT.HIGHLIGHTS_SUMMIT}`}
@@ -129,7 +129,7 @@ const LandingHeader = () => {
                   HIGHLIGHTS
                 </a>
               </Link>
-            </div>
+            </div> */}
             <div className={Style["public-conference-links"]}>
               <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT.SPEAKERS_SUMMIT}>
                 <a
@@ -171,7 +171,7 @@ const LandingHeader = () => {
             </div>
 
             <div className={Style["public-header-right-channel2"]}>
-              <CustomButtonSummit
+              {/* <CustomButtonSummit
                 className={Style["button-speaker-1"]}
                 text={"PARTNERS"}
                 size="lg"
@@ -180,7 +180,7 @@ const LandingHeader = () => {
                   setIsLoginBul(true);
                   handleClick(e);
                 }}
-              />
+              /> */}
               <CustomButtonSummit
                 className={Style["button-speaker-2"]}
                 text={"REGISTER NOW"}
@@ -230,6 +230,22 @@ const LandingHeader = () => {
         </div>
       </div>
       <div className={Style["space-channel"]}></div>
+      {(userProfile?.role === 'admin') && <div className={(userProfile?.role === 'admin') ? Style["container-admin"]: Style["container-admin-h"]} onClick={() => {}}>
+            {bulSideBar ? (
+              <CloseCircleFilled style={{ width:'100%',height:'100%', fontSize: '50px', display:'flex', justifyContent:'center',alignItems:'center', color:'white' }} />
+            ) : (
+              <Avatar src={userProfile?.img} style={{ width:'100%',height:'100%' }} />
+            )}
+          </div>} 
+          {(userProfile.id !== -1) && <a href='https://app.hackinghrlab.io/' target='_blank' rel="noreferrer"><div className={Style["container-admin"]}>
+            {userProfile?.img ? (
+              <Avatar src={userProfile?.img} style={{ width:'100%',height:'100%' }} />
+            ) : (
+              <Avatar size={65} style={{ width:'100%',height:'100%', fontSize: "20px", display:'flex', justifyContent:'center',alignItems:'center', color:'white' }}>
+                {userProfile?.abbrName}
+              </Avatar>
+            )}
+          </div></a>}
       <LoginModal
         openModal={modal}
         closeModal={setModal}

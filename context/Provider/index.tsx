@@ -9,6 +9,7 @@ import {
   ObjectChannel,
   ObjectUserProfile,
   ObjectFiles,
+  ObjectSpeakers,
   ObjectParraf,
   ObjectNext
 } from "../../interfaces";
@@ -20,8 +21,10 @@ import { channel, channelFunctionsProvider } from "./channel";
 import { userProfile, authFunctionsProvider } from "./auth";
 import { userFunctionsProvider } from "./user";
 import { files, filesFunctionsProvider } from "./files"
+import { speakers, speakerFunctionsProvider } from "./speaker"
 import { parraf, parrafFunctionsProvider } from "./parraf"
 import { next, nextFunctionsProvider } from "./next"
+import { category, categoryFunctionsProvider } from "./category";
 
 export interface State {
   event: ObjectEvent;
@@ -31,8 +34,10 @@ export interface State {
   channel: ObjectChannel;
   userProfile: ObjectUserProfile;
   files: ObjectFiles;
+  speakers: ObjectSpeakers;
   parraf: ObjectParraf;
   next: ObjectNext;
+  category: any
 }
 
 const INITIAL_STATE: State = {
@@ -42,9 +47,11 @@ const INITIAL_STATE: State = {
   blog,
   channel,
   userProfile,
+  speakers,
   files,
   parraf,
   next,
+  category
 };
 
 interface Props {
@@ -58,12 +65,14 @@ export const Provider: FC<Props> = ({ children }) => {
   const { getChallenge } = challengeFunctionsProvider(state, dispatch);
   const { getAllChannel } = channelFunctionsProvider(state, dispatch);
   const { getOneParraf } = parrafFunctionsProvider(state, dispatch);
+  const { getCategories } = categoryFunctionsProvider(state, dispatch);
 
   useEffect(() => {
     getChallenge();
     getAllChannel();
-    getOneParraf({type:'parrafHeader'})
-    getOneParraf({type:'parrafFooter'})
+    getCategories();
+    getOneParraf({type:'parrafHeader'});
+    getOneParraf({type:'parrafFooter'});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -82,8 +91,10 @@ export const Provider: FC<Props> = ({ children }) => {
         ...authFunctionsProvider(state, dispatch),
         ...userFunctionsProvider(state, dispatch),
         ...filesFunctionsProvider(state, dispatch),
+        ...speakerFunctionsProvider(state, dispatch),
         ...parrafFunctionsProvider(state, dispatch),
         ...nextFunctionsProvider(state, dispatch),
+        ...categoryFunctionsProvider(state, dispatch),
       }}
     >
       {children}

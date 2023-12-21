@@ -19,6 +19,7 @@
 
 .speakers-card .content-container .content {
   text-align: center;
+  max-width: 170px;
 }
 
 .speakers-card .content-container .content .name {

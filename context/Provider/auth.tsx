@@ -19,7 +19,8 @@ export const userProfile = {
   completed: false,
   percentOfCompletion: 0,
   id: -1,
-  memberShip: "user"
+  memberShip: "user",
+  registerConference2023: false,
 };
 
 const connectWithHackingHrApp = (code:any,user:any) => {

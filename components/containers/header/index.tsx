@@ -231,7 +231,7 @@ const LandingHeader = () => {
             />
           </div>
 
-          {(userProfile?.role === 'admin') && <div className={(userProfile?.role === 'admin' && CASE_PARRAF[router.pathname] !== undefined) ? Style["container-admin"]: Style["container-admin-h"]} onClick={() => setBulSideBar(!bulSideBar)}>
+          {(userProfile?.role === 'admin') && <div className={(userProfile?.role === 'admin') ? Style["container-admin"]: Style["container-admin-h"]} onClick={() => {}}>
             {bulSideBar ? (
               <CloseCircleFilled style={{ width:'100%',height:'100%', fontSize: '50px', display:'flex', justifyContent:'center',alignItems:'center', color:'white' }} />
             ) : (

@@ -144,7 +144,7 @@ const LandingFooter = () => {
                 </p>
               </Link>
             </div>
-            <Divider className={Style["divider-links"]} />
+            {/* <Divider className={Style["divider-links"]} />
             <div className={Style["link-footer"]}>
               <Link
                 legacyBehavior
@@ -162,7 +162,7 @@ const LandingFooter = () => {
                   <span className={Style["icon-arrow"]} />
                 </p>
               </Link>
-            </div>
+            </div> */}
             <Divider className={Style["divider-links"]} />
             <div className={Style["link-footer"]}>
               <Link
