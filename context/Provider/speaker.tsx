@@ -8,9 +8,14 @@ export const speakers = {
 };
 
 export const speakerFunctionsProvider = (state: any, dispatch: any) => {
-  const getAllPanelsOfOneUser = async (userId: any, type: any, idConferenceRelation?: string) => {
+  const getAllPanelsOfOneUser = async (
+    userId: any,
+    type: any,
+    idConferenceRelation?: string,
+    externalSpeaker?: any
+  ) => {
     try {
-      const response = await getAllPanelsOfOneUserEndPoint(userId, type, idConferenceRelation);
+      const response = await getAllPanelsOfOneUserEndPoint(userId, type, idConferenceRelation, externalSpeaker);
 
       if (response.status === 200) {
         dispatch({

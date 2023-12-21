@@ -88,7 +88,7 @@ interface ContextProps {
   getFilesPostById: (data: any) => any;
 
   //Methods Speakers
-  getAllPanelsOfOneUser: (userId: any, type: any, idConferenceRelation?: string) => any;
+  getAllPanelsOfOneUser: (userId: any, type: any, idConferenceRelation?: string, externalSpeaker?: any) => any;
 }
 
 export const Context = createContext({} as ContextProps);
