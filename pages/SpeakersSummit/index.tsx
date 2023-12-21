@@ -1,32 +1,39 @@
 import React, { useState } from "react";
 import Style from "./index.module.css";
 
+import { GetStaticProps, NextPage } from "next";
 import { CustomButtonSummit, LayoutSummit } from "../../components";
 import CustomSpeakerSummit from "../../components/antdComponents/CustomSpeakerSummit";
 import PopupSpeakerSummit from "../../components/antdComponents/PopupSpeakerSummit";
 import Link from "next/link";
 import { INTERNAL_LINKS_SUMMIT } from "../../enum";
+import { getAllSpeakersFromAPI } from "../../api";
+import { Divider } from "antd";
+import { SpeakerProps } from "../../interfaces/speakers";
 
-const Speakers = () => {
+const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConferenceRelation }) => {
   const [openModal, setOpenModal] = useState(false);
+  const [userSelected, setUserSelected] = useState<any>({});
+
+  const handleModalShowUser = async (visible = false, speaker = {}) => {
+    setOpenModal(visible);
+    setUserSelected(speaker);
+    // await getAllSpeakersFromAPI(true, 51);
+  };
 
   return (
-    <LayoutSummit title="Speakers | The People Summit">
+    <LayoutSummit title="Speakers">
       <div className={Style["container-speakers-page"]}>
         <div className={Style["content"]}>
           <div className={Style["container-title-year"]}>
             <h1 className={Style["title"]}>SPEAKERS</h1>
             <p className={Style["text"]}>
-              This is the largest online HR conference in the world withhundreds
-              of speakers, dozens of sessions and thousands of participants.
+              This is the largest online HR conference in the world withhundreds of speakers, dozens of sessions and
+              thousands of participants.
             </p>
           </div>
           <p className={Style["text-p"]}>
-            <Link
-              legacyBehavior
-              href={INTERNAL_LINKS_SUMMIT.HOME_SUMMIT}
-              passHref
-            >
+            <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT.HOME_SUMMIT} passHref>
               <span>Home </span>
             </Link>{" "}
             / Speakers
@@ -38,8 +45,8 @@ const Speakers = () => {
             <h4 className={Style["subtitle"]}>THE PEOPLE SUMMIT</h4>
           </div>
           <p className={Style["paraf"]}>
-            This is the largest online HR conference in the world with hundreds
-            of speakers, dozens of sessions and thousands of participants.
+            This is the largest online HR conference in the world with hundreds of speakers, dozens of sessions and
+            thousands of participants.
           </p>
           <CustomButtonSummit
             text={"REGISTER NOW"}
@@ -48,8 +55,7 @@ const Speakers = () => {
             style={{
               padding: "20px 40px",
               height: "auto",
-              background:
-                "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
+              background: "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
               borderRadius: 0,
               border: 0,
             }}
@@ -63,21 +69,16 @@ const Speakers = () => {
 
       <div className={Style["container-two-speakers-page"]}>
         <div className={Style["content-section-speakers"]}>
-          <p className={Style["firt-text"]}>EVENT CONFERENCE SPEAKERS</p>
+          {/* <p className={Style["firt-text"]}>EVENT CONFERENCE SPEAKERS</p> */}
           <h3 className={Style["subtitle"]}>The Speakers</h3>
-          <p className={Style["second-text"]}>
-            8+ inspiring talks, meet the best product people around the world,
-            and party together after the event!
-          </p>
+          <p className={Style["second-text"]}>Keynote Speakers</p>
           <div className={Style["container-speakers-cards"]}>
-            {[1, 2, 3, 4, 5, 6, 7, 8].map((speaker, index) => {
-              return (
-                <CustomSpeakerSummit
-                  speaker={{}}
-                  funModal={setOpenModal}
-                  key={index}
-                />
-              );
+            {(speakersProps?.keynote || []).map((speaker: SpeakerProps, index: number) => {
+              return <CustomSpeakerSummit speaker={speaker} funModal={handleModalShowUser} key={index} />;
+            })}
+            <Divider className={Style["divider"]} />
+            {(speakersProps?.speakers || []).map((speaker: SpeakerProps, index: number) => {
+              return <CustomSpeakerSummit speaker={speaker} funModal={handleModalShowUser} key={index} />;
             })}
             <div className={Style["meliuk-1"]} />
           </div>
@@ -86,11 +87,29 @@ const Speakers = () => {
       <PopupSpeakerSummit
         updatedEvent={{}}
         open={openModal}
-        funModal={setOpenModal}
-        speaker={{}}
+        funModal={handleModalShowUser}
+        speaker={userSelected}
+        speakerId={userSelected?.id}
+        idConferenceRelation={idConferenceRelation}
       />
     </LayoutSummit>
   );
+};
+
+export const getStaticProps: GetStaticProps = async () => {
+  // const response:any = await getOneParrafEndPoint( CASE_PARRAF["/community"], true);
+  const response2: any = await getAllSpeakersFromAPI(true, 'e2fc36b9-bc40-441b-80c0-f0fc5f754cd3');
+
+  return {
+    props: {
+      // parrafCommunityP: response.data.parraf,
+      speakersProps: {
+        speakers: response2?.data?.speakers ? response2?.data?.speakers : [],
+        keynote: response2?.data?.keynoteSpeakers ? response2?.data?.keynoteSpeakers : [],
+      },
+      idConferenceRelation: response2.data.idConferenceRelation || null,
+    },
+  };
 };
 
 export default Speakers;

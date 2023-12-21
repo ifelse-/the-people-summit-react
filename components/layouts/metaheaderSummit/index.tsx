@@ -20,7 +20,7 @@ const Layout: NextPage<Props> = ({ children, title, description, image }) => {
       <>
         <Head>
 
-            <title>{`Hacking HR | ${ title }` || 'Hacking HR'}</title>
+            <title>{`The People Summit | ${ title }` || 'The People Summit'}</title>
             {/* <meta name="description" content={ description || 'We are a community of business and HR leaders, HR practitioners, technologists, entrepreneurs, consultants.' } /> */}
 
             {/*<!-- Google / Search Engine Tags -->*/}
