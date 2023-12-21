@@ -70,14 +70,14 @@ const Agenda: NextPage<any> = ({agendaProps}) => {
 
   useEffect(() => {
       if (userProfile.id !== -1) {
-        getAllPanelsOfOneUser(userProfile.id, "mySessionss", process.env.NEXT_CONNECTION_GLOBAL_CONFERENCE )
+        getAllPanelsOfOneUser(userProfile.id, "mySessionss", 'e2fc36b9-bc40-441b-80c0-f0fc5f754cd3' )
       }
       getAllPanelSpeakers("All")
   }, [userProfile])
 
   const updateData = () => {
       if (userProfile.id !== -1) {
-        getAllPanelsOfOneUser(userProfile.id, "mySessionss", process.env.NEXT_CONNECTION_GLOBAL_CONFERENCE )
+        getAllPanelsOfOneUser(userProfile.id, "mySessionss", 'e2fc36b9-bc40-441b-80c0-f0fc5f754cd3' )
       }
   }
 
@@ -204,8 +204,6 @@ const Agenda: NextPage<any> = ({agendaProps}) => {
           })}
       </div>
   )
-
-  console.log(mySessions, allPanels)
 
   const dataStatic = (panels) => (
       <p className={Style["container-panel-speaker-parraf"]} style={{ marginBottom: "40px", fontSize: "18px" }}>
@@ -553,7 +551,7 @@ const Agenda: NextPage<any> = ({agendaProps}) => {
 
 export const getStaticProps: GetStaticProps = async () => {
 
-  const responses3:any = await getAllPanelSpeakersAdminEndPonit(true,process.env.NEXT_CONNECTION_GLOBAL_CONFERENCE)
+  const responses3:any = await getAllPanelSpeakersAdminEndPonit(true,'e2fc36b9-bc40-441b-80c0-f0fc5f754cd3')
 
   return {
     props: {
