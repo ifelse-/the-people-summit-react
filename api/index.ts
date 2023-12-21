@@ -25,10 +25,7 @@ import {
   getEventForId,
 } from "./module/event";
 
-import { 
-  getCouncilMembersFromAPI,
-  getCouncilEvents,
-} from "./module/council";
+import { getCouncilMembersFromAPI, getCouncilEvents } from "./module/council";
 
 import {
   addParrafEndPoint,
@@ -36,14 +33,14 @@ import {
   getOneParrafEndPoint,
   deleteParrafEndPoint,
   editParrafEndPoint,
-} from "./module/parraf"
+} from "./module/parraf";
 
 import { getChallengeEndPoint } from "./module/challenge";
 
-import { 
-  searchBlogPostEndPoint, 
-  getAllBlogPostEndPoint, 
-  getBlogPostEndPoint, 
+import {
+  searchBlogPostEndPoint,
+  getAllBlogPostEndPoint,
+  getBlogPostEndPoint,
   getBlogPostBySlugEndPoint,
   updateBlogPostEndPoint,
   getImagesCargEndPoint,
@@ -51,10 +48,7 @@ import {
 
 import { getAllChannelsEndPoint } from "./module/channel";
 
-import { 
-  getUserFromId,
-  attendToGlobalConferenceEndPoint,
-} from "./module/user"
+import { getUserFromId, attendToGlobalConferenceEndPoint } from "./module/user";
 
 import {
   downloadFilePostEmailEndPoint,
@@ -62,12 +56,13 @@ import {
   getFilePostBySlugEndPoint,
   searchFilesEndPoint,
   getFilePostByIdEndPoint,
-} from "./module/files"
+} from "./module/files";
 
 import {
   getAllSpeakersFromAPI,
   getAllPanelSpeakersAdminEndPonit,
   getAllPanelsOfOneUserEndPoint,
+  addedToPersonalAgendaEndPoint,
 } from "./module/speakers"
 
 import {
@@ -81,7 +76,7 @@ export {
   getAllFilePostEndPoint,
   getFilePostBySlugEndPoint,
   getFilePostByIdEndPoint,
-  
+
   //auth
   signIn,
   signUp,
@@ -144,6 +139,7 @@ export {
   getAllSpeakersFromAPI,
   getAllPanelSpeakersAdminEndPonit,
   getAllPanelsOfOneUserEndPoint,
+  addedToPersonalAgendaEndPoint,
 
   //category
   getCategoriesEndPoint,

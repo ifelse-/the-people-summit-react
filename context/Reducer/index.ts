@@ -6,13 +6,16 @@ import functionBlogReducer from "./blogs";
 import functionChannelReducer from "./channel";
 import functionAuthReducer from "./auth";
 import functionFilesReducer from "./files"
+import functionSpeakersReducer from "./speaker"
 import functionParrafReducer from './parraf'
 import functionNextReducer from "./next";
 import functionCategoryReducer from "./category";
 
 export type ActionType =
+  | { type: "SET_ALL_PANELS_OF_ONE_USER"; payload: any }
   | { type: "SET_ALL_EVENTS_CHANNELS"; payload: any }
   | { type: "SET_EVENTS_CHANNELS"; payload: any }
+  | { type: "SET_ALL_PANELS_USER"; payload: any}
   | { type: "SET_COUNCIL_MEMBERS"; payload: any }
   | { type: "SET_MY_LIVE_EVENTS"; payload: any }
   | { type: "SET_CHANNEL_EVENTS"; payload: any }
@@ -32,6 +35,7 @@ export type ActionType =
   | { type: "SET_FILES"; payload: any}
   | { type: "SIGN_IN"; payload: any }
   | { type: "SIGN_UP"; payload: any }
+  
 
 const functionCase = (state: State, action: ActionType): State => {
   return {
@@ -42,6 +46,7 @@ const functionCase = (state: State, action: ActionType): State => {
     ...functionChannelReducer(state, action),
     ...functionAuthReducer(state, action),
     ...functionFilesReducer(state,action),
+    ...functionSpeakersReducer(state,action),
     ...functionParrafReducer(state,action),
     ...functionNextReducer(state,action),
     ...functionCategoryReducer(state,action),

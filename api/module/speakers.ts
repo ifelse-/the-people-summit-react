@@ -1,10 +1,10 @@
 import { fetchClient, httpClient } from "../apis";
 
-export const getAllSpeakersFromAPI = (bul: boolean=false, id: number) => {
-  if(bul){
-      return fetchClient("GET",`public/speakers/all-speakers-of-one-conference/${id}`);
-  }else{
-      return httpClient.get(`public/speakers/all-speakers-of-one-conference/${id}`);
+export const getAllSpeakersFromAPI = (bul: boolean = false, id: number|string) => {
+  if (bul) {
+    return fetchClient("GET", `public/speakers/all-speakers-of-one-conference/${id}`);
+  } else {
+    return httpClient.get(`public/speakers/all-speakers-of-one-conference/${id}`);
   }
 };
 
@@ -16,12 +16,20 @@ export const getAllPanelSpeakersAdminEndPonit = (bul, code='') => {
   }
 };
 
-export const getAllPanelsOfOneUserEndPoint = (bul,id) => {
-  if(bul){
-    return fetchClient("GET",`public/speakers/all-panel-of-user?id=${id}&type=All`);
-  }else{
-    return httpClient.get(`public/speakers/all-panel-of-user?id=${id}&type=All`);
-  }
+export const getAllPanelsOfOneUserEndPoint = (UserId: string | number, type: string, idConferenceRelation?: string) => {
+  return httpClient.get(`public/speakers/all-panel-of-user`, {
+    params: {
+      id: UserId,
+      type,
+      idConferenceRelation,
+    },
+  });
+};
+
+export const addedToPersonalAgendaEndPoint = (payload) => {
+  return httpClient.post("private/speakers/added-to-agenda", {
+    ...payload,
+  });
 };
 
 // export const addUserSpeakerToPanelEndPoint = (payload) => {
@@ -93,15 +101,6 @@ export const getAllPanelsOfOneUserEndPoint = (bul,id) => {
 
 // export const registerUserIfNotAreRegisterConference2023EndPoint = () => {
 //   return httpClient.post("private/speakers/send-email-register-conference");
-// };
-
-// export const getAllPanelsOfOneUserEndPoint = (UserId) => {
-//   return httpClient.get(`public/speakers/all-panel-of-user`, {
-//     params: {
-//       id: UserId.UserId.id,
-//       type: UserId.UserId.type,
-//     },
-//   });
 // };
 
 // export const getAllPanelsOfOneGlobalConferenceEndPoint = (id) => {

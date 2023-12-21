@@ -17,7 +17,7 @@ const CollapseComponent = ({
   buttons,
   index,
   bulMessage,
-  bulShowMore = true,
+  bulShowMore = false,
   bulArrow = true,
 }: any) => {
   const [visibleConfirmApply, setVisibleConfirmApply] = useState(false);

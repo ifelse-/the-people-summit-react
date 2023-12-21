@@ -1,5 +1,5 @@
 import {httpClient} from "../apis";
 
-export const getCategories = () => {
+export const getCategoriesEndPoint = () => {
     return httpClient.get(`public/category`);
 };

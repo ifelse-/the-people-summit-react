@@ -230,6 +230,22 @@ const LandingHeader = () => {
         </div>
       </div>
       <div className={Style["space-channel"]}></div>
+      {(userProfile?.role === 'admin') && <div className={(userProfile?.role === 'admin') ? Style["container-admin"]: Style["container-admin-h"]} onClick={() => {}}>
+            {bulSideBar ? (
+              <CloseCircleFilled style={{ width:'100%',height:'100%', fontSize: '50px', display:'flex', justifyContent:'center',alignItems:'center', color:'white' }} />
+            ) : (
+              <Avatar src={userProfile?.img} style={{ width:'100%',height:'100%' }} />
+            )}
+          </div>} 
+          {(userProfile.id !== -1) && <a href='https://app.hackinghrlab.io/' target='_blank' rel="noreferrer"><div className={Style["container-admin"]}>
+            {userProfile?.img ? (
+              <Avatar src={userProfile?.img} style={{ width:'100%',height:'100%' }} />
+            ) : (
+              <Avatar size={65} style={{ width:'100%',height:'100%', fontSize: "20px", display:'flex', justifyContent:'center',alignItems:'center', color:'white' }}>
+                {userProfile?.abbrName}
+              </Avatar>
+            )}
+          </div></a>}
       <LoginModal
         openModal={modal}
         closeModal={setModal}

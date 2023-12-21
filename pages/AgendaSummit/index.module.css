@@ -832,3 +832,166 @@
     background-size: contain;
   }
 }
+
+.container-agenda-data {
+  width: 100%;
+  padding: 20px;
+  padding-left: 60px;
+  height: auto;
+}
+.container-agenda-data .title-date {
+  padding: 0px;
+  padding-top: 30px;
+  padding-left: 0px;
+  transform: translateX(-10px) translateY(18px);
+  width: 96%;
+  font-size: 28px;
+  color: white;
+  margin: 0px;
+  font-weight: bold;
+  position: relative;
+}
+.container-agenda-data .title-date .container-arrow-title {
+  position: absolute;
+  width: 34px;
+  height: 100%;
+  top: 28px;
+  left: -35px;
+  perspective: 200;
+}
+.container-agenda-data div[class*="arrow-title"], .container-agenda-data div[id*="arrow-title"] {
+  width: 22px;
+  height: 34px;
+  top: 20px;
+  left: -38px;
+  transform: rotateZ(0deg) rotateY(0deg);
+  transition: all 0.5s ease-in-out;
+}
+.container-agenda-data div[class*="arrow-title-change"], .container-agenda-data div[id*="arrow-title-change"] {
+  width: 22px;
+  height: 34px;
+  top: 20px;
+  left: -38px;
+  transform: rotateZ(-90deg) rotateY(180deg);
+  transition: all 0.5s ease-in-out;
+}
+@media (max-width: 550px) {
+  .container-agenda-data .title-date {
+    transform: translateX(10px) translateY(18px);
+ }
+}
+@media (max-width: 450px) {
+  .container-agenda-data .title-date {
+    transform: translateX(50px) translateY(18px);
+ }
+}
+.container-agenda-data div[class*="container-collapse-title"], .container-agenda-data div[id*="container-collapse-title"] {
+  height: auto;
+  clip-path: polygon(-15% 0%, 115% 0%, 115% 100%, -15% 100%);
+  width: 100%;
+  transition: all 0.5s ease-in-out;
+}
+.container-agenda-data div[class*="container-collapse-title-change"], .container-agenda-data div[id*="container-collapse-title-change"] {
+  height: auto;
+  clip-path: polygon(-15% 0%, 115% 0%, 115% 0%, -15% 0%);
+  width: 100%;
+  transition: all 0.5s ease-in-out;
+}
+.container-agenda-data .data-height {
+  position: relative;
+  top: 0px;
+  width: 100%;
+  transition: all 0.5s ease-in-out;
+}
+.container-agenda-data .space-around {
+  width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.container-agenda-data .ajust-contain-conference {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+.container-agenda-data .content-collapse .title-collapse {
+  color: white;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 42px;
+  margin: 0px;
+  margin-bottom: 15px;
+}
+.container-agenda-data .content-collapse .content-information {
+  display: flex;
+  width: auto;
+  height: auto;
+  flex-direction: row;
+}
+.container-agenda-data .content-collapse .content-information .content-first-information {
+  width: 300px;
+  position: relative;
+  margin-bottom: 0px;
+  height: auto;
+}
+.container-agenda-data .content-collapse .content-information .content-first-information .p-content {
+  font-style: normal;
+  font-weight: 450;
+  font-size: 16px;
+  line-height: 26px;
+  color: white;
+  margin: 0px;
+  margin-bottom: 5px;
+}
+.container-agenda-data .content-collapse .content-information .content-first-information .p-content .date, .container-agenda-data .content-collapse .content-information .content-first-information .p-content .date2 {
+  position: absolute;
+  right: 25px;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 26px;
+  color: white;
+}
+.container-agenda-data .content-collapse .content-information .content-first-information .p-content .date2 {
+  width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: end;
+}
+.container-agenda-data .content-collapse .content-information .content-first-information .p-content .date-panels {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 26px;
+  color: white;
+}
+@media (max-width: 550px) {
+  .container-agenda-data .content-collapse .content-information .content-first-information .p-content .date, .container-agenda-data .content-collapse .content-information .content-first-information .p-content .date2 {
+    right: 20px;
+ }
+}
+
+.button-add,
+.button-add-2,
+.button-added,
+.button-download {
+    border: none;
+    border-radius: 5px;
+    background: #FE5621;
+    font-style: normal;
+    font-weight: 450;
+    width: 250px;
+    font-size: 12px;
+    padding: 5px 15px;
+    line-height: 21px;
+    color: #FFFFFF;
+    order: 0;
+    flex-grow: 0;
+    transition: all ease-in-out 0.25s;
+    cursor: pointer;
+}
+

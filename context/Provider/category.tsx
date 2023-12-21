@@ -2,13 +2,11 @@ import {
     getCategoriesEndPoint
 } from "../../api";
 
-export const challenge = {
-    challenges: [],
-}
+export const category = []
 
-export const challengeFunctionsProvider = (state:any ,dispatch:any) => {
+export const categoryFunctionsProvider = (state:any ,dispatch:any) => {
 
-    const getCategories = async ({ payload }) => {
+    const getCategories = async () => {
         // yield put(homeActions.setLoading(true));
       
         try {
