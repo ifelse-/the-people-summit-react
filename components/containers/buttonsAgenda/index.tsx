@@ -130,19 +130,19 @@ const ButtonsAgenda = ({
     const downloadDropdownOptions = () => (
         <Menu style={{ position: "relative", bottom: "70px" }}>
             <Menu.Item key="1">
-                <a href="/#" onClick={(e) => onClickDownloadCalendar(e)}>
+                <span onClick={(e) => onClickDownloadCalendar(e)}>
                     Download ICS File
-                </a>
+                </span>
             </Menu.Item>
             <Menu.Item key="2">
-                <a href="/#" onClick={(e) => onClickAddGoogleCalendar(e)}>
+                <span onClick={(e) => onClickAddGoogleCalendar(e)}>
                     Add to Google Calendar
-                </a>
+                </span>
             </Menu.Item>
             <Menu.Item key="3">
-                <a href="/#" onClick={(e) => onClickAddYahooCalendar(e)}>
+                <span onClick={(e) => onClickAddYahooCalendar(e)}>
                     Add to Yahoo Calendar
-                </a>
+                </span>
             </Menu.Item>
         </Menu>
     );
@@ -225,8 +225,7 @@ const ButtonsAgenda = ({
                         DOWNLOAD CALENDAR REMINDER
                     </button>
                     <Dropdown overlay={downloadDropdownOptions}>
-                        <a
-                            href="/#"
+                        <span
                             style={{ position: "absolute", width: "100%", top: "10px", left: "0px", opacity: "0%", height: "35px", zIndex: "1000" }}
                             onClick={(e) => {
                                 e.preventDefault();
@@ -236,7 +235,7 @@ const ButtonsAgenda = ({
                             <Space>
                                 <DownOutlined />
                             </Space>
-                        </a>
+                        </span>
                     </Dropdown>
                 </div>
             }
