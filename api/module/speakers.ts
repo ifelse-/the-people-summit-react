@@ -16,12 +16,18 @@ export const getAllPanelSpeakersAdminEndPonit = (bul, code='') => {
   }
 };
 
-export const getAllPanelsOfOneUserEndPoint = (UserId: string | number, type: string, idConferenceRelation?: string) => {
+export const getAllPanelsOfOneUserEndPoint = (
+  UserId: string | number,
+  type: string,
+  idConferenceRelation?: string,
+  externalSpeaker?: any
+) => {
   return httpClient.get(`public/speakers/all-panel-of-user`, {
     params: {
       id: UserId,
       type,
       idConferenceRelation,
+      externalSpeakerEmail: externalSpeaker?.email || undefined,
     },
   });
 };

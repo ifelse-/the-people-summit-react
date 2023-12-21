@@ -7,9 +7,14 @@ export const speakers = {
 };
 
 export const speakerFunctionsProvider = (state: any, dispatch: any) => {
-  const getAllPanelsOfOneUser = async (userId: any, type: any, idConferenceRelation?: string) => {
+  const getAllPanelsOfOneUser = async (
+    userId: any,
+    type: any,
+    idConferenceRelation?: string,
+    externalSpeaker?: any
+  ) => {
     try {
-      const response = await getAllPanelsOfOneUserEndPoint(userId, type, idConferenceRelation);
+      const response = await getAllPanelsOfOneUserEndPoint(userId, type, idConferenceRelation, externalSpeaker);
 
       if (response.status === 200) {
 
@@ -58,7 +63,7 @@ export const speakerFunctionsProvider = (state: any, dispatch: any) => {
     // yield put(homeActions.setLoading(true));
   
     try {
-      const response = await getAllPanelSpeakersAdminEndPonit(false,'e2fc36b9-bc40-441b-80c0-f0fc5f754cd3');
+      const response = await getAllPanelSpeakersAdminEndPonit(false,process.env.NEXT_CONNECTION_GLOBAL_CONFERENCE);
   
       if (response.status === 200) {
         const { panelsSpeakers } = response.data;

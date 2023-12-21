@@ -89,7 +89,7 @@ interface ContextProps {
   getFilesPostById: (data: any) => any;
 
   //Methods Speakers
-  getAllPanelsOfOneUser: (userId: any, type: any, idConferenceRelation?: string) => any;
+  getAllPanelsOfOneUser: (userId: any, type: any, idConferenceRelation?: string, externalSpeaker?: any) => any;
   addedToPersonalAgenda: (data:any) => any;
   getAllPanelSpeakers: (data:any) => any;
 
