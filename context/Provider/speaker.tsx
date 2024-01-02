@@ -64,7 +64,7 @@ export const speakerFunctionsProvider = (state: any, dispatch: any) => {
     // yield put(homeActions.setLoading(true));
   
     try {
-      const response = await getAllPanelSpeakersAdminEndPonit(false,'e2fc36b9-bc40-441b-80c0-f0fc5f754cd3');
+      const response = await getAllPanelSpeakersAdminEndPonit(false,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a');
   
       if (response.status === 200) {
         const { panelsSpeakers } = response.data;
