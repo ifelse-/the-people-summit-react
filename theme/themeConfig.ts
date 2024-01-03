@@ -11,6 +11,10 @@ const theme: ThemeConfig = {
     },
     Tabs:{
       itemColor: '#776788'
+    },
+    Pagination: {
+      itemActiveBg: '#A80845',
+      colorText: '#fff9'
     }
   },
 };
