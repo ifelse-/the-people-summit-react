@@ -8,12 +8,21 @@ import PopupSpeakerSummit from "../../components/antdComponents/PopupSpeakerSumm
 import Link from "next/link";
 import { INTERNAL_LINKS_SUMMIT } from "../../enum";
 import { getAllSpeakersFromAPI } from "../../api";
-import { Divider } from "antd";
+import { Divider, Pagination } from "antd";
 import { SpeakerProps } from "../../interfaces/speakers";
 
 const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConferenceRelation }) => {
   const [openModal, setOpenModal] = useState(false);
   const [userSelected, setUserSelected] = useState<any>({});
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 15;
+  const indexOfLastItem = currentPage * itemsPerPage;
+  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+  const currentSpeakers = speakersProps?.speakers?.slice(indexOfFirstItem, indexOfLastItem);
+
+  const handleChangePage = (page: number) => {
+    setCurrentPage(page);
+  };
 
   const handleModalShowUser = async (visible = false, speaker = {}) => {
     setOpenModal(visible);
@@ -77,9 +86,20 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
               return <CustomSpeakerSummit speaker={speaker} funModal={handleModalShowUser} key={index} />;
             })}
             <Divider className={Style["divider"]} />
-            {(speakersProps?.speakers || []).map((speaker: SpeakerProps, index: number) => {
+            {(currentSpeakers || []).map((speaker: SpeakerProps, index: number) => {
               return <CustomSpeakerSummit speaker={speaker} funModal={handleModalShowUser} key={index} />;
             })}
+            {speakersProps?.speakers?.length > 0 &&
+              <div style={{ width: '100%' }}>
+                <Pagination
+                  current={currentPage}
+                  total={speakersProps?.speakers?.length}
+                  pageSize={itemsPerPage}
+                  onChange={handleChangePage}
+                  style={{ marginTop: '20px', textAlign: 'center' }}
+                />
+              </div>
+            }
             <div className={Style["meliuk-1"]} />
           </div>
         </div>

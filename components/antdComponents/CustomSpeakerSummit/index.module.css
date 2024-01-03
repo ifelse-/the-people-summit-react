@@ -1,11 +1,21 @@
+.speakers-card{
+  display: grid;
+  /* flex-direction: column; */
+  /* justify-content: space-between; */
+  /* align-items: center; */
+  grid-template-rows: 2fr 1fr;
+}
+
 .speakers-card .picture-profile {
   width: 250px;
   height: 250px;
+  margin: 0 auto;
 }
 
 .speakers-card .content-container {
   display: flex;
   justify-content: center;
+  gap: 10px;
 }
 
 .speakers-card .content-container .linkedin-icon {
@@ -19,7 +29,11 @@
 
 .speakers-card .content-container .content {
   text-align: center;
-  max-width: 170px;
+  max-width: 225px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  /* justify-content: space-between; */
 }
 
 .speakers-card .content-container .content .name {

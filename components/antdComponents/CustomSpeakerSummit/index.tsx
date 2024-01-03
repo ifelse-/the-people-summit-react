@@ -2,9 +2,7 @@ import { Dispatch, SetStateAction } from "react";
 import { Avatar, Divider } from "antd";
 
 import Style from "./index.module.css";
-import Image from "next/image";
 import { SpeakerProps } from "../../../interfaces/speakers";
-import IconLogo from "../../../public/img/profile-test-summit.svg";
 
 interface IProps {
   text?: string;
@@ -45,15 +43,17 @@ const CustomSpeakerSummit = ({ speaker, funModal }: SProps) => {
         <div className={Style["content"]}>
           <p className={Style["name"]}>{`${firstName} ${lastName}`}</p>
           <p className={Style["profession"]}>{titleProfessions}</p>
-          <Divider className={Style["divider"]} />
-          <p
-            className={Style["text-click-here"]}
-            onClick={() => {
-              funModal(true, speaker);
-            }}
-          >
-            Click here to see Bio/Session
-          </p>
+          <div>
+            <Divider className={Style["divider"]} />
+            <p
+              className={Style["text-click-here"]}
+              onClick={() => {
+                funModal(true, speaker);
+              }}
+              >
+              Click here to see Bio/Session
+            </p>
+          </div>
         </div>
       </div>
     </div>
