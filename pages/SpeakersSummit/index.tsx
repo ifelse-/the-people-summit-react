@@ -15,13 +15,18 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
   const [openModal, setOpenModal] = useState(false);
   const [userSelected, setUserSelected] = useState<any>({});
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 15;
+  const [itemsPerPage, setItemsPerPage] = useState(15);
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentSpeakers = speakersProps?.speakers?.slice(indexOfFirstItem, indexOfLastItem);
 
-  const handleChangePage = (page: number) => {
-    setCurrentPage(page);
+  const handleChangePage = (page: number, pageSize: number) => {
+    setItemsPerPage(pageSize);
+    if (itemsPerPage !== pageSize) {
+      setCurrentPage(1);
+    } else {
+      setCurrentPage(page);
+    }
   };
 
   const handleModalShowUser = async (visible = false, speaker = {}) => {
@@ -94,9 +99,11 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
                 <Pagination
                   current={currentPage}
                   total={speakersProps?.speakers?.length}
-                  pageSize={itemsPerPage}
+                  defaultPageSize={15}
                   onChange={handleChangePage}
+                  pageSizeOptions={['10', '15', '20', '30']}
                   style={{ marginTop: '20px', textAlign: 'center' }}
+                  selectPrefixCls="my-custom-select"
                 />
               </div>
             }
