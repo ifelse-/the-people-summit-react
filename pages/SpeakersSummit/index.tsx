@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Style from "./index.module.css";
 
 import { GetStaticProps, NextPage } from "next";
@@ -16,9 +16,10 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
   const [userSelected, setUserSelected] = useState<any>({});
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(15);
+  const [allSpeakers, setAllSpeakers] = useState({ speakers: speakersProps?.speakers, keynote: speakersProps?.keynote });
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-  const currentSpeakers = speakersProps?.speakers?.slice(indexOfFirstItem, indexOfLastItem);
+  const [currentSpeakers, setCurrentSpeakers] = useState(speakersProps?.speakers?.slice(indexOfFirstItem, indexOfLastItem))
 
   const handleChangePage = (page: number, pageSize: number) => {
     setItemsPerPage(pageSize);
@@ -32,8 +33,23 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
   const handleModalShowUser = async (visible = false, speaker = {}) => {
     setOpenModal(visible);
     setUserSelected(speaker);
-    // await getAllSpeakersFromAPI(true, 51);
   };
+
+  useEffect(() => {
+    const getAllSpeakers = async () => {
+      const response: any = await getAllSpeakersFromAPI(true, '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a');
+      
+      setAllSpeakers({
+        speakers: response?.data?.speakers ? response?.data?.speakers : [],
+        keynote: response.data?.keynoteSpeakers ? response?.data?.keynoteSpeakers : [],
+      })
+    };
+    getAllSpeakers();
+  }, []);
+
+  useEffect(() => {
+    setCurrentSpeakers(allSpeakers?.speakers?.slice(indexOfFirstItem, indexOfLastItem));
+  }, [allSpeakers, indexOfFirstItem, indexOfLastItem]);
 
   return (
     <LayoutSummit title="Speakers">
@@ -87,18 +103,18 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
           <h3 className={Style["subtitle"]}>The Speakers</h3>
           <p className={Style["second-text"]}>Keynote Speakers</p>
           <div className={Style["container-speakers-cards"]}>
-            {(speakersProps?.keynote || []).map((speaker: SpeakerProps, index: number) => {
+            {(allSpeakers?.keynote || []).map((speaker: SpeakerProps, index: number) => {
               return <CustomSpeakerSummit speaker={speaker} funModal={handleModalShowUser} key={index} />;
             })}
             <Divider className={Style["divider"]} />
             {(currentSpeakers || []).map((speaker: SpeakerProps, index: number) => {
               return <CustomSpeakerSummit speaker={speaker} funModal={handleModalShowUser} key={index} />;
             })}
-            {speakersProps?.speakers?.length > 0 &&
+            {allSpeakers?.speakers?.length > 0 &&
               <div style={{ width: '100%' }}>
                 <Pagination
                   current={currentPage}
-                  total={speakersProps?.speakers?.length}
+                  total={allSpeakers?.speakers?.length}
                   defaultPageSize={15}
                   onChange={handleChangePage}
                   pageSizeOptions={['10', '15', '20', '30']}

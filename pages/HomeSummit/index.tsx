@@ -21,6 +21,7 @@ import CustomSpeakerSummit from "../../components/antdComponents/CustomSpeakerSu
 import PopupSpeakerSummit from "../../components/antdComponents/PopupSpeakerSummit";
 import { INTERNAL_LINKS_SUMMIT } from "../../enum";
 import { SpeakerProps } from "../../interfaces/speakers";
+import { getAllSpeakersFromAPI } from "../../api";
 
 interface Props {
   speakersProps: {
@@ -33,6 +34,7 @@ interface Props {
 const HomeSummit = ({ speakersProps, idConferenceRelation }: Props) => {
   const [openModal, setOpenModal] = useState(false);
   const [userSelected, setUserSelected] = useState<any>({});
+  const [allSpeakers, setAllSpeakers] = useState({ speakers: speakersProps?.speakers, keynote: speakersProps?.keynote });
   const router = useRouter();
 
   // const [openModal, setOpenModal] = useState(false);
@@ -57,7 +59,19 @@ const HomeSummit = ({ speakersProps, idConferenceRelation }: Props) => {
     console.log(key);
   };
 
-  const description = "This is a description.";
+  useEffect(() => {
+    const getAllSpeakers = async () => {
+      const response: any = await getAllSpeakersFromAPI(true, '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a');
+
+      setAllSpeakers({
+        speakers: response?.data?.speakers ? response?.data?.speakers?.slice(0, 20) : [],
+        keynote: response?.data?.keynoteSpeakers ? response?.data?.keynoteSpeakers?.slice(0, 20) : [],
+      })
+    };
+
+    getAllSpeakers();
+  }, []);
+
   const items: TabsProps["items"] = [
     {
       key: "1",
@@ -313,11 +327,11 @@ const HomeSummit = ({ speakersProps, idConferenceRelation }: Props) => {
           <h3 className={Style["subtitle"]}>The Speakers</h3>
           <p className={Style["second-text"]}>Keynote Speakers</p>
           <div className={Style["container-speakers-cards"]}>
-            {(speakersProps?.keynote || []).map((speaker: SpeakerProps, index: number) => {
+            {(allSpeakers?.keynote || []).map((speaker: SpeakerProps, index: number) => {
               return <CustomSpeakerSummit speaker={speaker} funModal={handleModalShowUser} key={index} />;
             })}
             <Divider className={Style["divider"]} />
-            {(speakersProps?.speakers || []).map((speaker: SpeakerProps, index: number) => {
+            {(allSpeakers?.speakers || []).map((speaker: SpeakerProps, index: number) => {
               return <CustomSpeakerSummit speaker={speaker} funModal={handleModalShowUser} key={index} />;
             })}
 
