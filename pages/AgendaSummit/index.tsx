@@ -30,7 +30,7 @@ import { GetStaticProps, NextPage } from "next";
 import { getAllPanelSpeakersAdminEndPonit } from "../../api";
 
 const Agenda: NextPage<any> = ({ agendaProps }) => {
-  const [agenda, setAgenda] = useState(agendaProps?.agenda);
+  const [agenda, setAgenda] = useState();
   const { category:allCategories, getAllPanelsOfOneUser, getAllPanelSpeakers, userProfile, speakers } = useContext( Context );
 
   const { allPanelsOfOneUser:mySessions, allPanels } = speakers
@@ -354,7 +354,7 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
     )
   })
 
-  const panelsAgenda = filterPanels(fixDistribution(allPanels.length > 0 ? allPanels : agenda))?.map((panels, index) => {
+  const panelsAgenda = filterPanels(fixDistribution(allPanels.length > 0 ? allPanels : (agenda ? agenda : agendaProps?.agenda)))?.map((panels, index) => {
 
     // if (maxLength !== undefined) {
     //     if (maxLength < index + 1) {

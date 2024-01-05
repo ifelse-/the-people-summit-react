@@ -34,7 +34,7 @@ interface Props {
 const HomeSummit = ({ speakersProps, idConferenceRelation }: Props) => {
   const [openModal, setOpenModal] = useState(false);
   const [userSelected, setUserSelected] = useState<any>({});
-  const [allSpeakers, setAllSpeakers] = useState({ speakers: speakersProps?.speakers, keynote: speakersProps?.keynote });
+  const [allSpeakers, setAllSpeakers] = useState<any>();
   const router = useRouter();
 
   // const [openModal, setOpenModal] = useState(false);
@@ -327,11 +327,11 @@ const HomeSummit = ({ speakersProps, idConferenceRelation }: Props) => {
           <h3 className={Style["subtitle"]}>The Speakers</h3>
           <p className={Style["second-text"]}>Keynote Speakers</p>
           <div className={Style["container-speakers-cards"]}>
-            {(allSpeakers?.keynote || []).map((speaker: SpeakerProps, index: number) => {
+            {(allSpeakers?.keynote ? (allSpeakers?.keynote || []) : (speakersProps?.keynote || [])).map((speaker: SpeakerProps, index: number) => {
               return <CustomSpeakerSummit speaker={speaker} funModal={handleModalShowUser} key={index} />;
             })}
             <Divider className={Style["divider"]} />
-            {(allSpeakers?.speakers || []).map((speaker: SpeakerProps, index: number) => {
+            {(allSpeakers?.speakers ? (allSpeakers?.speakers || []) : (speakersProps?.speakers || [])).map((speaker: SpeakerProps, index: number) => {
               return <CustomSpeakerSummit speaker={speaker} funModal={handleModalShowUser} key={index} />;
             })}
 
