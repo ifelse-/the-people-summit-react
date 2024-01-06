@@ -6,9 +6,11 @@ import Style from "./index.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { Context } from '../../context';
 import { Carousel, Divider, Modal, Steps, Tabs, Timeline } from "antd";
 import type { TabsProps } from "antd";
 import { CustomButtonSummit, LayoutSummit } from "../../components";
+import Arrow from "../../public/img/arrow-conference.svg";
 // images
 import IconLogoHacking from "../../public/img/Logo-header.svg";
 import IconLogoChangingWork from "../../public/img/Changing Work light.png";
@@ -19,23 +21,397 @@ import IconArrowLeft from "../../public/img/fluent_arrow-up-16-filled-left-summi
 import IconArrowRight from "../../public/img/fluent_arrow-up-16-filled-rigth-summit.svg";
 import CustomSpeakerSummit from "../../components/antdComponents/CustomSpeakerSummit";
 import PopupSpeakerSummit from "../../components/antdComponents/PopupSpeakerSummit";
-import { INTERNAL_LINKS_SUMMIT } from "../../enum";
+import { INTERNAL_LINKS, INTERNAL_LINKS_SUMMIT } from "../../enum";
 import { SpeakerProps } from "../../interfaces/speakers";
-import { getAllSpeakersFromAPI } from "../../api";
+import { getAllPanelSpeakersAdminEndPonit, getAllSpeakersFromAPI } from "../../api";
+import ButtonsAgenda from "../../components/containers/buttonsAgenda";
+import CollapseComponent from "../../components/antdComponents/CollapseComponent";
+import { convertToLocalTime } from "../../utils/format";
+import MemberSpeakers from "../../components/containers/templateEvent/MembersSpeakers";
+import moment from "moment";
+import TimezoneList from "../../enum/TimezoneList";
 
 interface Props {
   speakersProps: {
     speakers: any;
     keynote: [SpeakerProps];
   };
+  agendaProps: any;
   idConferenceRelation: string | null;
 }
 
-const HomeSummit = ({ speakersProps, idConferenceRelation }: Props) => {
+const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps }: Props) => {
+  const { category:allCategories, getAllPanelsOfOneUser, getAllPanelSpeakers, userProfile, speakers } = useContext( Context );
   const [openModal, setOpenModal] = useState(false);
   const [userSelected, setUserSelected] = useState<any>({});
   const [allSpeakers, setAllSpeakers] = useState<any>();
   const router = useRouter();
+  const [agenda, setAgenda] = useState();
+  const [dataCategoriesState, setDataCategoriesState] = useState<any>({});
+  const [bulModalConfirmDetail, setBulModalConfirmDetail] = useState(false)
+  const [bulModal, setBulModal] = useState(false)
+  const [startDate, setStartDate] = useState('')
+  const [changeSituation, setChangeSituation] = useState(false)
+  const [timeZone, setTmeZone] = useState('')
+  const [statePanel, setStatePanel] = useState({
+      id: '',
+      link: '',
+      type: ''
+  })
+
+  const { allPanelsOfOneUser: mySessions, allPanels } = speakers
+    
+  let clockAnimation;
+  let clockAnimation2;
+
+  useEffect(() => {
+      let objectAllCategories = {}
+
+      allCategories.forEach((category) => {
+          objectAllCategories[`${category.value}`] = category.title
+      })
+
+      setDataCategoriesState(objectAllCategories)
+  }, [allCategories])
+
+  useEffect(() => {
+      if (userProfile.id !== -1) {
+        getAllPanelsOfOneUser(userProfile.id, "mySessionss", '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a' )
+      }
+      getAllPanelSpeakers("All")
+  }, [userProfile])
+
+  const updateData = () => {
+      if (userProfile.id !== -1) {
+        getAllPanelsOfOneUser(userProfile.id, "mySessionss", '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a' )
+      }
+  }
+
+  const searchTimeZone = (timezone) => {
+      let currentTimezone:any = TimezoneList.find((item) => item.value === timezone);
+
+      if (currentTimezone) {
+          currentTimezone = currentTimezone.utc[0];
+      } else {
+          currentTimezone = timezone;
+      }
+
+      return currentTimezone
+  }
+
+  const content = (panels) => {
+
+    let categories
+    let bulTime
+
+    if (dataCategoriesState !== undefined) {
+        categories = panels?.category?.map((data, index) => {
+            if (panels?.category?.length !== index + 1) {
+                return (<span className={Style["date-panels"]} key={index}> {dataCategoriesState[data]} |</span>)
+            } else {
+                return (<span className={Style["date-panels"]} key={index}> {dataCategoriesState[data]}</span>)
+            }
+        })
+    }
+
+    const dateNow = moment(moment.utc(), 'YYYY-MM-DD hh:mm a').tz(searchTimeZone(panels?.timeZone))?.format('YYYYMMDDHHmm')
+
+    if (panels?.type === "Panels") {
+        bulTime = ((Number(dateNow) >= Number(moment(panels?.startDate, "YYYY-MM-DD hh:mm a")?.subtract(5, 'minute')?.format('YYYYMMDDHHmm'))) === true)
+    } else {
+        bulTime = ((Number(dateNow) >= Number(moment(panels?.startDate, "YYYY-MM-DD hh:mm a")?.subtract(5, 'minute')?.format('YYYYMMDDHHmm'))) === true
+            && (Number(dateNow) < Number(moment(panels?.endDate, "YYYY-MM-DD hh:mm a")?.add(1, 'minute')?.format('YYYYMMDDHHmm'))) === true)
+    }
+
+    return (
+        <div className={Style["content-collapse"]} key={panels?.id}>
+            <p className={Style["title-collapse"]}>{panels?.panelName}</p>
+            <div className={Style["content-information"]}>
+                <div className={Style["content-first-information"]}>
+                    <button
+                        className={Style["button-add-2"]}
+                        style={{ marginTop: '-5px', marginBottom: '15px' }}
+                        onClick={(e) => {
+                            e.preventDefault()
+                            if (bulTime) {
+                                if (localStorage.getItem("community") === null) {
+                                    setStatePanel({
+                                        id: panels?.id,
+                                        link: panels?.link,
+                                        type: panels?.type
+                                    })
+                                    setChangeSituation(true)
+                                    setBulModal(true)
+                                } else {
+                                    if (panels?.type === 'Panels') {
+                                        window.open(`${INTERNAL_LINKS.MICRO_CONFERENCE}/${panels?.id}?type=2023`, "_blank");
+                                    } else {
+                                        window.open(`${panels?.link}`, "_blank");
+                                    }
+                                }
+                            } else {
+                                setTmeZone(panels?.timeZone)
+                                setStartDate(panels?.startDate)
+                                setBulModalConfirmDetail(true)
+                            }
+                        }}
+                    >JOIN SESSION</button>
+                    <p className={Style["p-content"]}>Start Time:
+                        <span className={Style["date"]}> {convertToLocalTime(panels?.startDate, panels?.timeZone).format("MM-DD-YYYY hh:mm a")}</span>
+                    </p>
+                    <p className={Style["p-content"]}>End Time:
+                        <span className={Style["date"]}> {convertToLocalTime(panels?.endDate, panels?.timeZone).format("MM-DD-YYYY hh:mm a")}</span>
+                    </p>
+                    <p className={Style["p-content"]}>Timezone:
+                        <span className={Style["date2"]}>{moment.tz.guess()}</span>
+                    </p>
+                    <p className={Style["p-content"]}>Session type:
+                      <span className={Style["date"]}>{panels?.type}</span>
+                    </p>
+                    {(panels.type === "Panels") &&
+                        <p className={Style["p-content"]}>Panel Topics: {categories}</p>
+                    }
+                    {(panels.type === "Simulations") &&
+                        <p className={Style["p-content"]}>Simulation Topics: {categories}</p>
+                    }
+                    {(panels?.hrCreditsBoolean !== undefined && panels?.hrCreditsBoolean !== '')
+                        &&
+                        <p className={Style["p-content"]}>Does this session offer HR credits?:  <span className={Style["date-panels"]}>{(panels?.hrCreditsBoolean === 'No')
+                            ? 'NO'
+                            : `YES (${panels?.numberOfHRCredits} SHRM + ${panels?.numberOfHRCredits} HRCI | Credit Type: ${panels?.typeHrCredits})`
+                        }</span></p>}
+                </div>
+
+            </div>
+        </div>
+    )
+}
+
+const dataIterated = (panels) => (
+    <div className={Style["ajust-contain-conference"]}>
+        {panels?.SpeakerMemberPanels?.map((user) => {
+            return (
+              
+                <MemberSpeakers
+                  isAdmin={false} 
+                  remove={() => {}}
+                  key={user?.id}
+                  usersPanel={user}
+                />
+            )
+        })}
+    </div>
+)
+
+const dataStatic = (panels) => (
+    <p className={Style["container-panel-speaker-parraf"]} style={{ marginBottom: "40px", fontSize: "18px" }}>
+        Description: <span className={Style["not-bold"]}>{panels?.description}</span>
+    </p>
+)
+
+const activeCollapse = (e) => {
+    let targetContainer = e?.target?.parentElement?.parentElement?.parentElement?.children[1]?.children[0]
+    let targetHeight = e?.target?.parentElement?.parentElement?.parentElement?.children[1]
+    let targetContainerHeight = targetContainer?.clientHeight
+
+    targetHeight.style.cssText = `height: ${targetContainerHeight}px;`
+
+    if (e.target.id === "arrow-title") {
+        clearTimeout(clockAnimation)
+        clockAnimation2 = setTimeout(() => {
+            targetHeight.style.cssText = `height: auto;`
+        }, 500);
+        targetContainer.style.cssText = 'position:relative;'
+        e.target.id = "arrow-title-change"
+        e.target.style = "position:absolute; width: 22px; height: 34px; top: 10px; left: -18px; transform: rotateZ(-90deg) rotateY(180deg); transition: all 0.5s ease-in-out;"
+        targetContainer.className = "container-collapse-title"
+        targetContainer.style = "height: auto; clip-path: polygon(-15% 0%, 115% 0%, 115% 100%, -15% 100%); width: 100%; transition: all 0.5s ease-in-out;"
+    } else {
+        clockAnimation = setTimeout(() => {
+            targetContainer.style.cssText = 'position:absolute;'
+        }, 490);
+        clearTimeout(clockAnimation2)
+        setTimeout(() => {
+            targetHeight.style.cssText = `height: 0px;`
+        }, 10);
+        e.target.id = "arrow-title"
+        e.target.style="position:absolute; width: 22px; height: 34px; top: 10px; left: -18px; transform: rotateZ(0deg) rotateY(0deg); transition: all 0.5s ease-in-out;"
+        targetContainer.className = "container-collapse-title-change"
+        targetContainer.style = "height: auto; clip-path: polygon(-15% 0%, 115% 0%, 115% 0%, -15% 0%); width: 100%; transition: all 0.5s ease-in-out; position: absolute;"
+    }
+}
+
+const filterPanels = (data) => {
+  let newData = []
+
+  data.forEach((info) => {
+
+    let infoFilter = info?.filter((dataInfo) => dataInfo.status === 'active')
+
+    if (infoFilter[0] !== undefined) {
+        newData = [...newData, [...infoFilter]]
+    }
+  })
+
+  return newData
+}
+
+const fixDistribution = (data) => {
+  let arrayFixed = [];
+  let num = -1;
+  let titlesDateReady;
+
+  const arrayOrderTime = data.sort((a, b) => {
+    let aTime:any = convertToLocalTime(a.startDate, a.timeZone).format("YYYY");
+    let bTime:any = convertToLocalTime(b.startDate, b.timeZone).format("YYYY");
+
+    let aTimeRest:any = convertToLocalTime(a.startDate, a.timeZone).format(
+      "MMDDHHmm"
+    );
+    let bTimeRest:any = convertToLocalTime(b.startDate, b.timeZone).format(
+      "MMDDHHmm"
+    );
+
+    return Number(bTime - bTimeRest) - Number(aTime - aTimeRest);
+  });
+
+  for (let i = 0; i < arrayOrderTime.length; i++) {
+    let dateNow = arrayOrderTime[i].startDate;
+    let timezone = arrayOrderTime[i].timeZone;
+    if (
+      titlesDateReady !== convertToLocalTime(dateNow, timezone).format().substring(0, 10)
+    ) {
+      titlesDateReady = convertToLocalTime(dateNow, timezone)
+        .format()
+        .substring(0, 10);
+      num++;
+      if (!arrayFixed[num]) {
+        arrayFixed.push([]);
+      }
+      arrayFixed[num].push(arrayOrderTime[i]);
+    } else {
+      arrayFixed[num].push(arrayOrderTime[i]);
+    }
+  }
+
+  return arrayFixed
+}
+
+let myPanelsAgenda = filterPanels(fixDistribution(mySessions))?.map((panels, index) => {
+
+  // if (maxLength !== undefined) {
+  //     if (maxLength < index + 1) {
+  //         return (<div key={index}></div>)
+  //     }
+  // }
+
+  let startTime = convertToLocalTime(panels[0]?.startDate, panels[0]?.timeZone)
+
+  return (
+    <div key={index} id={`${index}`}>
+      <div className={Style["title-date"]}>
+          <div className={Style["container-arrow-title"]}>
+              <Image src={Arrow} className={Style["arrow-title"]} style={{position:'absolute',width: "22px", height: "34px", top: "10px", left: "-18px", transform: "rotateZ(0deg) rotateY(0deg)", transition: "all 0.5s ease-in-out",}} id='arrow-title' alt="arrow-title" onClick={(e) => activeCollapse(e)} />
+          </div>
+          {startTime.format("dddd, MMMM DD")}<sup>{startTime.format("Do").slice(-2)}</sup>
+      </div>
+      <div className={Style["data-height"]} style={{ height: "0px" }}>
+          <div className={Style["container-collapse-title-change"]} style={{ height: "auto", clipPath: "polygon(-15% 0%, 115% 0%, 115% 0%, -15% 0%)", width: "100%", transition: "all 0.5s ease-in-out", position: "absolute", }}>
+              {panels?.map((panel:any, index:any) => {
+                  return (
+                    <CollapseComponent
+                      key={index}
+                      index={panel?.id}
+                      informationCollapse={content(panel)}
+                      buttons={
+                          <ButtonsAgenda
+                            setActiveMessages={() => {}}
+                            panels={panel}
+                            allMySessions={mySessions}
+                            updateData={updateData}
+                          />
+                      }
+                      className={"container-panel"}
+                      dataIterated={dataIterated(panel)}
+                      dataStatic={dataStatic(panel)}
+                      bulMessage={(panel?.type === "Simulations") ? false : true}
+                    />
+                  )
+              })}
+          </div>
+      </div>
+  </div>
+  )
+})
+
+const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length > 0 ? allPanels : (agenda ? agenda : agendaProps?.agenda)))?.map((panels, index) => {
+
+  let startTime = convertToLocalTime(panels[0]?.startDate, panels[0]?.timeZone)
+
+  return {
+    key: index?.toString(),
+    label: (
+      <div className={Style["tab-container"]}>
+        <h4 className={Style["day"]}>{startTime.format("dddd")}</h4>
+        <div className={Style["container-date"]}>
+          <p className={Style["p-date"]}>
+            {startTime.format("DD")} <span>{startTime.format("MMMM")}</span>
+          </p>
+        </div>
+      </div>
+    ),
+    children: (
+      <div className={Style["container-agenda-data"]}>
+        {(panels || [])?.map((panel: any, index: number) => {
+
+          return <div
+          className={Style['container-panel']}
+          key={index}
+          // style={bulArrow ? {background: 'rgb(91 38 225 / 48%)', color: 'white'} : { marginLeft: "0px", boxShadow: "rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px" }}
+        >
+          {true && <img className={Style["arrow"]} src={Arrow.src} alt="arrow" />}
+          {true && <div className={Style["detail-border"]}></div>}
+          {content(panel)}
+            <div className={Style["container-button"]}>
+              <ButtonsAgenda
+                setActiveMessages={() => {}}
+                panels={panel}
+                allMySessions={mySessions}
+                updateData={updateData}
+              />
+            </div>
+          {/* {bulShowMore && (
+            <p
+              className={Style["button-more-information"]}
+              onClick={() => {
+                collapseFunction();
+              }}
+            >
+              {`${visibleConfirmApply ? "Less" : "More"} information`}
+            </p>
+          )} */}
+          {/* <div
+            className={Style[`${visibleConfirmApply ? "collapseContaintTrue" : "collapseContaintFalse"}`]}
+            ref={memberRef}
+            style={{ opacity: `${visibleConfirmApply ? "100%" : "0%"}` }}
+          >
+            {dataIterated?.props?.children?.length > 0 && dataIterated?.props?.children?.length !== undefined ? (
+              <>
+                {dataStatic}
+                {dataIterated}
+              </>
+            ) : (
+              <>
+                {dataStatic}
+                {bulMessage ? <NoItemsMessageCard message={`There aren't members in this panel.`} /> : <div></div>}
+              </>
+            )}
+          </div> */}
+        </div>
+        })}
+      </div>)
+  }
+})
 
   // const [openModal, setOpenModal] = useState(false);
   // const [text, setText] = useState([]);
@@ -60,162 +436,23 @@ const HomeSummit = ({ speakersProps, idConferenceRelation }: Props) => {
   };
 
   useEffect(() => {
+    const getAgenda = async () => {
+      const response:any = await getAllPanelSpeakersAdminEndPonit(true,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a')
+      setAgenda(response?.data?.panelsSpeakers ? response?.data?.panelsSpeakers : [])
+    };
+
     const getAllSpeakers = async () => {
       const response: any = await getAllSpeakersFromAPI(true, '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a');
-
+        
       setAllSpeakers({
         speakers: response?.data?.speakers ? response?.data?.speakers?.slice(0, 20) : [],
         keynote: response?.data?.keynoteSpeakers ? response?.data?.keynoteSpeakers?.slice(0, 20) : [],
       })
     };
-
+    
+    getAgenda();
     getAllSpeakers();
   }, []);
-
-  const items: TabsProps["items"] = [
-    {
-      key: "1",
-      label: (
-        <div className={Style["tab-container"]}>
-          <h4 className={Style["day"]}>First Day</h4>
-          <div className={Style["container-date"]}>
-            <p className={Style["p-date"]}>
-              25 <span>March, Monday</span>
-            </p>
-          </div>
-        </div>
-      ),
-      children: (
-        <Timeline
-          mode="left"
-          style={{ marginTop: "48px", maxWidth: "max-content", paddingLeft: 0 }}
-          items={[
-            {
-              dot: <div className={Style["dot-custom"]}>1</div>,
-              label: <p className={Style["date-custom"]}>09:00 AM - 10:00 AM</p>,
-              children: (
-                <div className={Style["content-custom"]}>
-                  <p className={Style["title-custom"]}>Registration & Coffee</p>
-                  <p className={Style["text-custom"]}>
-                    Register your personal data in customer service and take coffee before entering the room
-                  </p>
-                </div>
-              ),
-            },
-            {
-              dot: <div className={Style["dot-custom"]}>2</div>,
-              label: <p className={Style["date-custom"]}>10:00 AM - 11:30 AM</p>,
-              children: (
-                <div className={Style["content-custom"]}>
-                  <p className={Style["title-custom"]}>Plan & Conduct User Research</p>
-                  <p className={Style["text-custom"]}>
-                    Many early researchers are challanged by aspect of the design and implementation of research studies
-                    as well the efective dissemination ...
-                  </p>
-                </div>
-              ),
-            },
-            {
-              dot: <div className={Style["dot-custom"]}>3</div>,
-              label: <p className={Style["date-custom"]}>11:30 AM - 12:00 PM</p>,
-              children: (
-                <div className={Style["content-custom"]}>
-                  <p className={Style["title-custom"]}>Q&A For Speaker</p>
-                  <p className={Style["text-custom"]}>
-                    Register your personal data in customer service and take food before entering the room
-                  </p>
-                </div>
-              ),
-            },
-            {
-              dot: <div className={Style["dot-custom"]}>4</div>,
-              label: <p className={Style["date-custom"]}>12:00 PM - 13:00 PM</p>,
-              children: (
-                <div className={Style["content-custom"]}>
-                  <p className={Style["title-custom"]}>Launch Break</p>
-                </div>
-              ),
-            },
-            {
-              dot: <div className={Style["dot-custom"]}>5</div>,
-              label: (
-                <>
-                  <p className={Style["date-custom"]}>11:30 AM - 12:00 PM</p>
-
-                  <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT.AGENDA_SUMMIT} passHref>
-                    <p
-                      style={{
-                        cursor: "pointer",
-                        marginTop: "36px",
-                        fontSize: "16px",
-                        fontWeight: "400",
-                        fontFamily: "Plus Jakarta Sans",
-                        color: "#fff",
-                        marginRight: "34px",
-                      }}
-                    >
-                      See More...
-                    </p>
-                  </Link>
-                </>
-              ),
-              children: (
-                <div className={Style["content-custom"]}>
-                  <p className={Style["title-custom"]}>Research For The Right Thing</p>
-                  <p className={Style["text-custom"]}>
-                    Research encompasses a cariety of investigative methods used to add context and insight to the
-                    design process
-                  </p>
-                </div>
-              ),
-            },
-          ]}
-        />
-      ),
-    },
-    {
-      key: "2",
-      label: (
-        <div className={Style["tab-container"]}>
-          <h4 className={Style["day"]}>Second Day</h4>
-          <div className={Style["container-date"]}>
-            <p className={Style["p-date"]}>
-              26 <span>March, Tuesday</span>
-            </p>
-          </div>
-        </div>
-      ),
-      children: "Content of Tab Pane 2",
-    },
-    {
-      key: "3",
-      label: (
-        <div className={Style["tab-container"]}>
-          <h4 className={Style["day"]}>Third Day</h4>
-          <div className={Style["container-date"]}>
-            <p className={Style["p-date"]}>
-              27 <span>March, Wednesday</span>
-            </p>
-          </div>
-        </div>
-      ),
-      children: "Content of Tab Pane 3",
-    },
-    {
-      key: "4",
-      label: (
-        <div className={Style["tab-container"]}>
-          <h4 className={Style["day"]}>Final Day</h4>
-          <div className={Style["container-date"]}>
-            <p className={Style["p-date"]}>
-              28 <span>March, Wednesday</span>
-            </p>
-          </div>
-        </div>
-      ),
-      children: "Content of Tab Pane 4",
-    },
-  ];
 
   return (
     <LayoutSummit title="Home">
@@ -804,7 +1041,7 @@ const HomeSummit = ({ speakersProps, idConferenceRelation }: Props) => {
               />
             </div>
             <div className={Style["content-right"]}>
-              <Tabs defaultActiveKey="1" items={items} onChange={onChange} style={{ overflow: "auto" }} />
+              <Tabs defaultActiveKey="1" items={items} onChange={onChange} />
             </div>
           </div>
         </div>

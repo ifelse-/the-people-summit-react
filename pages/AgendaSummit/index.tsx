@@ -539,7 +539,7 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
                 }}
               />
             </div>
-            <div className={Style["content-right"]} style={{maxWidth:'750px', width:'100%', marginBottom:'40px'}}>
+            <div className={Style["content-right"]} style={{maxWidth:'750px', width:'100%', marginBottom:'40px', zIndex: 10}}>
               <Tabs
                 defaultActiveKey="1"
                 items={items}
@@ -558,7 +558,6 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
 
 
 export const getStaticProps: GetStaticProps = async () => {
-
   const responses3:any = await getAllPanelSpeakersAdminEndPonit(true,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a')
 
   return {
