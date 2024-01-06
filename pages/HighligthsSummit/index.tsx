@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Style from "./index.module.css";
+import { GetStaticProps, NextPage } from "next";
 
 import { Tabs, Timeline } from "antd";
 import type { TabsProps } from "antd";
@@ -8,7 +9,7 @@ import Link from "next/link";
 import { useRouter } from 'next/navigation';
 import { INTERNAL_LINKS_SUMMIT } from "../../enum";
 
-const Highlights = () => {
+const Highlights: NextPage<any> = () => {
   const router = useRouter();
   const onChange = (key: string) => {
     console.log(key);
@@ -232,6 +233,16 @@ const Highlights = () => {
       </div> */}
     </LayoutSummit>
   );
+};
+
+export const getStaticProps: GetStaticProps = async () => {
+  // const response:any = await getOneParrafEndPoint( CASE_PARRAF["/community"], true);
+
+  return {
+    props: {
+      // parrafCommunityP: response.data.parraf,
+    },
+  };
 };
 
 export default Highlights;
