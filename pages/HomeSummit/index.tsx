@@ -261,7 +261,7 @@ const fixDistribution = (data) => {
   let num = -1;
   let titlesDateReady;
 
-  const arrayOrderTime = data.sort((a, b) => {
+  const arrayOrderTime = data?.sort((a, b) => {
     let aTime:any = convertToLocalTime(a.startDate, a.timeZone).format("YYYY");
     let bTime:any = convertToLocalTime(b.startDate, b.timeZone).format("YYYY");
 
@@ -275,7 +275,7 @@ const fixDistribution = (data) => {
     return Number(bTime - bTimeRest) - Number(aTime - aTimeRest);
   });
 
-  for (let i = 0; i < arrayOrderTime.length; i++) {
+  for (let i = 0; i < arrayOrderTime?.length; i++) {
     let dateNow = arrayOrderTime[i].startDate;
     let timezone = arrayOrderTime[i].timeZone;
     if (
