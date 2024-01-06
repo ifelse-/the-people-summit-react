@@ -29,8 +29,8 @@ const EventTypesData = {
 import { GetStaticProps, NextPage } from "next";
 import { getAllPanelSpeakersAdminEndPonit } from "../../api";
 
-const Agenda: NextPage<any> = ({agendaProps}) => {
-  const {agenda} = agendaProps
+const Agenda: NextPage<any> = ({ agendaProps }) => {
+  const [agenda, setAgenda] = useState();
   const { category:allCategories, getAllPanelsOfOneUser, getAllPanelSpeakers, userProfile, speakers } = useContext( Context );
 
   const { allPanelsOfOneUser:mySessions, allPanels } = speakers
@@ -54,6 +54,14 @@ const Agenda: NextPage<any> = ({agendaProps}) => {
       link: '',
       type: ''
   })
+
+  useEffect(() => {
+    const getAgenda = async () => {
+      const response:any = await getAllPanelSpeakersAdminEndPonit(true,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a')
+      setAgenda(response?.data?.panelsSpeakers ? response?.data?.panelsSpeakers : [])
+    };
+    getAgenda();
+  }, []);
 
   let clockAnimation
   let clockAnimation2
@@ -346,7 +354,7 @@ const Agenda: NextPage<any> = ({agendaProps}) => {
     )
   })
 
-  const panelsAgenda = filterPanels(fixDistribution(allPanels.length > 0 ? allPanels : agenda))?.map((panels, index) => {
+  const panelsAgenda = filterPanels(fixDistribution(allPanels.length > 0 ? allPanels : (agenda ? agenda : agendaProps?.agenda)))?.map((panels, index) => {
 
     // if (maxLength !== undefined) {
     //     if (maxLength < index + 1) {
@@ -531,7 +539,7 @@ const Agenda: NextPage<any> = ({agendaProps}) => {
                 }}
               />
             </div>
-            <div className={Style["content-right"]} style={{maxWidth:'750px', width:'100%', marginBottom:'40px'}}>
+            <div className={Style["content-right"]} style={{maxWidth:'750px', width:'100%', marginBottom:'40px', zIndex: 10}}>
               <Tabs
                 defaultActiveKey="1"
                 items={items}
@@ -550,7 +558,6 @@ const Agenda: NextPage<any> = ({agendaProps}) => {
 
 
 export const getStaticProps: GetStaticProps = async () => {
-
   const responses3:any = await getAllPanelSpeakersAdminEndPonit(true,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a')
 
   return {

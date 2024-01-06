@@ -1,12 +1,10 @@
 import React, { useState } from "react";
+import { GetStaticProps, NextPage } from "next";
 
-import { Layout } from '../../components';
-
-import {LoginModal} from "../../components";
-
+import { Layout, LoginModal } from '../../components';
 import Style from "./index.module.css"
 
-const TermsOfUse = () => {
+const TermsOfUse: NextPage<any> = () => {
     const [modal, setModal] = useState(false)
     const [isLoginBul, setIsLoginBul] = useState(true)
 
@@ -97,5 +95,15 @@ const TermsOfUse = () => {
         </Layout>
     );
 };
+
+export const getStaticProps: GetStaticProps = async () => {
+    // const response:any = await getOneParrafEndPoint( CASE_PARRAF["/community"], true);
+  
+    return {
+      props: {
+        // parrafCommunityP: response.data.parraf,
+      },
+    };
+  };
 
 export default TermsOfUse;
