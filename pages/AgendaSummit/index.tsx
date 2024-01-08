@@ -81,7 +81,7 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
         getAllPanelsOfOneUser(userProfile.id, "mySessionss", '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a' )
       }
       getAllPanelSpeakers("All")
-  }, [userProfile])
+  }, [userProfile, getAllPanelSpeakers, getAllPanelsOfOneUser])
 
   const updateData = () => {
       if (userProfile.id !== -1) {
