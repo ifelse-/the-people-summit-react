@@ -111,10 +111,10 @@ const TemplateEvent = ({
   };
 
   useEffect(() => {
-    if(userProfile.id !== -1){
+    if (userProfile.id !== -1) {
       setAttendedBul(getEventStatus(updatedEvent) !== "attend")
     }
-  },[userProfile,updatedEvent])
+  }, [userProfile, updatedEvent]);
 
   
 
@@ -1282,7 +1282,7 @@ const TemplateEvent = ({
             setBulPopUpDownloadEventCertificate(false);
             setBulReset(true);
           }}
-          visible={bulPopUpDownloadEventCertificate}
+          open={bulPopUpDownloadEventCertificate}
           closable={true}
           footer={[]}
           width="500px"
@@ -1352,7 +1352,7 @@ const TemplateEvent = ({
             setBulOpenFirePopUp(false);
             setDataEventFire({});
           }}
-          visible={bulOpenFirePopUp}
+          open={bulOpenFirePopUp}
           closable={true}
           footer={[]}
           width="500px"
@@ -1392,7 +1392,7 @@ const TemplateEvent = ({
             e.stopPropagation();
             setPopUp(false);
           }}
-          visible={popUp}
+          open={popUp}
           closable={true}
           footer={[]}
           width="500px"
