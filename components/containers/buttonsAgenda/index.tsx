@@ -250,7 +250,7 @@ const ButtonsAgenda = ({
                 }
                 centered
                 onCancel={() => setToMyPersonalAgenda(false)}
-                visible={toMyPersonalAgenda}
+                open={toMyPersonalAgenda}
                 closable={true}
                 footer={[]}
                 width={"400px"}
