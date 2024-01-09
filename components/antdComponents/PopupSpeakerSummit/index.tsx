@@ -72,7 +72,7 @@ const PopupSpeakerSummit = ({
       //this is for external speakers
       getAllPanelsOfOneUser(speakerId, "speakers", idConferenceRelation, speaker);
     }
-  }, [speakerId]);
+  }, [speakerId, idConferenceRelation, speaker]);
 
   let userTimezone = moment.tz.guess();
   let clockAnimation;
@@ -173,6 +173,9 @@ const PopupSpeakerSummit = ({
 
     return (
       <div className={Style["content-collapse"]} key={panels?.id}>
+        <p style={{ margin: "0px", marginTop: "3px" }}>
+          <b>Description</b>: {panels?.description}
+        </p>
         <p style={{ margin: "0px", marginTop: "3px" }}>
           <b>Session</b>: {panels?.panelName}
         </p>
