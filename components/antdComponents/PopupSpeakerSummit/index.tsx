@@ -72,7 +72,7 @@ const PopupSpeakerSummit = ({
       //this is for external speakers
       getAllPanelsOfOneUser(speakerId, "speakers", idConferenceRelation, speaker);
     }
-  }, [speakerId, getAllPanelsOfOneUser, idConferenceRelation, speaker]);
+  }, [speakerId, idConferenceRelation, speaker]);
 
   let userTimezone = moment.tz.guess();
   let clockAnimation;
