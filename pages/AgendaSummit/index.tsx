@@ -165,17 +165,20 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
                                   setBulModalConfirmDetail(true)
                               }
                           }}
-                      >JOIN SESSION</button>
+                        >JOIN SESSION</button>
+                      <p className={Style["p-content"]}>Description:
+                          <span className={Style["date"]}> {panels?.description}</span>
+                      </p>
                       <p className={Style["p-content"]}>Start Time:
                           <span className={Style["date"]}> {convertToLocalTime(panels?.startDate, panels?.timeZone).format("MM-DD-YYYY hh:mm a")}</span>
                       </p>
                       <p className={Style["p-content"]}>End Time:
                           <span className={Style["date"]}> {convertToLocalTime(panels?.endDate, panels?.timeZone).format("MM-DD-YYYY hh:mm a")}</span>
                       </p>
-                      <p className={Style["p-content"]}>Timezone:
+                      <p className={Style["p-content"]}>Timezone:{' '}
                           <span className={Style["date2"]}>{moment.tz.guess()}</span>
                       </p>
-                      <p className={Style["p-content"]}>Session type:
+                      <p className={Style["p-content"]}>Session type: {' '}
                         <span className={Style["date"]}>{panels?.type}</span>
                       </p>
                       {(panels.type === "Panels") &&
