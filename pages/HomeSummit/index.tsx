@@ -447,10 +447,11 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
     const getAllSpeakers = async () => {
       const response: any = await getAllSpeakersFromAPI(true, '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a');
         
-      setAllSpeakers({
-        speakers: response?.data?.speakers ? response?.data?.speakers?.slice(0, 20) : [],
-        keynote: response?.data?.keynoteSpeakers ? response?.data?.keynoteSpeakers?.slice(0, 20) : [],
-      })
+      console.log("speakers on Home", response?.data)
+      // setAllSpeakers({
+      //   speakers: response?.data?.speakers ? response?.data?.speakers?.slice(0, 20) : [],
+      //   keynote: response?.data?.keynoteSpeakers ? response?.data?.keynoteSpeakers?.slice(0, 20) : [],
+      // })
     };
     
     getAgenda();
@@ -1034,14 +1035,18 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
               <p className={Style["firt-text"]}>SCHEDULE</p>
               <h3 className={Style["subtitle"]}>SCHEDULE AND AGENDA</h3>
               <p className={Style["second-text"]}>A representation of the event planning of Design Conference</p>
-              <CustomButtonSummit
-                text={"VIEW ALL SCHEDULED"}
-                size="lg"
-                type="primary"
-                style={{
-                  background: "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
-                }}
-              />
+              <Link
+                href={`${INTERNAL_LINKS_SUMMIT.AGENDA_SUMMIT}`}
+              >
+                <CustomButtonSummit
+                  text={"VIEW ALL SCHEDULED"}
+                  size="lg"
+                  type="primary"
+                  style={{
+                    background: "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
+                  }}
+                />
+              </Link>
             </div>
             <div className={Style["content-right"]}>
               <Tabs defaultActiveKey="0" items={items} onChange={onChange} />
