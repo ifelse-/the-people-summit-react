@@ -19,6 +19,16 @@ const functionSpeakersReducer = (state: State,action: ActionType) => {
                     allPanels: action.payload.panelsSpeakers
                 }
             }
+        case 'SET_ALL_SPEAKERS':
+            return {
+                ...state,
+                speakers: {
+                    ...state.speakers,
+                    speakers: action.payload.speakers,
+                    keynoteSpeakers: action.payload.keynoteSpeakers,
+                    idConferenceRelation: action.payload.idConferenceRelation
+                }
+            }
     }
 }
 

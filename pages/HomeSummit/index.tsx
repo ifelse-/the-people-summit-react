@@ -6,6 +6,7 @@ import Style from "./index.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import Router from "next/router";
 import { Context } from '../../context';
 import { Carousel, Divider, Modal, Steps, Tabs, Timeline } from "antd";
 import type { TabsProps } from "antd";
@@ -41,7 +42,7 @@ interface Props {
 }
 
 const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps }: Props) => {
-  const { category:allCategories, getAllPanelsOfOneUser, getAllPanelSpeakers, userProfile, speakers } = useContext( Context );
+  const { category:allCategories, getAllPanelsOfOneUser, getAllPanelSpeakers, userProfile, speakers, logOut } = useContext( Context );
   const [openModal, setOpenModal] = useState(false);
   const [userSelected, setUserSelected] = useState<any>({});
   const [allSpeakers, setAllSpeakers] = useState<any>();
@@ -63,6 +64,13 @@ const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps }: Props)
     
   let clockAnimation;
   let clockAnimation2;
+
+  useEffect(() => {
+    if (router?.query?.out === 'true') {
+      logOut();
+      Router.push({ pathname: '/' });
+    }
+  }, [router.query]);
 
   useEffect(() => {
       let objectAllCategories = {}

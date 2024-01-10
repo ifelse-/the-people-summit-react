@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useContext, useCallback } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import Style from "./index.module.css";
 
 import { Tabs, Timeline } from "antd";
@@ -32,12 +32,25 @@ import { getAllPanelSpeakersAdminEndPonit } from "../../api";
 const Agenda: NextPage<any> = ({ agendaProps }) => {
   const [agenda, setAgenda] = useState();
   const { category:allCategories, getAllPanelsOfOneUser, getAllPanelSpeakers, userProfile, speakers } = useContext( Context );
-
+  let arrayOfEvents = [];
+  let uniqueClasses = [];
   const { allPanelsOfOneUser:mySessions, allPanels } = speakers
 
   const onChange = (key: string) => {
     console.log(key);
   };
+
+  const ShowAllAgenda = () => {
+    arrayOfEvents?.map((e) => {
+      activeCollapse({ target: e }, true);
+    })
+  };
+
+  useEffect(() => {
+    arrayOfEvents = uniqueClasses.map((item) => {
+      return document.querySelector(`.${item}`)
+    });
+  }, [uniqueClasses]);
 
   useEffect(() => {
     console.log(mySessions)
@@ -222,14 +235,14 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
       </p>
   )
 
-  const activeCollapse = (e) => {
+  const activeCollapse = (e, viewAllDays = false) => {
       let targetContainer = e?.target?.parentElement?.parentElement?.parentElement?.children[1]?.children[0]
       let targetHeight = e?.target?.parentElement?.parentElement?.parentElement?.children[1]
       let targetContainerHeight = targetContainer?.clientHeight
 
       targetHeight.style.cssText = `height: ${targetContainerHeight}px;`
 
-      if (e.target.id === "arrow-title") {
+      if ( viewAllDays || e.target.id === "arrow-title" ) {
           clearTimeout(clockAnimation)
           clockAnimation2 = setTimeout(() => {
               targetHeight.style.cssText = `height: auto;`
@@ -364,14 +377,16 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
     //         return (<div key={index}></div>)
     //     }
     // }
+    const uniqueClass = `arrow-title-unique-class-${index}`;
+    uniqueClasses.push(uniqueClass)
 
     let startTime = convertToLocalTime(panels[0]?.startDate, panels[0]?.timeZone)
 
     return (
         <div key={index} id={`${index}`}>
             <div className={Style["title-date"]}>
-                <div className={Style["container-arrow-title"]}>
-                    <Image src={Arrow} className={Style["arrow-title"]} style={{position:'absolute',width: "22px", height: "34px", top: "10px", left: "-18px", transform: "rotateZ(0deg) rotateY(0deg)", transition: "all 0.5s ease-in-out",}} id='arrow-title' alt="arrow-title" onClick={(e) => activeCollapse(e)} />
+                <div className={Style["container-arrow-title"]} >
+                  <Image src={Arrow} className={`${Style["arrow-title"]} ${uniqueClass}`} style={{ position: 'absolute', width: "22px", height: "34px", top: "10px", left: "-18px", transform: "rotateZ(0deg) rotateY(0deg)", transition: "all 0.5s ease-in-out", }} id='arrow-title' alt="arrow-title" onClick={(e) => activeCollapse(e) } />
                 </div>
                 {startTime.format("dddd, MMMM DD")}<sup>{startTime.format("Do").slice(-2)}</sup>
             </div>
@@ -529,7 +544,7 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
                 A representation of the event planning of Design Conference
               </p>
               <CustomButtonSummit
-                text={"VIEW ALL SCHEDULED"}
+                text={"VIEW ALL DAYS"}
                 size="lg"
                 type="primary"
                 style={{
@@ -540,6 +555,7 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
                   borderRadius: 0,
                   border: 0,
                 }}
+                onClick={() => ShowAllAgenda()}
               />
             </div>
             <div className={Style["content-right"]} style={{maxWidth:'750px', width:'100%', marginBottom:'40px', zIndex: 10}}>

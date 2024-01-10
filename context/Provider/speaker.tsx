@@ -1,9 +1,12 @@
 import { notification } from "antd";
-import { getAllPanelsOfOneUserEndPoint, addedToPersonalAgendaEndPoint, getAllPanelSpeakersAdminEndPonit } from "../../api/module/speakers";
+import { getAllPanelsOfOneUserEndPoint, addedToPersonalAgendaEndPoint, getAllPanelSpeakersAdminEndPonit, getAllSpeakersFromAPI } from "../../api/module/speakers";
 
 export const speakers = {
   allPanelsOfOneUser: [],
   allPanels: [],
+  speakers: [],
+  keynoteSpeakers: [],
+  idConferenceRelation: '',
 };
 
 export const speakerFunctionsProvider = (state: any, dispatch: any) => {
@@ -87,9 +90,36 @@ export const speakerFunctionsProvider = (state: any, dispatch: any) => {
     }
   }
 
+  const getAllSpeakers = async (payload) => {
+    try {
+      const response = await getAllSpeakersFromAPI(false,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a');
+  
+      if (response.status === 200) {
+        const { speakers, idConferenceRelation, keynoteSpeakers } = response.data;
+        dispatch({
+          type: "SET_ALL_SPEAKERS",
+          payload: {
+            speakers,
+            idConferenceRelation,
+            keynoteSpeakers
+          },
+        });      
+      }
+    } catch (error) {
+      console.log(error);
+      notification.error({
+        message: "ERROR:",
+        description: error?.response?.data?.msg,
+      });
+    } finally {
+      // yield put(homeActions.setLoading(false));
+    }
+  }
+
   return {
     getAllPanelsOfOneUser,
     getAllPanelSpeakers,
-    addedToPersonalAgenda
+    addedToPersonalAgenda,
+    getAllSpeakers
   };
 };
