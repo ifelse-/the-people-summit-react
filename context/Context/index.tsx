@@ -77,6 +77,7 @@ interface ContextProps {
   login: (data: any) => any;
   signup: (data: any) => any;
   checkSession: (data: any) => any;
+  logOut: () => any,
 
   // Methods User
   getUser: () => any;
@@ -92,6 +93,7 @@ interface ContextProps {
   getAllPanelsOfOneUser: (userId: any, type: any, idConferenceRelation?: string, externalSpeaker?: any) => any;
   addedToPersonalAgenda: (data:any) => any;
   getAllPanelSpeakers: (data:any) => any;
+  getAllSpeakers: (data?:any) => any;
 
   ///Methods Categories
   getCategories: () => any;

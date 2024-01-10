@@ -145,9 +145,28 @@ export const authFunctionsProvider = (state: any, dispatch: any) => {
     }
   };
 
+  const logOut = async () => {
+    localStorage.setItem("session","")
+    localStorage.setItem("bulCo","")
+    dispatch({ type: "SIGN_IN", payload: {
+      ...userProfile,
+    } });
+    setTimeout(() => {
+      if(localStorage.getItem("session") !== ""){
+        logOut()
+      }
+      setTimeout(() => {
+        if(localStorage.getItem("session") !== ""){
+          logOut()
+        }
+      }, 1000);
+    }, 1000);
+  }
+
   return {
     login,
     signup,
     checkSession,
+    logOut
   };
 };

@@ -15,7 +15,8 @@ export type ActionType =
   | { type: "SET_ALL_PANELS_OF_ONE_USER"; payload: any }
   | { type: "SET_ALL_EVENTS_CHANNELS"; payload: any }
   | { type: "SET_EVENTS_CHANNELS"; payload: any }
-  | { type: "SET_ALL_PANELS_USER"; payload: any}
+  | { type: "SET_ALL_PANELS_USER"; payload: any }
+  | { type: "SET_ALL_SPEAKERS"; payload: any }
   | { type: "SET_COUNCIL_MEMBERS"; payload: any }
   | { type: "SET_MY_LIVE_EVENTS"; payload: any }
   | { type: "SET_CHANNEL_EVENTS"; payload: any }
