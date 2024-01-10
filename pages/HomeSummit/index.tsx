@@ -42,7 +42,7 @@ interface Props {
 }
 
 const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps }: Props) => {
-  const { category:allCategories, getAllPanelsOfOneUser, getAllPanelSpeakers, userProfile, speakers, logOut } = useContext( Context );
+  const { category:allCategories, getAllPanelsOfOneUser, getAllPanelSpeakers, userProfile, speakers, logOut, getAllSpeakers } = useContext( Context );
   const [openModal, setOpenModal] = useState(false);
   const [userSelected, setUserSelected] = useState<any>({});
   const [allSpeakers, setAllSpeakers] = useState<any>();
@@ -451,20 +451,25 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
       const response:any = await getAllPanelSpeakersAdminEndPonit(true,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a')
       setAgenda(response?.data?.panelsSpeakers ? response?.data?.panelsSpeakers : [])
     };
-
-    const getAllSpeakers = async () => {
-      const response: any = await getAllSpeakersFromAPI(true, '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a');
-        
-      console.log("speakers on Home", response?.data)
-      // setAllSpeakers({
-      //   speakers: response?.data?.speakers ? response?.data?.speakers?.slice(0, 20) : [],
-      //   keynote: response?.data?.keynoteSpeakers ? response?.data?.keynoteSpeakers?.slice(0, 20) : [],
-      // })
-    };
     
     getAgenda();
-    getAllSpeakers();
   }, []);
+
+  useEffect(() => {
+    const getSpeakers = async () => {
+      await getAllSpeakers();
+    }
+    
+    getSpeakers();
+  }, []);
+  
+  useEffect(() => {    
+    console.log('speakers-: ', speakers)
+    setAllSpeakers({
+      speakers: speakers?.speakers ? speakers?.speakers : speakersProps?.speakers || [],
+      keynote: speakers?.keynoteSpeakers ? speakers?.keynoteSpeakers : speakersProps?.keynote || [],
+    })
+  }, [speakers]);
 
   return (
     <LayoutSummit title="Home">
