@@ -23,6 +23,8 @@ export const userProfile = {
   registerConference2023: false,
 };
 
+export const isAuthenticated = false;
+
 const connectWithHackingHrApp = (code:any,user:any) => {
   let nuevaVentana = window.open(process.env.NEXT_PUBLIC_APP_APP_DOMAIN);
 
@@ -73,7 +75,9 @@ export const authFunctionsProvider = (state: any, dispatch: any) => {
         dispatch({ type: "SIGN_IN", payload: {
           ...userProfile,
           ...user,
-        } });
+          isAuthenticated: user?.id !== -1 ? true : false
+        }
+      });
       }else{
         notification.error({
           message: response.data.msg,
@@ -104,7 +108,9 @@ export const authFunctionsProvider = (state: any, dispatch: any) => {
         dispatch({ type: "SIGN_IN", payload: {
           ...userProfile,
           ...user,
-        } });
+          isAuthenticated: user?.id !== -1 ? true : false
+        }
+        });
       }
     } catch (error) {
       console.log(error);
@@ -131,7 +137,7 @@ export const authFunctionsProvider = (state: any, dispatch: any) => {
           payload.callback();
         }
 
-        dispatch({ type: "SIGN_UP", payload: user });
+        dispatch({ type: "SIGN_UP", payload: {...user, isAuthenticated: user?.id !== -1 ? true : false} });
       }else{
         notification.error({
           message: "Signup Failed!",
@@ -150,6 +156,7 @@ export const authFunctionsProvider = (state: any, dispatch: any) => {
     localStorage.setItem("bulCo","")
     dispatch({ type: "SIGN_IN", payload: {
       ...userProfile,
+      isAuthenticated: false
     } });
     setTimeout(() => {
       if(localStorage.getItem("session") !== ""){

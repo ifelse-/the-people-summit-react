@@ -1,4 +1,4 @@
-import React, { useState, useContext, useEffect } from "react";
+import React, { useState, useContext, useEffect, useCallback } from "react";
 import Style from "./index.module.css";
 
 // import { Context } from "../../context";
@@ -10,10 +10,12 @@ import Router from "next/router";
 import { Context } from '../../context';
 import { Carousel, Divider, Modal, Steps, Tabs, Timeline } from "antd";
 import type { TabsProps } from "antd";
-import { CustomButtonSummit, LayoutSummit } from "../../components";
+import { CustomButton, CustomButtonSummit, LayoutSummit } from "../../components";
 import Arrow from "../../public/img/arrow-conference.svg";
 // images
 import IconLogoHacking from "../../public/img/Logo-header.svg";
+import IconLogo from "../../public/img/logo-sidebar.svg";
+import { CloseCircleFilled } from "@ant-design/icons";
 import IconLogoChangingWork from "../../public/img/Changing Work light.png";
 import ImgCard1 from "../../public/img/Global-conference-summit-1.svg";
 import ImgCard2 from "../../public/img/Global-conference-summit-2.svg";
@@ -31,6 +33,7 @@ import { convertToLocalTime } from "../../utils/format";
 import MemberSpeakers from "../../components/containers/templateEvent/MembersSpeakers";
 import moment from "moment";
 import TimezoneList from "../../enum/TimezoneList";
+import Login from "../../components/containers/Login";
 
 interface Props {
   speakersProps: {
@@ -42,7 +45,7 @@ interface Props {
 }
 
 const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps }: Props) => {
-  const { category:allCategories, getAllPanelsOfOneUser, getAllPanelSpeakers, userProfile, speakers, logOut, getAllSpeakers } = useContext( Context );
+  const { category:allCategories, getAllPanelsOfOneUser, getAllPanelSpeakers, userProfile, speakers, logOut, getAllSpeakers, isAuthenticated } = useContext( Context );
   const [openModal, setOpenModal] = useState(false);
   const [userSelected, setUserSelected] = useState<any>({});
   const [allSpeakers, setAllSpeakers] = useState<any>();
@@ -53,7 +56,7 @@ const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps }: Props)
   const [bulModal, setBulModal] = useState(false)
   const [startDate, setStartDate] = useState('')
   const [changeSituation, setChangeSituation] = useState(false)
-  const [timeZone, setTmeZone] = useState('')
+  const [timeZone, setTmeZone] = useState('');
   const [statePanel, setStatePanel] = useState({
       id: '',
       link: '',
@@ -107,6 +110,20 @@ const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps }: Props)
       return currentTimezone
   }
 
+  const functionRedirect = useCallback(() => {
+    if (statePanel?.type === 'Panels') {
+      window.open(`${INTERNAL_LINKS.MICRO_CONFERENCE}/${statePanel?.id}?type=2023`, "_blank");
+    } else {
+      window.open(`${statePanel?.link}`, "_blank");
+    }
+  }, [statePanel]);
+
+  useEffect(() => {
+    if (isAuthenticated && changeSituation) {
+      functionRedirect();
+    }
+  }, [changeSituation, functionRedirect, isAuthenticated]);
+
   const content = (panels) => {
 
     let categories
@@ -142,7 +159,7 @@ const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps }: Props)
                         onClick={(e) => {
                             e.preventDefault()
                             if (bulTime) {
-                                if (localStorage.getItem("community") === null) {
+                                if (!isAuthenticated) {
                                     setStatePanel({
                                         id: panels?.id,
                                         link: panels?.link,
@@ -1119,6 +1136,73 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
           <div className={Style["meliuk-2"]} />
         </div>
       </div>
+      <Modal
+                className={Style["custom-modal"]}
+                wrapClassName={Style["custom-modal-wrap"]}
+                title={
+                    <div className={Style["custom-modal-title"]}>
+                        <h3>This session has not started yet.</h3>
+                        <div className={Style["custom-modal-logo"]}>
+                            <Image src={IconLogo} alt="custom-logo" />
+                        </div>
+                        <p style={{ margin: '0px', padding: '40px' }}>It will start on {convertToLocalTime(startDate, timeZone).format("MM-DD-YYYY hh:mm a")}. The session will be open five minutes before the start time mentioned. Thank you!</p>
+                    </div>
+                }
+                centered
+                onCancel={() => setBulModalConfirmDetail(false)}
+                open={bulModalConfirmDetail}
+                closable={true}
+                footer={[]}
+                width={"400px"}
+                style={{ padding: '0px 20px' }}
+                closeIcon={<CloseCircleFilled className={Style["custom-modal-close"]} />}
+            >
+                <div className={Style["container-buttons"]}>
+                  <CustomButton
+                    key="Ok"
+                    text="Ok"
+                    type="primary"
+                    size="xs"
+                    className={Style["button-modal"]}
+                    style={{ padding: "0px 10px", marginLeft: "0px" }}
+                    onClick={() => { setBulModalConfirmDetail(false) }}
+                  />
+                </div>
+            </Modal>
+            <Modal
+                open={bulModal}
+                footer={null}
+                // width={400}
+                // bodyStyle={{ overflow: "auto", padding: "20px" }}
+                // className={Style["modal-container-login"]}
+                onCancel={() => {
+                  setBulModal(false);
+                  if (localStorage.getItem("community") !== null) {
+                    setChangeSituation(false);
+                  }
+                }}
+            >
+              <Login
+                  // login={true}
+                  // signup={false}
+                  // type={'ladingPague'}
+                  // history={null}
+                  confirm={() => { }}
+                  // match={{ params: {} }}
+                  modal={() => {
+                      setBulModal(false);
+                      if (!isAuthenticated) {
+                          setChangeSituation(false);
+                      }
+                  }}
+                  onClose={() => {
+                      setBulModal(false);
+                      if (!isAuthenticated) {
+                          setChangeSituation(false);
+                      }
+                  }}
+              />
+            </Modal>
       <PopupSpeakerSummit
         updatedEvent={{}}
         open={openModal}

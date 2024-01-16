@@ -1,6 +1,6 @@
 
 import { notification } from "antd";
-import { userProfile } from "./auth";
+import { userProfile } from './auth';
 import axios from "axios";
 import { getUserFromId, attendToGlobalConferenceEndPoint } from "../../api";
 
@@ -23,6 +23,7 @@ export const userFunctionsProvider = (state: any, dispatch: any) => {
                 dispatch({ type: "SIGN_IN", payload: {
                     ...userProfile,
                     ...user,
+                    isAuthenticated: user?.id !== -1 ? true : false
                 } });
             }
         } catch (error) {
@@ -41,6 +42,7 @@ export const userFunctionsProvider = (state: any, dispatch: any) => {
             dispatch({ type: "SIGN_IN", payload: {
                 ...userProfile,
                 ...response.data.user,
+                isAuthenticated: response?.data?.user?.id !== -1 ? true : false
             } });
           }
         } catch (error) {
