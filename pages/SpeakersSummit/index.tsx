@@ -38,17 +38,6 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
   };
 
   useEffect(() => {
-    // const getAllSpeakers = async () => {
-    //   const response: any = await getAllSpeakersFromAPI(true, '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a');
-
-    //   console.log("speakers",response?.data)
-      
-    //   // setAllSpeakers({
-    //   //   speakers: response?.data?.speakers ? response?.data?.speakers : [],
-    //   //   keynote: response.data?.keynoteSpeakers ? response?.data?.keynoteSpeakers : [],
-    //   // })
-    // };
-    // getAllSpeakers();
     const getSpeakers = async () => {
       await getAllSpeakers();
     }

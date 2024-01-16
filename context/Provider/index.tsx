@@ -18,7 +18,7 @@ import { council, councilFunctionsProvider } from "./council";
 import { challenge, challengeFunctionsProvider } from "./challenge";
 import { blog, blogFunctionsProvider } from "./blogs";
 import { channel, channelFunctionsProvider } from "./channel";
-import { userProfile, authFunctionsProvider } from "./auth";
+import { userProfile, isAuthenticated, authFunctionsProvider } from "./auth";
 import { userFunctionsProvider } from "./user";
 import { files, filesFunctionsProvider } from "./files"
 import { speakers, speakerFunctionsProvider } from "./speaker"
@@ -37,7 +37,8 @@ export interface State {
   speakers: ObjectSpeakers;
   parraf: ObjectParraf;
   next: ObjectNext;
-  category: any
+  category: any;
+  isAuthenticated: boolean;
 }
 
 const INITIAL_STATE: State = {
@@ -51,7 +52,8 @@ const INITIAL_STATE: State = {
   files,
   parraf,
   next,
-  category
+  category,
+  isAuthenticated
 };
 
 interface Props {

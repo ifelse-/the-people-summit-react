@@ -9,6 +9,7 @@ const functionAuthReducer = (state: State, action: ActionType) => {
         userProfile: {
           ...action.payload,
         },
+        isAuthenticated: action.payload.isAuthenticated
       };
     case "SIGN_UP":
       return {
@@ -16,6 +17,7 @@ const functionAuthReducer = (state: State, action: ActionType) => {
         userProfile: {
           ...action.payload,
         },
+        isAuthenticated: action.payload.isAuthenticated
       };
   }
 };
