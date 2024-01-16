@@ -1,17 +1,18 @@
-import React, { useEffect, useState, useContext } from "react";
+import React, { useEffect, useState, useContext, useCallback } from "react";
 import Style from "./index.module.css";
 
-import { Tabs, Timeline } from "antd";
+import { Modal, Tabs } from "antd";
 import type { TabsProps } from "antd";
-import { CustomButtonSummit, LayoutSummit } from "../../components";
+import { CustomButton, CustomButtonSummit, LayoutSummit } from "../../components";
 import Link from "next/link";
 import { INTERNAL_LINKS_SUMMIT, INTERNAL_LINKS } from "../../enum";
-import { capitalizeWord, convertToLocalTime } from "../../utils/format";
-import { DownOutlined } from "@ant-design/icons";
+import { convertToLocalTime } from "../../utils/format";
+import { CloseCircleFilled } from "@ant-design/icons";
 import Arrow from "../../public/img/arrow-conference.svg";
+import IconLogo from "../../public/img/logo-sidebar.svg";
 import MemberSpeakers from "../../components/containers/templateEvent/MembersSpeakers";
 import ButtonsAgenda from "../../components/containers/buttonsAgenda";
-import downloadDropdownOptions from "../../components/containers/downloadDropdownOptions";
+// import downloadDropdownOptions from "../../components/containers/downloadDropdownOptions";
 import CollapseComponent from "../../components/antdComponents/CollapseComponent";
 import moment from "moment";
 import TimeZoneList from "../../enum/TimezoneList";
@@ -28,10 +29,11 @@ const EventTypesData = {
 
 import { GetStaticProps, NextPage } from "next";
 import { getAllPanelSpeakersAdminEndPonit } from "../../api";
+import Login from "../../components/containers/Login";
 
 const Agenda: NextPage<any> = ({ agendaProps }) => {
   const [agenda, setAgenda] = useState();
-  const { category:allCategories, getAllPanelsOfOneUser, getAllPanelSpeakers, userProfile, speakers } = useContext( Context );
+  const { category:allCategories, getAllPanelsOfOneUser, getAllPanelSpeakers, userProfile, speakers, isAuthenticated } = useContext( Context );
   let arrayOfEvents = [];
   let uniqueClasses = [];
   const { allPanelsOfOneUser:mySessions, allPanels } = speakers
@@ -63,11 +65,10 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
   const [changeSituation, setChangeSituation] = useState(false)
   const [timeZone, setTmeZone] = useState('')
   const [statePanel, setStatePanel] = useState({
-      id: '',
-      link: '',
-      type: ''
-  })
-
+    id: '',
+    link: '',
+    type: ''
+  });
   useEffect(() => {
     const getAgenda = async () => {
       const response:any = await getAllPanelSpeakersAdminEndPonit(true,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a')
@@ -113,14 +114,20 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
 
       return currentTimezone
   }
+  
+  const functionRedirect = useCallback(() => {
+    if (statePanel?.type === 'Panels') {
+      window.open(`${INTERNAL_LINKS.MICRO_CONFERENCE}/${statePanel?.id}?type=2023`, "_blank");
+    } else {
+      window.open(`${statePanel?.link}`, "_blank");
+    }
+  }, [statePanel]);
 
-  // const functionRedirect = useCallback(() => {
-  //     if (statePanel?.type === 'Panels') {
-  //         window.open(`${INTERNAL_LINKS.MICRO_CONFERENCE}/${statePanel?.id}?type=2023`, "_blank");
-  //     } else {
-  //         window.open(`${statePanel?.link}`, "_blank");
-  //     }
-  // }, [statePanel])
+  useEffect(() => {
+    if (isAuthenticated && changeSituation) {
+      functionRedirect();
+    }
+  }, [changeSituation, functionRedirect, isAuthenticated]);
 
   const content = (panels) => {
 
@@ -156,8 +163,8 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
                           style={{ marginTop: '-5px', marginBottom: '15px' }}
                           onClick={(e) => {
                               e.preventDefault()
-                              if (bulTime) {
-                                  if (localStorage.getItem("community") === null) {
+                            if (bulTime) {
+                                  if (!isAuthenticated) {
                                       setStatePanel({
                                           id: panels?.id,
                                           link: panels?.link,
@@ -166,13 +173,13 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
                                       setChangeSituation(true)
                                       setBulModal(true)
                                   } else {
-                                      if (panels?.type === 'Panels') {
-                                          window.open(`${INTERNAL_LINKS.MICRO_CONFERENCE}/${panels?.id}?type=2023`, "_blank");
-                                      } else {
-                                          window.open(`${panels?.link}`, "_blank");
-                                      }
+                                    if (panels?.type === 'Panels') {
+                                      window.open(`${INTERNAL_LINKS.MICRO_CONFERENCE}/${panels?.id}?type=2023`, "_blank");
+                                    } else {
+                                      window.open(`${panels?.link}`, "_blank");
+                                    }
                                   }
-                              } else {
+                                } else {
                                   setTmeZone(panels?.timeZone)
                                   setStartDate(panels?.startDate)
                                   setBulModalConfirmDetail(true)
@@ -419,6 +426,14 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
     )
   })
 
+  // if (userProfile.id === undefined) {
+  //   (myPanelsAgenda as any) = (
+  //       <NoItemsMessageCard
+  //           message={`You need to sing up.`}
+  //       />
+  //   )
+  // }
+
 
   const items: TabsProps["items"] = [
     {
@@ -431,6 +446,73 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
       children: (
         <div className={Style["container-agenda-data"]}>
           {panelsAgenda}
+          <Modal
+                className={Style["custom-modal"]}
+                wrapClassName={Style["custom-modal-wrap"]}
+                title={
+                    <div className={Style["custom-modal-title"]}>
+                        <h3>This session has not started yet.</h3>
+                        <div className={Style["custom-modal-logo"]}>
+                            <Image src={IconLogo} alt="custom-logo" />
+                        </div>
+                        <p style={{ margin: '0px', padding: '40px' }}>It will start on {convertToLocalTime(startDate, timeZone).format("MM-DD-YYYY hh:mm a")}. The session will be open five minutes before the start time mentioned. Thank you!</p>
+                    </div>
+                }
+                centered
+                onCancel={() => setBulModalConfirmDetail(false)}
+                open={bulModalConfirmDetail}
+                closable={true}
+                footer={[]}
+                width={"400px"}
+                style={{ padding: '0px 20px' }}
+                closeIcon={<CloseCircleFilled className={Style["custom-modal-close"]} />}
+            >
+                <div className={Style["container-buttons"]}>
+                  <CustomButton
+                    key="Ok"
+                    text="Ok"
+                    type="primary"
+                    size="xs"
+                    className={Style["button-modal"]}
+                    style={{ padding: "0px 10px", marginLeft: "0px" }}
+                    onClick={() => { setBulModalConfirmDetail(false) }}
+                  />
+                </div>
+            </Modal>
+            <Modal
+                open={bulModal}
+                footer={null}
+                // width={400}
+                // bodyStyle={{ overflow: "auto", padding: "20px" }}
+                // className={Style["modal-container-login"]}
+                onCancel={() => {
+                  setBulModal(false);
+                  if (localStorage.getItem("community") !== null) {
+                    setChangeSituation(false);
+                  }
+                }}
+            >
+                <Login
+                    // login={true}
+                    // signup={false}
+                    // type={'ladingPague'}
+                    // history={null}
+                    confirm={() => { }}
+                    // match={{ params: {} }}
+                    modal={() => {
+                        setBulModal(false);
+                        if (!isAuthenticated) {
+                            setChangeSituation(false);
+                        }
+                    }}
+                    onClose={() => {
+                        setBulModal(false);
+                        if (!isAuthenticated) {
+                            setChangeSituation(false);
+                        }
+                    }}
+                />
+            </Modal>
         </div>
       ),
     },

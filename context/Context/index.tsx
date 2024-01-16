@@ -25,6 +25,7 @@ interface ContextProps {
   parraf: ObjectParraf;
   next: ObjectNext;
   category: any;
+  isAuthenticated: any;
 
   // Methods Nexts
   setBulSideBar: (data: any) => any;
