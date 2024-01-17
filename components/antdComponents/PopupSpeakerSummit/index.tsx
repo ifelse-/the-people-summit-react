@@ -304,14 +304,14 @@ const PopupSpeakerSummit = ({
     return (
       <div key={index} id={index}>
         <p className={Style["title-date"]}>
-          <div className={Style["container-arrow-title"]}>
+          <span className={Style["container-arrow-title"]}>
             <img
               src={Arrow.src}
               className={Style["arrow-title"]}
               alt="arrow-title"
               onClick={(e) => activeCollapse(e)}
             />
-          </div>
+          </span>
           {startTime?.format("dddd, MMMM DD")}
           <sup>{startTime?.format("Do")?.slice(-2)}</sup>
         </p>
