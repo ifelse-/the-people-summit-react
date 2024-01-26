@@ -556,7 +556,7 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
           <div className={Style["card"]}>
             <div className={Style["content-icon"]} />
             <div className={Style["content-texts"]}>
-              <h5>999+</h5>
+              <h5>30+</h5>
               <p>Sessions</p>
             </div>
           </div>
@@ -564,18 +564,16 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
           <div className={Style["card"]}>
             <div className={Style["content-icon"]} />
             <div className={Style["content-texts"]}>
-              <h5>8+</h5>
-              <p>
-                Powered partners <br /> speakers
-              </p>
+              <h5>30+</h5>
+              <p>Speakers</p>
             </div>
           </div>
 
           <div className={Style["card"]}>
             <div className={Style["content-icon"]} />
             <div className={Style["content-texts"]}>
-              <h5>40+</h5>
-              <p>Participants from different countries</p>
+              <h5>30k+</h5>
+              <p>Participants</p>
             </div>
           </div>
 
@@ -663,7 +661,7 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
         </div>
 
         <div className={Style["content-section-attend"]}>
-          <p className={Style["firt-text"]}>TO ATTEND</p>
+          {/* <p className={Style["firt-text"]}>TO ATTEND</p> */}
           <h3 className={Style["subtitle"]}>WHY TO ATTEND</h3>
           <p className={Style["second-text"]}>
             8+ inspiring talks, meet the best product people around the world, and party together after the event!
