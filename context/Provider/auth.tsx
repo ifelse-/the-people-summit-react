@@ -21,6 +21,7 @@ export const userProfile = {
   id: -1,
   memberShip: "user",
   registerConference2023: false,
+  registerConference2024: false
 };
 
 export const isAuthenticated = false;

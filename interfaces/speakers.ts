@@ -71,6 +71,7 @@ export interface SpeakerProps {
   advertisementCredits: number;
   partnersManual: null | string; // nullable string
   registerConference2023: boolean;
+  registerConference2024: boolean;
   simulationSprintsAvailable: number;
   receiveCommunityNotification: boolean;
   dateRenewInvitationEmail: string;
