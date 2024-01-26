@@ -239,33 +239,38 @@ const ButtonsAgenda = ({
                 {bulAddedToMyAgenda ? `ADDED TO MY PERSONAL AGENDA` : `ADD TO MY PERSONAL AGENDA`}
             </button>
             {bulAddedToMyAgenda && */}
-                <div style={{ position: 'relative' }}>
-                    <button
-                        className={Style["button-download"]}
-                        style={{ marginTop: '10px' }}
-                        onClick={(e) => { e.preventDefault() }}
-                    >
-                        DOWNLOAD CALENDAR REMINDER
-                    </button>
-                    <Dropdown
-                        menu={{
-                            items: downloadDropdownOptions() as any
+            {userProfile.id !== -1 ? <div style={{ position: 'relative' }}>
+                <button
+                    className={Style["button-download"]}
+                    style={{ marginTop: '10px' }}
+                    onClick={(e) => { e.preventDefault() }}
+                >
+                    DOWNLOAD CALENDAR REMINDER
+                </button>
+                <Dropdown
+                    menu={{
+                        items: downloadDropdownOptions() as any
+                    }}
+                >
+                    <span
+                        style={{ position: "absolute", width: "100%", top: "10px", left: "0px", opacity: "0%", height: "35px", zIndex: "1000" }}
+                        onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
                         }}
                     >
-                        <span
-                            style={{ position: "absolute", width: "100%", top: "10px", left: "0px", opacity: "0%", height: "35px", zIndex: "1000" }}
-                            onClick={(e) => {
-                                e.preventDefault();
-                                e.stopPropagation();
-                            }}
-                        >
-                            <Space>
-                                <DownOutlined />
-                            </Space>
-                        </span>
-                    </Dropdown>
-                </div>
-            {/* } */}
+                        <Space>
+                            <DownOutlined />
+                        </Space>
+                    </span>
+                </Dropdown>
+            </div> : <button
+                className={Style["button-download"]}
+                style={{ marginTop: '10px' }}
+                onClick={(e) => { setModal(true) }}
+            >
+                DOWNLOAD CALENDAR REMINDER
+            </button>}
             <div style={{ height: "10px", width: "200px" }}></div>
             <Modal
                 className={clsx("custom-modal")}

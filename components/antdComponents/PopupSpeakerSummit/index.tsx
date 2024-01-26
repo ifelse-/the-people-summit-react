@@ -14,6 +14,7 @@ import downloadDropdownOptions from "../../containers/downloadDropdownOptions";
 import { SpeakerProps } from "../../../interfaces/speakers";
 import { Context } from "../../../context";
 import Style from "./index.module.css";
+import LoginModal from "../../antdComponents/LoginModal";
 import Link from "next/link";
 
 const EventTypesData = {
@@ -39,7 +40,8 @@ const PopupSpeakerSummit = ({
   speakerId: number | string;
   idConferenceRelation?: string | undefined;
 }) => {
-  const { speakers, getAllPanelsOfOneUser } = useContext(Context);
+  const { speakers, getAllPanelsOfOneUser, userProfile } = useContext(Context);
+  const [modal, setModal] = useState(false)
 
   const [eventCouncil, setEvent] = useState({
     CouncilEventPanels: [
@@ -215,7 +217,7 @@ const PopupSpeakerSummit = ({
         )}
         <Space direction="vertical">
           <div className={`${Style["d-flex"]} ${Style["calendar"]}`}>
-            <Space
+            {userProfile.id !== -1 ? <Space
               size="middle"
               style={{
                 display: "flex",
@@ -253,7 +255,7 @@ const PopupSpeakerSummit = ({
                   </Space>
                 </div>
               </Dropdown>
-            </Space>
+            </Space> : <p onClick={() => {setModal(true)}}>Download Calendar</p>}
           </div>
         </Space>
         <div className={Style["ajust-contain"]} style={{ paddingTop: "20px" }}>
@@ -380,73 +382,80 @@ const PopupSpeakerSummit = ({
   // });
 
   return (
-    <Modal
-      open={open}
-      footer={<></>}
-      onCancel={() => funModal()}
-      className={Style["modal-speaker"]}
-      // bodyStyle={{ background: "red" }}
-      // style={{ background: "red" }
-      // bodyStyle={{ padding: 0, background: "red" }}
-      closeIcon={
-        <Image
-          src={IconClose}
-          // height={35}
-          alt="icon-close"
-          className={Style["icon-close"]}
-        />
-      }
-    >
-      <div className={Style["container"]}>
-        <div className={Style["part-top"]}>
-          <div className={Style["img"]}>
-            {speaker?.img ? (
-              <Avatar src={speaker?.img} alt="image-profile" className={Style["image-profile"]} />
-            ) : (
-              <Avatar
-                alt="picture-profile"
-                className={Style["image-profile"]}
-                style={{
-                  borderRadius: "50%",
-                  fontSize: "30px",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  textTransform: "uppercase",
-                }}
-              >{`${speaker?.abbrName}`}</Avatar>
-            )}
+    <>
+      <Modal
+        open={open}
+        footer={<></>}
+        onCancel={() => funModal()}
+        className={Style["modal-speaker"]}
+        // bodyStyle={{ background: "red" }}
+        // style={{ background: "red" }
+        // bodyStyle={{ padding: 0, background: "red" }}
+        closeIcon={
+          <Image
+            src={IconClose}
+            // height={35}
+            alt="icon-close"
+            className={Style["icon-close"]}
+          />
+        }
+      >
+        <div className={Style["container"]}>
+          <div className={Style["part-top"]}>
+            <div className={Style["img"]}>
+              {speaker?.img ? (
+                <Avatar src={speaker?.img} alt="image-profile" className={Style["image-profile"]} />
+              ) : (
+                <Avatar
+                  alt="picture-profile"
+                  className={Style["image-profile"]}
+                  style={{
+                    borderRadius: "50%",
+                    fontSize: "30px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    textTransform: "uppercase",
+                  }}
+                >{`${speaker?.abbrName}`}</Avatar>
+              )}
+            </div>
+            <div className={Style["text-right"]}>
+              <p className={Style["name"]}>{`${speaker?.firstName} ${speaker?.lastName}`}</p>
+              <p className={Style["profession"]}>{speaker?.titleProfessions}</p>
+              {(speaker?.personalLinks?.linkedin || speaker?.linkedin) && <Link href={speaker?.personalLinks?.linkedin ? speaker?.personalLinks?.linkedin : speaker?.linkedin}><div className={Style["linkedin-icon"]} /></Link>}
+            </div>
           </div>
-          <div className={Style["text-right"]}>
-            <p className={Style["name"]}>{`${speaker?.firstName} ${speaker?.lastName}`}</p>
-            <p className={Style["profession"]}>{speaker?.titleProfessions}</p>
-            <Link href={speaker?.personalLinks?.linkedin ? speaker?.personalLinks?.linkedin : speaker?.linkedin}><div className={Style["linkedin-icon"]} /></Link>
+          <div className={Style["part-bottom"]}>
+            {/* <div className={Style["link"]}>
+              {speaker?.personalLinks?.linkedin ? (
+                <>
+                  <p style={{ userSelect: "none" }}>Link:</p> <p>{speaker?.personalLinks?.linkedin}</p>
+                </>
+              ) : (
+                <>
+                  <p style={{ userSelect: "none" }}>Link:</p> <p>{speaker?.linkedin}</p>
+                </>
+              )}
+            </div> */}
+            <div className={Style["biography"]}>
+              <p>Biography:</p>
+              <p>{speaker?.about}</p>
+            </div>
           </div>
         </div>
-        <div className={Style["part-bottom"]}>
-          {/* <div className={Style["link"]}>
-            {speaker?.personalLinks?.linkedin ? (
-              <>
-                <p style={{ userSelect: "none" }}>Link:</p> <p>{speaker?.personalLinks?.linkedin}</p>
-              </>
-            ) : (
-              <>
-                <p style={{ userSelect: "none" }}>Link:</p> <p>{speaker?.linkedin}</p>
-              </>
-            )}
-          </div> */}
-          <div className={Style["biography"]}>
-            <p>Biography:</p>
-            <p>{speaker?.about}</p>
-          </div>
+        <div className={Style["title-agenda"]}>
+          <p className={Style["title"]}>{`${speaker?.firstName} ${speaker?.lastName}'s Session`}</p>
         </div>
-      </div>
-      <div className={Style["title-agenda"]}>
-        <p className={Style["title"]}>{`${speaker?.firstName} ${speaker?.lastName}'s Session`}</p>
-      </div>
-      <div>{allPanelsConcil}</div>
-      <div className={Style["background"]}></div>
-    </Modal>
+        <div>{allPanelsConcil}</div>
+        <div className={Style["background"]}></div>
+      </Modal>
+      <LoginModal
+        openModal={modal}
+        closeModal={setModal}
+        isLoginBul={true}
+      />
+    </>
   );
 };
 
