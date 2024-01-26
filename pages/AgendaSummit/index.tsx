@@ -437,138 +437,138 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
   // }
 
 
-  const items: TabsProps["items"] = [
-    {
-      key: "1",
-      label: (
-        <div className={Style["tab-container"]}>
-          <h4 className={Style["day"]} style={{textAlign:'center'}}>Agenda</h4>
-        </div>
-      ),
-      children: (
-        <div className={Style["container-agenda-data"]}>
-          {panelsAgenda}
-          <Modal
-                className={Style["custom-modal"]}
-                wrapClassName={Style["custom-modal-wrap"]}
-                title={
-                    <div className={Style["custom-modal-title"]}>
-                        <h3>This session has not started yet.</h3>
-                        <div className={Style["custom-modal-logo"]}>
-                            <Image src={IconLogo} alt="custom-logo" />
-                        </div>
-                        <p style={{ margin: '0px', padding: '40px' }}>It will start on {convertToLocalTime(startDate, timeZone).format("MM-DD-YYYY")} at {convertToLocalTime(startDate, timeZone).format("hh:mm a")} {"("}{userTimezone}{")"} . The session will open five minutes before the start time indicated. Thank you!</p>
-                    </div>
-                }
-                centered
-                onCancel={() => setBulModalConfirmDetail(false)}
-                open={bulModalConfirmDetail}
-                closable={true}
-                footer={[]}
-                width={"400px"}
-                style={{ padding: '0px 20px' }}
-                closeIcon={<CloseCircleFilled className={Style["custom-modal-close"]} />}
-            >
-                <div className={Style["container-buttons"]}>
-                  <CustomButton
-                    key="Ok"
-                    text="Ok"
-                    type="primary"
-                    size="xs"
-                    className={Style["button-modal"]}
-                    style={{ padding: "0px 10px", marginLeft: "0px" }}
-                    onClick={() => { setBulModalConfirmDetail(false) }}
-                  />
-                </div>
-            </Modal>
-            <Modal
-                open={bulModal}
-                footer={null}
-                // width={400}
-                // bodyStyle={{ overflow: "auto", padding: "20px" }}
-                // className={Style["modal-container-login"]}
-                onCancel={() => {
-                  setBulModal(false);
-                  if (localStorage.getItem("community") !== null) {
-                    setChangeSituation(false);
-                  }
-                }}
-            >
-                <Login
-                    // login={true}
-                    // signup={false}
-                    // type={'ladingPague'}
-                    // history={null}
-                    confirm={() => { }}
-                    // match={{ params: {} }}
-                    modal={() => {
-                        setBulModal(false);
-                        if (!isAuthenticated) {
-                            setChangeSituation(false);
-                        }
-                    }}
-                    onClose={() => {
-                        setBulModal(false);
-                        if (!isAuthenticated) {
-                            setChangeSituation(false);
-                        }
-                    }}
-                />
-            </Modal>
-        </div>
-      ),
-    },
-    // {
-    //   key: "2",
-    //   label: (
-    //     <div className={Style["tab-container"]}>
-    //       <h4 className={Style["day"]}>Create Your Own Agenda</h4>
-    //     </div>
-    //   ),
+  // const items: TabsProps["items"] = [
+  //   {
+  //     key: "1",
+  //     label: (
+  //       <div className={Style["tab-container"]}>
+  //         <h4 className={Style["day"]} style={{textAlign:'center'}}>Agenda</h4>
+  //       </div>
+  //     ),
+  //     children: (
+  //       <div className={Style["container-agenda-data"]}>
+  //         {panelsAgenda}
+  //         <Modal
+  //               className={Style["custom-modal"]}
+  //               wrapClassName={Style["custom-modal-wrap"]}
+  //               title={
+  //                   <div className={Style["custom-modal-title"]}>
+  //                       <h3>This session has not started yet.</h3>
+  //                       <div className={Style["custom-modal-logo"]}>
+  //                           <Image src={IconLogo} alt="custom-logo" />
+  //                       </div>
+  //                       <p style={{ margin: '0px', padding: '40px' }}>It will start on {convertToLocalTime(startDate, timeZone).format("MM-DD-YYYY")} at {convertToLocalTime(startDate, timeZone).format("hh:mm a")} {"("}{userTimezone}{")"} . The session will open five minutes before the start time indicated. Thank you!</p>
+  //                   </div>
+  //               }
+  //               centered
+  //               onCancel={() => setBulModalConfirmDetail(false)}
+  //               open={bulModalConfirmDetail}
+  //               closable={true}
+  //               footer={[]}
+  //               width={"400px"}
+  //               style={{ padding: '0px 20px' }}
+  //               closeIcon={<CloseCircleFilled className={Style["custom-modal-close"]} />}
+  //           >
+  //               <div className={Style["container-buttons"]}>
+  //                 <CustomButton
+  //                   key="Ok"
+  //                   text="Ok"
+  //                   type="primary"
+  //                   size="xs"
+  //                   className={Style["button-modal"]}
+  //                   style={{ padding: "0px 10px", marginLeft: "0px" }}
+  //                   onClick={() => { setBulModalConfirmDetail(false) }}
+  //                 />
+  //               </div>
+  //           </Modal>
+  //           <Modal
+  //               open={bulModal}
+  //               footer={null}
+  //               // width={400}
+  //               // bodyStyle={{ overflow: "auto", padding: "20px" }}
+  //               // className={Style["modal-container-login"]}
+  //               onCancel={() => {
+  //                 setBulModal(false);
+  //                 if (localStorage.getItem("community") !== null) {
+  //                   setChangeSituation(false);
+  //                 }
+  //               }}
+  //           >
+  //               <Login
+  //                   // login={true}
+  //                   // signup={false}
+  //                   // type={'ladingPague'}
+  //                   // history={null}
+  //                   confirm={() => { }}
+  //                   // match={{ params: {} }}
+  //                   modal={() => {
+  //                       setBulModal(false);
+  //                       if (!isAuthenticated) {
+  //                           setChangeSituation(false);
+  //                       }
+  //                   }}
+  //                   onClose={() => {
+  //                       setBulModal(false);
+  //                       if (!isAuthenticated) {
+  //                           setChangeSituation(false);
+  //                       }
+  //                   }}
+  //               />
+  //           </Modal>
+  //       </div>
+  //     ),
+  //   },
+  //   // {
+  //   //   key: "2",
+  //   //   label: (
+  //   //     <div className={Style["tab-container"]}>
+  //   //       <h4 className={Style["day"]}>Create Your Own Agenda</h4>
+  //   //     </div>
+  //   //   ),
 
-    //   children: (
-    //     <div style={{ width: "700px", padding: "20px", color: "#fffc" }}>
-    //      {(mySessions.length === 0) ? (<p style={{ lineHeight: 1.7, letterSpacing: 0.1 }}>
-    //         Please go to the conference link (click here) and start creating
-    //         your personalized agenda. This is how: Go to the link above and
-    //         click on Agenda Check the sessions you are most interested in and
-    //         click on ADD TO MY PERSONALIZED AGENDA In “Agenda” you will be able
-    //         to see both the Full Conference Schedule and your specific agenda
-    //         (in “My Sessions”). Make sure to download the calendar invite and
-    //         save it in your calendar During the week of the conference you will
-    //         get access to the links for each session in “My Sessions” in the
-    //         Agenda Note: you can’t add more than one session on the same date at
-    //         the same time (because, well, you can’t be in two places at once).
-    //       </p>) : (<div className={Style["container-agenda-data"]}>
-    //         {myPanelsAgenda}
-    //       </div>)}
-    //     </div>
-    //   ),
-    // },
-    // {
-    //   key: "3",
-    //   label: (
-    //     <div className={Style["tab-container"]}>
-    //       <h4 className={Style["day"]}>HR Credits</h4>
-    //     </div>
-    //   ),
-    //   children: (
-    //     <div style={{ width: "700px", padding: "20px", color: "#fffc" }}>
-    //       <p style={{ lineHeight: 1.7 }}>
-    //         Hacking HR is recognized as an approved training provider with the
-    //         <strong>Society for Human Resource Management</strong> (SHRM) and
-    //         the <strong>HR Certification Institute</strong> (HRCI). Members of
-    //         these organizations are eligible to receive{" "}
-    //         <strong>personal development credits</strong> (PDCs) upon completion
-    //         of the learning sessions in this event.
-    //       </p>
-    //       <p style={{ marginTop: "15px" }}>
-    //         <strong>This event offers:</strong> 20 SHRM + 20 HRCI
-    //       </p>
-    //     </div>
-    //   ),
-    // },
-  ];
+  //   //   children: (
+  //   //     <div style={{ width: "700px", padding: "20px", color: "#fffc" }}>
+  //   //      {(mySessions.length === 0) ? (<p style={{ lineHeight: 1.7, letterSpacing: 0.1 }}>
+  //   //         Please go to the conference link (click here) and start creating
+  //   //         your personalized agenda. This is how: Go to the link above and
+  //   //         click on Agenda Check the sessions you are most interested in and
+  //   //         click on ADD TO MY PERSONALIZED AGENDA In “Agenda” you will be able
+  //   //         to see both the Full Conference Schedule and your specific agenda
+  //   //         (in “My Sessions”). Make sure to download the calendar invite and
+  //   //         save it in your calendar During the week of the conference you will
+  //   //         get access to the links for each session in “My Sessions” in the
+  //   //         Agenda Note: you can’t add more than one session on the same date at
+  //   //         the same time (because, well, you can’t be in two places at once).
+  //   //       </p>) : (<div className={Style["container-agenda-data"]}>
+  //   //         {myPanelsAgenda}
+  //   //       </div>)}
+  //   //     </div>
+  //   //   ),
+  //   // },
+  //   // {
+  //   //   key: "3",
+  //   //   label: (
+  //   //     <div className={Style["tab-container"]}>
+  //   //       <h4 className={Style["day"]}>HR Credits</h4>
+  //   //     </div>
+  //   //   ),
+  //   //   children: (
+  //   //     <div style={{ width: "700px", padding: "20px", color: "#fffc" }}>
+  //   //       <p style={{ lineHeight: 1.7 }}>
+  //   //         Hacking HR is recognized as an approved training provider with the
+  //   //         <strong>Society for Human Resource Management</strong> (SHRM) and
+  //   //         the <strong>HR Certification Institute</strong> (HRCI). Members of
+  //   //         these organizations are eligible to receive{" "}
+  //   //         <strong>personal development credits</strong> (PDCs) upon completion
+  //   //         of the learning sessions in this event.
+  //   //       </p>
+  //   //       <p style={{ marginTop: "15px" }}>
+  //   //         <strong>This event offers:</strong> 20 SHRM + 20 HRCI
+  //   //       </p>
+  //   //     </div>
+  //   //   ),
+  //   // },
+  // ];
 
   return (
     <LayoutSummit title="Agenda">
@@ -661,13 +661,83 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
               />
             </div>
             <div className={Style["content-right"]} style={{maxWidth:'750px', width:'100%', marginBottom:'40px', zIndex: 10}}>
-              <Tabs
+              {/* <Tabs
                 defaultActiveKey="1"
                 items={items}
                 onChange={onChange}
                 className={`tabs-agenda ${Style["customtab"]}`}
                 tabBarGutter={0}
-              />
+              /> */}
+              <div className={Style["container-agenda-data"]}>
+                {panelsAgenda}
+                <Modal
+                      className={Style["custom-modal"]}
+                      wrapClassName={Style["custom-modal-wrap"]}
+                      title={
+                          <div className={Style["custom-modal-title"]}>
+                              <h3>This session has not started yet.</h3>
+                              <div className={Style["custom-modal-logo"]}>
+                                  <Image src={IconLogo} alt="custom-logo" />
+                              </div>
+                              <p style={{ margin: '0px', padding: '40px' }}>It will start on {convertToLocalTime(startDate, timeZone).format("MM-DD-YYYY")} at {convertToLocalTime(startDate, timeZone).format("hh:mm a")} {"("}{userTimezone}{")"} . The session will open five minutes before the start time indicated. Thank you!</p>
+                          </div>
+                      }
+                      centered
+                      onCancel={() => setBulModalConfirmDetail(false)}
+                      open={bulModalConfirmDetail}
+                      closable={true}
+                      footer={[]}
+                      width={"400px"}
+                      style={{ padding: '0px 20px' }}
+                      closeIcon={<CloseCircleFilled className={Style["custom-modal-close"]} />}
+                  >
+                      <div className={Style["container-buttons"]}>
+                        <CustomButton
+                          key="Ok"
+                          text="Ok"
+                          type="primary"
+                          size="xs"
+                          className={Style["button-modal"]}
+                          style={{ padding: "0px 10px", marginLeft: "0px" }}
+                          onClick={() => { setBulModalConfirmDetail(false) }}
+                        />
+                      </div>
+                  </Modal>
+                  <Modal
+                      open={bulModal}
+                      footer={null}
+                      // width={400}
+                      // bodyStyle={{ overflow: "auto", padding: "20px" }}
+                      // className={Style["modal-container-login"]}
+                      onCancel={() => {
+                        setBulModal(false);
+                        if (localStorage.getItem("community") !== null) {
+                          setChangeSituation(false);
+                        }
+                      }}
+                  >
+                      <Login
+                          // login={true}
+                          // signup={false}
+                          // type={'ladingPague'}
+                          // history={null}
+                          confirm={() => { }}
+                          // match={{ params: {} }}
+                          modal={() => {
+                              setBulModal(false);
+                              if (!isAuthenticated) {
+                                  setChangeSituation(false);
+                              }
+                          }}
+                          onClose={() => {
+                              setBulModal(false);
+                              if (!isAuthenticated) {
+                                  setChangeSituation(false);
+                              }
+                          }}
+                      />
+                  </Modal>
+              </div>
             </div>
           </div>
           <div className={Style["meliuk-color-1"]} />
