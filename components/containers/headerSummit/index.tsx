@@ -157,15 +157,15 @@ const LandingHeader = () => {
               </Link>
             </div>
             <div className={Style["public-conference-links"]}>
-              <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT.SPONSORS_SUMMIT}>
+              <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT.CONTACT}>
                 <a
                   className={`${Style["description-header"]} ${
-                    pathname === INTERNAL_LINKS_SUMMIT.SPONSORS_SUMMIT
+                    pathname === INTERNAL_LINKS_SUMMIT.CONTACT
                       ? Style["nav-link-active"]
                       : ""
                   }`}
                 >
-                  SPONSORS
+                  CONTACT
                 </a>
               </Link>
             </div>
@@ -181,7 +181,25 @@ const LandingHeader = () => {
                   handleClick(e);
                 }}
               /> */}
-              <CustomButtonSummit
+              {userProfile?.registerConference2024 ? (
+                <div
+                  style={{
+                    background: "#00b574",
+                    color: "white",
+                    height: "40px",
+                    padding: "10px",
+                    fontWeight: "700",
+                    fontSize: "20px",
+                    borderRadius: "5px",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    marginRight: "10px",
+                  }}
+                >
+                  You Are Now Registered!
+                </div>
+              ) : <CustomButtonSummit
                 className={Style["button-speaker-2"]}
                 text={"REGISTER NOW"}
                 size="lg"
@@ -196,7 +214,8 @@ const LandingHeader = () => {
                   setIsLoginBul(false);
                   handleClick(e);
                 }}
-              />
+              />}
+
             </div>
             <div
               className={

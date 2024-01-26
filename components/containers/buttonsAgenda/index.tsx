@@ -216,7 +216,7 @@ const ButtonsAgenda = ({
 
     return (
         <>
-            <button
+            {/* <button
                 className={bulAddedToMyAgenda ? Style["button-added"] : Style["button-add"]}
                 onClick={(e) => {
                     e.preventDefault()
@@ -238,7 +238,7 @@ const ButtonsAgenda = ({
             >
                 {bulAddedToMyAgenda ? `ADDED TO MY PERSONAL AGENDA` : `ADD TO MY PERSONAL AGENDA`}
             </button>
-            {bulAddedToMyAgenda &&
+            {bulAddedToMyAgenda && */}
                 <div style={{ position: 'relative' }}>
                     <button
                         className={Style["button-download"]}
@@ -265,7 +265,7 @@ const ButtonsAgenda = ({
                         </span>
                     </Dropdown>
                 </div>
-            }
+            {/* } */}
             <div style={{ height: "10px", width: "200px" }}></div>
             <Modal
                 className={clsx("custom-modal")}

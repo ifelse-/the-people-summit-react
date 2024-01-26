@@ -11,6 +11,14 @@
   overflow: hidden;
 }
 
+.content-right div[class*="ant-tabs"] div[class*="ant-tabs-nav"] div[class*="ant-tabs-nav-wrap"] div[class*="ant-tabs-nav-list"]{
+  width: 100%;
+}
+
+.content-right div[class*="ant-tabs"] div[class*="ant-tabs-nav"] div[class*="ant-tabs-nav-wrap"] div[class*="ant-tabs-nav-list"] div[class*="ant-tabs-tab"]{
+  width: 100%;
+}
+
 .container-agenda-page .content {
   text-align: center;
 }

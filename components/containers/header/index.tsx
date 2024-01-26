@@ -93,8 +93,8 @@ const LandingHeader = () => {
     {
       key: "4",
       label: (
-        <Link legacyBehavior href={`${INTERNAL_LINKS.COMMUNITY}#council`}>
-          {text[6]}
+        <Link legacyBehavior href={`${INTERNAL_LINKS.COMMUNITY}/contact`}>
+          contact
         </Link>
       ),
     },

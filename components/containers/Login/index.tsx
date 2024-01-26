@@ -1,5 +1,5 @@
 import React, { useState, useContext, useEffect } from "react";
-import { Form } from "antd";
+import { Form, Modal } from "antd";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -23,6 +23,7 @@ import Style from './index.module.css';
 const Login = ({onClose=(bul:any) => {},confirm=() => {},modal=(bul:any) => {},isLoginBul = true}) => {
   const [isLogin, setIsLogin] = useState(true);
   const [showFirewall, setShowFirewall] = useState(false);
+  const [bulModal, setBulModal] = useState(false)
 
   const [signupStep, setSignupStep] = useState(0);
   const [prevAreaValues, setPrevAreaVaues] = useState([]);
@@ -42,6 +43,11 @@ const Login = ({onClose=(bul:any) => {},confirm=() => {},modal=(bul:any) => {},i
       login({payload:{email, password,bulCase:true, callback: () => {
         modal(false)
         onClose(false)
+      },callback2: () => {
+        setBulModal(true)
+        setTimeout(() => {
+          setBulModal(false)
+        }, 2500);
       }}});
     } else {
       let newSignupValues = {
@@ -56,6 +62,9 @@ const Login = ({onClose=(bul:any) => {},confirm=() => {},modal=(bul:any) => {},i
         signup({payload:{ ...newSignupValues , bulCase:true, callback: () => {
           modal(false)
           onClose(false)
+          setTimeout(() => {
+            setBulModal(false)
+          }, 2500);
         }}});
         confirm();
       }
@@ -195,6 +204,25 @@ const Login = ({onClose=(bul:any) => {},confirm=() => {},modal=(bul:any) => {},i
           </div>
         </Form>
       </div>
+      <Modal
+        className={Style["modal-login"]}
+        width={"500px"}
+        footer={null}
+        style={{ height: "auto", top:'50px'}}
+        open={bulModal}
+        onCancel={() => setBulModal(false)}
+      >
+        <div className={Style["login-page-2"]}>
+          <div className={Style["login-dialog"]}>
+            <div className={Style["login-dialog-header"]} style={{padding:'40px'}}>
+              <h2 style={{color:'black',marginTop:'20px',fontWeight:'normal', textAlign:'center', fontSize:'20px'}}>Your registration to The People Summit is confirmed. You will receive further information via email. Thank you!</h2>
+              <div className={Style["login-dialog-logo"]} style={{borderRadius:'50%',background:'white'}}>
+                <Image fill={true} src={IconLogo} alt="login-logo" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 };
