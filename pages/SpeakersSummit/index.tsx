@@ -13,7 +13,7 @@ import { SpeakerProps } from "../../interfaces/speakers";
 import { Context } from "../../context";
 
 const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConferenceRelation }) => {
-  const { speakers, getAllSpeakers } = useContext(Context);
+  const { speakers, getAllSpeakers, userProfile } = useContext(Context);
   const [openModal, setOpenModal] = useState(false);
   const [userSelected, setUserSelected] = useState<any>({});
   const [currentPage, setCurrentPage] = useState(1);
@@ -85,7 +85,25 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
             This is the largest online HR conference in the world with hundreds of speakers, dozens of sessions and
             thousands of participants.
           </p>
-          <CustomButtonSummit
+          {userProfile?.registerConference2024 ? (
+                <div
+                  style={{
+                    background: "#00b574",
+                    color: "white",
+                    height: "40px",
+                    padding: "10px",
+                    fontWeight: "700",
+                    fontSize: "20px",
+                    borderRadius: "5px",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    marginRight: "10px",
+                  }}
+                >
+                  You Are Now Registered!
+                </div>
+              ) :<CustomButtonSummit
             text={"REGISTER NOW"}
             size="lg"
             type="primary"
@@ -96,7 +114,7 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
               borderRadius: 0,
               border: 0,
             }}
-          />
+          />}
           <div className={Style["meliuk-color-1"]} />
           <div className={Style["meliuk-color-2"]} />
         </div>
@@ -108,7 +126,7 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
         <div className={Style["content-section-speakers"]}>
           {/* <p className={Style["firt-text"]}>EVENT CONFERENCE SPEAKERS</p> */}
           <h3 className={Style["subtitle"]}>The Speakers</h3>
-          <p className={Style["second-text"]}>Keynote Speakers</p>
+          {/* <p className={Style["second-text"]}>Keynote Speakers</p> */}
           <div className={Style["container-speakers-cards"]}>
             {(allSpeakers?.keynote ? (allSpeakers?.keynote || []) : (speakersProps?.keynote || [])).map((speaker: SpeakerProps, index: number) => {
               return <CustomSpeakerSummit speaker={speaker} funModal={handleModalShowUser} key={index} />;

@@ -128,7 +128,30 @@ const ButtonsAgenda = ({
     }
 
     const downloadDropdownOptions = () => (
-        <Menu style={{ position: "relative", bottom: "70px" }}>
+        [
+            {
+                key: '1',
+                label: (<p onClick={(e) => {
+                    onClickDownloadCalendar(e);
+                }}>Download ICS File</p>),
+            },
+            {
+                key: '2',
+                label: (<p onClick={(e) => {
+                    onClickAddGoogleCalendar(e)
+                }}>Add to Google Calendar</p>),
+            },
+            {
+                key: '3',
+                label: (<p onClick={(e) => {
+                    onClickAddYahooCalendar(e)
+                }}>Add to Yahoo Calendar</p>),
+            },
+        ]
+    );
+    
+    const downloadDropdownOptionss = () => (
+            <Menu style={{ position: "relative", bottom: "70px" }}>
             <Menu.Item key="1">
                 <span onClick={(e) => onClickDownloadCalendar(e)}>
                     Download ICS File
@@ -193,7 +216,7 @@ const ButtonsAgenda = ({
 
     return (
         <>
-            <button
+            {/* <button
                 className={bulAddedToMyAgenda ? Style["button-added"] : Style["button-add"]}
                 onClick={(e) => {
                     e.preventDefault()
@@ -215,7 +238,7 @@ const ButtonsAgenda = ({
             >
                 {bulAddedToMyAgenda ? `ADDED TO MY PERSONAL AGENDA` : `ADD TO MY PERSONAL AGENDA`}
             </button>
-            {bulAddedToMyAgenda &&
+            {bulAddedToMyAgenda && */}
                 <div style={{ position: 'relative' }}>
                     <button
                         className={Style["button-download"]}
@@ -224,7 +247,11 @@ const ButtonsAgenda = ({
                     >
                         DOWNLOAD CALENDAR REMINDER
                     </button>
-                    <Dropdown overlay={downloadDropdownOptions}>
+                    <Dropdown
+                        menu={{
+                            items: downloadDropdownOptions() as any
+                        }}
+                    >
                         <span
                             style={{ position: "absolute", width: "100%", top: "10px", left: "0px", opacity: "0%", height: "35px", zIndex: "1000" }}
                             onClick={(e) => {
@@ -238,7 +265,7 @@ const ButtonsAgenda = ({
                         </span>
                     </Dropdown>
                 </div>
-            }
+            {/* } */}
             <div style={{ height: "10px", width: "200px" }}></div>
             <Modal
                 className={clsx("custom-modal")}

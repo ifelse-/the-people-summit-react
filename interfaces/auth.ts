@@ -17,4 +17,5 @@ export interface ObjectUserProfile {
   id: number | string;
   memberShip: string;
   registerConference2023: any;
+  registerConference2024: any;
 }

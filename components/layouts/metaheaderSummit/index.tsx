@@ -53,6 +53,7 @@ const Layout: NextPage<Props> = ({ children, title, description, image }) => {
             <LandingFooter/>
           </main> 
         {/* </SideChangeText> */}
+        <Script charSet="utf-8" type="text/javascript" src="//js.hsforms.net/forms/embed/v2.js"></Script>
         {/* <Script type="text/javascript" src="https://app.secureprivacy.ai/script/6514478c2b1db07cf53dc7d0.js"/> */}
       </>
   )

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import Style from "./index.module.css";
 import { GetStaticProps, NextPage } from "next";
 
@@ -7,9 +7,13 @@ import type { TabsProps } from "antd";
 import { CustomButtonSummit, LayoutSummit } from "../../components";
 import Link from "next/link";
 import { useRouter } from 'next/navigation';
+import { Context } from '../../context';
 import { INTERNAL_LINKS_SUMMIT } from "../../enum";
 
 const Highlights: NextPage<any> = () => {
+
+  const { userProfile } = useContext( Context );
+
   const router = useRouter();
   const onChange = (key: string) => {
     console.log(key);
@@ -175,19 +179,37 @@ const Highlights: NextPage<any> = () => {
             This is the largest online HR conference in the world with hundreds
             of speakers, dozens of sessions and thousands of participants.
           </p>
-          <CustomButtonSummit
-            text={"REGISTER NOW"}
-            size="lg"
-            type="primary"
-            style={{
-              padding: "20px 40px",
-              height: "auto",
-              background:
-                "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
-              borderRadius: 0,
-              border: 0,
-            }}
-          />
+          {userProfile?.registerConference2024 ? (
+                <div
+                  style={{
+                    background: "#00b574",
+                    color: "white",
+                    height: "40px",
+                    padding: "10px",
+                    fontWeight: "700",
+                    fontSize: "20px",
+                    borderRadius: "5px",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    marginRight: "10px",
+                  }}
+                >
+                  You Are Now Registered!
+                </div>
+              ) :<CustomButtonSummit
+                text={"REGISTER NOW"}
+                size="lg"
+                type="primary"
+                style={{
+                  padding: "20px 40px",
+                  height: "auto",
+                  background:
+                    "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
+                  borderRadius: 0,
+                  border: 0,
+                }}
+              />}
           <div className={Style["meliuk-color-1"]} />
           <div className={Style["meliuk-color-2"]} />
         </div>

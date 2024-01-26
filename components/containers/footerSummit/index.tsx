@@ -35,12 +35,12 @@ const LandingFooter = () => {
     <footer className={Style["footer-container"]}>
       <div className={Style["first-container-flex"]}>
         <div className={Style["left-content"]}>
-          <h4>Ready To Get Started</h4>
-          <p>
+          <h4>Follow Us</h4>
+          {/* <p>
             If there are questions you want to ask, we will answer all your
             question.
-          </p>
-          <div className={Style["container-input"]}>
+          </p> */}
+          {/* <div className={Style["container-input"]}>
             <Input
               size="large"
               placeholder="Enter Your Email"
@@ -59,7 +59,7 @@ const LandingFooter = () => {
                 }}
               />
             </div>
-          </div>
+          </div> */}
           <div className={Style["container-social-media"]}>
             <a
               href="https://www.facebook.com/HackingHR"
@@ -68,8 +68,8 @@ const LandingFooter = () => {
             >
               <Image
                 src={IconFacebook}
-                width={24}
-                height={24}
+                width={30}
+                height={30}
                 alt="Icon-facebook"
               />
             </a>
@@ -80,8 +80,8 @@ const LandingFooter = () => {
             >
               <Image
                 src={IconInstagram}
-                width={24}
-                height={24}
+                width={30}
+                height={30}
                 alt="Icon-instagram"
               />
             </a>
@@ -92,8 +92,8 @@ const LandingFooter = () => {
             >
               <Image
                 src={IconTwitter}
-                width={24}
-                height={24}
+                width={30}
+                height={30}
                 alt="Icon-twitter"
               />
             </a>
@@ -104,8 +104,8 @@ const LandingFooter = () => {
             >
               <Image
                 src={IconLinkedin}
-                width={24}
-                height={24}
+                width={30}
+                height={30}
                 alt="Icon-linkedin"
               />
             </a>
@@ -116,8 +116,8 @@ const LandingFooter = () => {
             >
               <Image
                 src={IconYoutube}
-                width={24}
-                height={24}
+                width={34}
+                height={34}
                 alt="Icon-youtube"
               />
             </a>
@@ -205,17 +205,17 @@ const LandingFooter = () => {
             <div className={Style["link-footer"]}>
               <Link
                 legacyBehavior
-                href={INTERNAL_LINKS_SUMMIT.SPONSORS_SUMMIT}
+                href={INTERNAL_LINKS_SUMMIT.CONTACT}
                 passHref
               >
                 <p
                   className={`${Style["description-header"]} ${
-                    pathname === INTERNAL_LINKS_SUMMIT.SPONSORS_SUMMIT
+                    pathname === INTERNAL_LINKS_SUMMIT.CONTACT
                       ? Style["nav-link-active"]
                       : ""
                   }`}
                 >
-                  SPONSORS
+                  CONTACT
                   <span className={Style["icon-arrow"]} />
                 </p>
               </Link>
