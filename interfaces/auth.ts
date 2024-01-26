@@ -16,6 +16,6 @@ export interface ObjectUserProfile {
   percentOfCompletion: number;
   id: number | string;
   memberShip: string;
-  registerConference2023: any;
   registerConference2024: any;
+  registerConference2023: any;
 }
