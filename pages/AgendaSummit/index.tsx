@@ -77,6 +77,8 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
     getAgenda();
   }, []);
 
+  let userTimezone = moment.tz.guess();
+
   let clockAnimation
   let clockAnimation2
 
@@ -198,9 +200,9 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
                       <p className={Style["p-content"]}>Timezone:{' '}
                           <span className={Style["date2"]}>{moment.tz.guess()}</span>
                       </p>
-                      <p className={Style["p-content"]}>Session type: {' '}
+                      {/* <p className={Style["p-content"]}>Session type: {' '}
                         <span className={Style["date"]}>{panels?.type}</span>
-                      </p>
+                      </p> */}
                       {(panels.type === "Panels") &&
                           <p className={Style["p-content"]}>Panel Topics: {categories}</p>
                       }
@@ -440,7 +442,7 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
       key: "1",
       label: (
         <div className={Style["tab-container"]}>
-          <h4 className={Style["day"]}>Agenda</h4>
+          <h4 className={Style["day"]} style={{textAlign:'center'}}>Agenda</h4>
         </div>
       ),
       children: (
@@ -455,7 +457,7 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
                         <div className={Style["custom-modal-logo"]}>
                             <Image src={IconLogo} alt="custom-logo" />
                         </div>
-                        <p style={{ margin: '0px', padding: '40px' }}>It will start on {convertToLocalTime(startDate, timeZone).format("MM-DD-YYYY hh:mm a")}. The session will be open five minutes before the start time mentioned. Thank you!</p>
+                        <p style={{ margin: '0px', padding: '40px' }}>It will start on {convertToLocalTime(startDate, timeZone).format("MM-DD-YYYY")} at {convertToLocalTime(startDate, timeZone).format("hh:mm a")} {"("}{userTimezone}{")"} . The session will open five minutes before the start time indicated. Thank you!</p>
                     </div>
                 }
                 centered
@@ -516,56 +518,56 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
         </div>
       ),
     },
-    {
-      key: "2",
-      label: (
-        <div className={Style["tab-container"]}>
-          <h4 className={Style["day"]}>Create Your Own Agenda</h4>
-        </div>
-      ),
+    // {
+    //   key: "2",
+    //   label: (
+    //     <div className={Style["tab-container"]}>
+    //       <h4 className={Style["day"]}>Create Your Own Agenda</h4>
+    //     </div>
+    //   ),
 
-      children: (
-        <div style={{ width: "700px", padding: "20px", color: "#fffc" }}>
-         {(mySessions.length === 0) ? (<p style={{ lineHeight: 1.7, letterSpacing: 0.1 }}>
-            Please go to the conference link (click here) and start creating
-            your personalized agenda. This is how: Go to the link above and
-            click on Agenda Check the sessions you are most interested in and
-            click on ADD TO MY PERSONALIZED AGENDA In “Agenda” you will be able
-            to see both the Full Conference Schedule and your specific agenda
-            (in “My Sessions”). Make sure to download the calendar invite and
-            save it in your calendar During the week of the conference you will
-            get access to the links for each session in “My Sessions” in the
-            Agenda Note: you can’t add more than one session on the same date at
-            the same time (because, well, you can’t be in two places at once).
-          </p>) : (<div className={Style["container-agenda-data"]}>
-            {myPanelsAgenda}
-          </div>)}
-        </div>
-      ),
-    },
-    {
-      key: "3",
-      label: (
-        <div className={Style["tab-container"]}>
-          <h4 className={Style["day"]}>HR Credits</h4>
-        </div>
-      ),
-      children: (
-        <div style={{ width: "700px", padding: "20px", color: "#fffc" }}>
-          <p style={{ lineHeight: 1.7 }}>
-            Hacking HR is recognized as an approved training provider with the
-            <strong>Society for Human Resource Management</strong> (SHRM) and
-            the <strong>HR Certification Institute</strong> (HRCI). Members of
-            these organizations are eligible to receive{" "}
-            <strong>personal development credits</strong> (PDCs) upon completion
-            of the learning sessions in this event.
-          </p>
-          <p style={{ marginTop: "15px" }}>
-            <strong>This event offers:</strong> 20 SHRM + 20 HRCI
-          </p>
-        </div>
-      ),
-    },
+    //   children: (
+    //     <div style={{ width: "700px", padding: "20px", color: "#fffc" }}>
+    //      {(mySessions.length === 0) ? (<p style={{ lineHeight: 1.7, letterSpacing: 0.1 }}>
+    //         Please go to the conference link (click here) and start creating
+    //         your personalized agenda. This is how: Go to the link above and
+    //         click on Agenda Check the sessions you are most interested in and
+    //         click on ADD TO MY PERSONALIZED AGENDA In “Agenda” you will be able
+    //         to see both the Full Conference Schedule and your specific agenda
+    //         (in “My Sessions”). Make sure to download the calendar invite and
+    //         save it in your calendar During the week of the conference you will
+    //         get access to the links for each session in “My Sessions” in the
+    //         Agenda Note: you can’t add more than one session on the same date at
+    //         the same time (because, well, you can’t be in two places at once).
+    //       </p>) : (<div className={Style["container-agenda-data"]}>
+    //         {myPanelsAgenda}
+    //       </div>)}
+    //     </div>
+    //   ),
+    // },
+    // {
+    //   key: "3",
+    //   label: (
+    //     <div className={Style["tab-container"]}>
+    //       <h4 className={Style["day"]}>HR Credits</h4>
+    //     </div>
+    //   ),
+    //   children: (
+    //     <div style={{ width: "700px", padding: "20px", color: "#fffc" }}>
+    //       <p style={{ lineHeight: 1.7 }}>
+    //         Hacking HR is recognized as an approved training provider with the
+    //         <strong>Society for Human Resource Management</strong> (SHRM) and
+    //         the <strong>HR Certification Institute</strong> (HRCI). Members of
+    //         these organizations are eligible to receive{" "}
+    //         <strong>personal development credits</strong> (PDCs) upon completion
+    //         of the learning sessions in this event.
+    //       </p>
+    //       <p style={{ marginTop: "15px" }}>
+    //         <strong>This event offers:</strong> 20 SHRM + 20 HRCI
+    //       </p>
+    //     </div>
+    //   ),
+    // },
   ];
 
   return (
@@ -596,19 +598,37 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
             This is the largest online HR conference in the world with hundreds
             of speakers, dozens of sessions and thousands of participants.
           </p>
-          <CustomButtonSummit
-            text={"REGISTER NOW"}
-            size="lg"
-            type="primary"
-            style={{
-              padding: "20px 40px",
-              height: "auto",
-              background:
-                "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
-              borderRadius: 0,
-              border: 0,
-            }}
-          />
+          {userProfile?.registerConference2024 ? (
+                <div
+                  style={{
+                    background: "#00b574",
+                    color: "white",
+                    height: "40px",
+                    padding: "10px",
+                    fontWeight: "700",
+                    fontSize: "20px",
+                    borderRadius: "5px",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    marginRight: "10px",
+                  }}
+                >
+                  You Are Now Registered!
+                </div>
+              ) :<CustomButtonSummit
+                text={"REGISTER NOW"}
+                size="lg"
+                type="primary"
+                style={{
+                  padding: "20px 40px",
+                  height: "auto",
+                  background:
+                    "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
+                  borderRadius: 0,
+                  border: 0,
+                }}
+            />}
           <div className={Style["meliuk-color-1"]} />
           <div className={Style["meliuk-color-2"]} />
         </div>
@@ -620,7 +640,7 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
         <div className={Style["content-section-schedule"]}>
           <div className={Style["container-schedule"]}>
             <div className={Style["content-left"]}>
-              <p className={Style["firt-text"]}>HR CREDITS | AGENDA | CREATE</p>
+              {/* <p className={Style["firt-text"]}>HR CREDITS | AGENDA | CREATE</p> */}
               <h3 className={Style["subtitle"]}>SCHEDULE AND AGENDA</h3>
               <p className={Style["second-text"]}>
                 A representation of the event planning of Design Conference

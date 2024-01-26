@@ -14,6 +14,7 @@ import downloadDropdownOptions from "../../containers/downloadDropdownOptions";
 import { SpeakerProps } from "../../../interfaces/speakers";
 import { Context } from "../../../context";
 import Style from "./index.module.css";
+import Link from "next/link";
 
 const EventTypesData = {
   presentation: "Presentation",
@@ -188,7 +189,7 @@ const PopupSpeakerSummit = ({
         <p className={Style["title-collapse"]} style={{ margin: "0px", marginTop: "3px" }}>
           <b>Session End Time:</b> {endTime?.format("HH:mm")} {moment.tz.guess()}
         </p>
-        {panels?.typePanel?.length !== 0 && (
+        {/* {panels?.typePanel?.length !== 0 && (
           <p className={Style["title-collapse"]} style={{ margin: "0px", marginTop: "3px" }}>
             <b>Session Type:</b>{" "}
             {EventTypesData !== undefined &&
@@ -198,7 +199,7 @@ const PopupSpeakerSummit = ({
                 </span>
               ))}
           </p>
-        )}
+        )} */}
         {panels?.hrCreditsBoolean !== undefined && panels?.hrCreditsBoolean !== "" && (
           <p className={Style["title-collapse"]} style={{ margin: "0px", marginTop: "3px" }}>
             <b>Does this session offer HR credits?: </b>{" "}
@@ -304,14 +305,14 @@ const PopupSpeakerSummit = ({
     return (
       <div key={index} id={index}>
         <p className={Style["title-date"]}>
-          <div className={Style["container-arrow-title"]}>
+          <span className={Style["container-arrow-title"]}>
             <img
               src={Arrow.src}
               className={Style["arrow-title"]}
               alt="arrow-title"
               onClick={(e) => activeCollapse(e)}
             />
-          </div>
+          </span>
           {startTime?.format("dddd, MMMM DD")}
           <sup>{startTime?.format("Do")?.slice(-2)}</sup>
         </p>
@@ -419,10 +420,11 @@ const PopupSpeakerSummit = ({
           <div className={Style["text-right"]}>
             <p className={Style["name"]}>{`${speaker?.firstName} ${speaker?.lastName}`}</p>
             <p className={Style["profession"]}>{speaker?.titleProfessions}</p>
+            <Link href={speaker?.personalLinks?.linkedin ? speaker?.personalLinks?.linkedin : speaker?.linkedin}><div className={Style["linkedin-icon"]} /></Link>
           </div>
         </div>
         <div className={Style["part-bottom"]}>
-          <div className={Style["link"]}>
+          {/* <div className={Style["link"]}>
             {speaker?.personalLinks?.linkedin ? (
               <>
                 <p style={{ userSelect: "none" }}>Link:</p> <p>{speaker?.personalLinks?.linkedin}</p>
@@ -432,7 +434,7 @@ const PopupSpeakerSummit = ({
                 <p style={{ userSelect: "none" }}>Link:</p> <p>{speaker?.linkedin}</p>
               </>
             )}
-          </div>
+          </div> */}
           <div className={Style["biography"]}>
             <p>Biography:</p>
             <p>{speaker?.about}</p>
@@ -440,7 +442,7 @@ const PopupSpeakerSummit = ({
         </div>
       </div>
       <div className={Style["title-agenda"]}>
-        <p className={Style["title"]}>{`${speaker?.firstName} ${speaker?.lastName}'s Agenda`}</p>
+        <p className={Style["title"]}>{`${speaker?.firstName} ${speaker?.lastName}'s Session`}</p>
       </div>
       <div>{allPanelsConcil}</div>
       <div className={Style["background"]}></div>

@@ -193,9 +193,9 @@ const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps }: Props)
                     <p className={Style["p-content"]}>Timezone:{' '}
                         <span className={Style["date2"]}>{moment.tz.guess()}</span>
                     </p>
-                    <p className={Style["p-content"]}>Session type:{' '}
+                    {/* <p className={Style["p-content"]}>Session type:{' '}
                       <span className={Style["date"]}>{panels?.type}</span>
-                    </p>
+                    </p> */}
                     {(panels.type === "Panels") &&
                         <p className={Style["p-content"]}>Panel Topics: {categories}</p>
                     }
@@ -508,7 +508,25 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
           </p>
 
           <div className={Style["section-btn-logo"]}>
-            <CustomButtonSummit
+            {userProfile?.registerConference2024 ? (
+                <div
+                  style={{
+                    background: "#00b574",
+                    color: "white",
+                    height: "40px",
+                    padding: "10px",
+                    fontWeight: "700",
+                    fontSize: "20px",
+                    borderRadius: "5px",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    marginRight: "10px",
+                  }}
+                >
+                  You Are Now Registered!
+                </div>
+              ) :<CustomButtonSummit
               // className={Style["button-speaker"]}
               text={"REGISTER NOW"}
               size="lg"
@@ -520,7 +538,7 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
               //   setIsLoginBul(true)
               //   handleClick(e)
               // }}
-            />
+            />}
             {/* <div className={Style["container-logo"]}>
               <Image
                 src={IconLogoHacking}
@@ -561,7 +579,7 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
             </div>
           </div>
 
-          <div className={Style["card"]}>
+          {/* <div className={Style["card"]}>
             <div className={Style["content-icon"]} />
             <div className={Style["content-texts"]}>
               <h5>100+</h5>
@@ -569,7 +587,7 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
                 Sponsor of big <br /> company
               </p>
             </div>
-          </div>
+          </div> */}
 
           <div className={Style["meliuk-color"]} />
         </div>
@@ -583,14 +601,32 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
             This is the largest online HR conference in the world with hundreds of speakers, dozens of sessions and
             thousands of participants.
           </p>
-          <CustomButtonSummit
+          {userProfile?.registerConference2024 ? (
+                <div
+                  style={{
+                    background: "#00b574",
+                    color: "white",
+                    height: "40px",
+                    padding: "10px",
+                    fontWeight: "700",
+                    fontSize: "20px",
+                    borderRadius: "5px",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    marginRight: "10px",
+                  }}
+                >
+                  You Are Now Registered!
+                </div>
+              ) :<CustomButtonSummit
             text={"REGISTER NOW"}
             size="lg"
             type="primary"
             style={{
               background: "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
             }}
-          />
+          />}
         </div>
 
         <div className={Style["content-section-speakers"]}>
@@ -1047,14 +1083,32 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
             </div>
           </div> */}
           <div className={Style["btn-participate"]}>
-            <CustomButtonSummit
+            {userProfile?.registerConference2024 ? (
+                <div
+                  style={{
+                    background: "#00b574",
+                    color: "white",
+                    height: "40px",
+                    padding: "10px",
+                    fontWeight: "700",
+                    fontSize: "20px",
+                    borderRadius: "5px",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    marginRight: "10px",
+                  }}
+                >
+                  You Are Now Registered!
+                </div>
+              ) :<CustomButtonSummit
               text={"REGISTER NOW"}
               size="lg"
               type="primary"
               style={{
                 background: "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
               }}
-            />
+            />}
           </div>
           <div className={Style["meliuk-1"]} />
         </div>
@@ -1085,11 +1139,11 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
         </div>
 
         <div className={Style["content-section-conferences"]}>
-          <p className={Style["firt-text"]}>Conferences</p>
+          {/* <p className={Style["firt-text"]}>Conferences</p> */}
           <h3 className={Style["subtitle"]}>CONFERENCE ORGANIZERS</h3>
-          <p className={Style["second-text"]}>
+          {/* <p className={Style["second-text"]}>
             8+ inspiring talks, meet the best product people around the world, and party together after the event!
-          </p>
+          </p> */}
 
           <div className={Style["container-card"]}>
             <a href="https://www.hackinghrlab.io" target="_blank" rel="noreferrer">

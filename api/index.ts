@@ -48,7 +48,7 @@ import {
 
 import { getAllChannelsEndPoint } from "./module/channel";
 
-import { getUserFromId, attendToGlobalConferenceEndPoint } from "./module/user";
+import { getUserFromId, attendToGlobalConferenceEndPoint, registerConference } from "./module/user";
 
 import {
   downloadFilePostEmailEndPoint,
@@ -134,6 +134,7 @@ export {
   //user
   getUserFromId,
   attendToGlobalConferenceEndPoint,
+  registerConference,
 
   //speakers
   getAllSpeakersFromAPI,

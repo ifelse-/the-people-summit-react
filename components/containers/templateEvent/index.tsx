@@ -364,7 +364,7 @@ const TemplateEvent = ({
         <p className={Style["title-collapse"]} style={{ margin: "0px", marginTop: "3px" }}>
           <b>Session End Time:</b> {endTime?.format("HH:mm")} {moment.tz.guess()}
         </p>
-        {panels?.typePanel?.length !== 0 && (
+        {/* {panels?.typePanel?.length !== 0 && (
           <p className={Style["title-collapse"]} style={{ margin: "0px", marginTop: "3px" }}>
             <b>Session Type:</b>{" "}
             {EventTypesData !== undefined &&
@@ -374,7 +374,7 @@ const TemplateEvent = ({
                 </span>
               ))}
           </p>
-        )}
+        )} */}
         {panels?.hrCreditsBoolean !== undefined && panels?.hrCreditsBoolean !== "" && (
           <p className={Style["title-collapse"]} style={{ margin: "0px", marginTop: "3px" }}>
             <b>Does this session offer HR credits?: </b>{" "}

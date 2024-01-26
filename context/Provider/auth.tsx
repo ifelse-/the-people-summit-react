@@ -1,6 +1,6 @@
 import axios from "axios";
 import { notification } from "antd";
-import { signIn, check, signUp } from "../../api";
+import { signIn, check, signUp, registerConference } from "../../api";
 
 export const userProfile = {
   firstName: "",
@@ -66,7 +66,13 @@ export const authFunctionsProvider = (state: any, dispatch: any) => {
         localStorage.setItem("session",token)
         localStorage.setItem("user_registered",'true');
 
-        connectWithHackingHrApp(code,user)
+        // connectWithHackingHrApp(code,user)
+        if(!user.registerConference2024){
+          await registerConference(user.id)
+          if(payload.callback2){
+            payload.callback2()
+          }
+        }
 
         if (payload.callback) {
           payload.callback();
@@ -128,7 +134,13 @@ export const authFunctionsProvider = (state: any, dispatch: any) => {
         localStorage.setItem("session",token)
         localStorage.setItem("user_registered",'true');
 
-        connectWithHackingHrApp(code, user)
+        // connectWithHackingHrApp(code, user)
+        if(!user.registerConference2024){
+          await registerConference(user.id)
+          if(payload.callback2){
+            payload.callback2()
+          }
+        }
 
         if (payload.callback) {
           notification.success({
