@@ -18,8 +18,8 @@ const HomePage: NextPage<any> = ({ speakersProps, idConferenceRelation, agendaPr
 
 export const getStaticProps: GetStaticProps = async () => {
   // const response: any = await getOneParrafEndPoint(CASE_PARRAF["/"], true);
-  const response2: any = await getAllSpeakersFromAPI(true,'1f00f0de-dc3a-4712-b9ba-dbc4c35f8045');
-  const responses3:any = await getAllPanelSpeakersAdminEndPonit(true,'1f00f0de-dc3a-4712-b9ba-dbc4c35f8045')
+  const response2: any = await getAllSpeakersFromAPI(true,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a');
+  const responses3:any = await getAllPanelSpeakersAdminEndPonit(true,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a')
 
   return {
     props: {

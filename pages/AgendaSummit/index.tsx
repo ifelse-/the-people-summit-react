@@ -75,7 +75,7 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
   });
   useEffect(() => {
     const getAgenda = async () => {
-      const response:any = await getAllPanelSpeakersAdminEndPonit(true,'1f00f0de-dc3a-4712-b9ba-dbc4c35f8045')
+      const response:any = await getAllPanelSpeakersAdminEndPonit(true,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a')
       setAgenda(response?.data?.panelsSpeakers ? response?.data?.panelsSpeakers : [])
     };
     getAgenda();
@@ -98,14 +98,14 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
 
   useEffect(() => {
       if (userProfile.id !== -1) {
-        getAllPanelsOfOneUser(userProfile.id, "mySessionss", '1f00f0de-dc3a-4712-b9ba-dbc4c35f8045' )
+        getAllPanelsOfOneUser(userProfile.id, "mySessionss", '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a' )
       }
       getAllPanelSpeakers("All")
   }, [userProfile])
 
   const updateData = () => {
       if (userProfile.id !== -1) {
-        getAllPanelsOfOneUser(userProfile.id, "mySessionss", '1f00f0de-dc3a-4712-b9ba-dbc4c35f8045' )
+        getAllPanelsOfOneUser(userProfile.id, "mySessionss", '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a' )
       }
   }
 
@@ -748,7 +748,7 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
                     funModal={handleModalShowUser}
                     speaker={userSelected}
                     speakerId={userSelected?.id}
-                    idConferenceRelation={'1f00f0de-dc3a-4712-b9ba-dbc4c35f8045'}
+                    idConferenceRelation={'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a'}
                   />
               </div>
             </div>
@@ -762,7 +762,7 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
 
 
 export const getStaticProps: GetStaticProps = async () => {
-  const responses3:any = await getAllPanelSpeakersAdminEndPonit(true,'1f00f0de-dc3a-4712-b9ba-dbc4c35f8045')
+  const responses3:any = await getAllPanelSpeakersAdminEndPonit(true,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a')
 
   return {
     props: {
