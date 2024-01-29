@@ -15,19 +15,20 @@ interface IProps {
 interface SProps {
   speaker: SpeakerProps;
   funModal: (visible?: boolean, speaker?: {}) => void;
+  casePanels?: Boolean
 }
 
-const CustomSpeakerSummit = ({ speaker, funModal }: SProps) => {
+const CustomSpeakerSummit = ({ speaker, funModal, casePanels = false }: SProps) => {
   const { firstName = "", lastName = "", titleProfessions = "", id = 1, img, abbrName } = speaker;
 
   return (
     <div className={Style["speakers-card"]}>
       {img?.length > 0 ? (
-        <Avatar src={img} alt="picture-profile" className={Style["picture-profile"]} style={{ borderRadius: "50%" }} />
+        <Avatar src={img} alt="picture-profile" className={casePanels ? Style["picture-profile-2"] : Style["picture-profile"]} style={{ borderRadius: "50%" }} />
       ) : (
         <Avatar
           alt="picture-profile"
-          className={Style["picture-profile"]}
+          className={casePanels ? Style["picture-profile-2"] : Style["picture-profile"]}
           style={{
             borderRadius: "50%",
             fontSize: "90px",

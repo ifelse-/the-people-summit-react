@@ -64,10 +64,10 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
         <div className={Style["content"]}>
           <div className={Style["container-title-year"]}>
             <h1 className={Style["title"]}>SPEAKERS</h1>
-            <p className={Style["text"]}>
+            {/* <p className={Style["text"]}>
               This is the largest online HR conference in the world withhundreds of speakers, dozens of sessions and
               thousands of participants.
-            </p>
+            </p> */}
           </div>
           <p className={Style["text-p"]}>
             <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT.HOME_SUMMIT} passHref>
@@ -166,7 +166,7 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
 
 export const getStaticProps: GetStaticProps = async () => {
   // const response:any = await getOneParrafEndPoint( CASE_PARRAF["/community"], true);
-  const response2: any = await getAllSpeakersFromAPI(true, '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a');
+  const response2: any = await getAllSpeakersFromAPI(true, '1f00f0de-dc3a-4712-b9ba-dbc4c35f8045');
 
   return {
     props: {

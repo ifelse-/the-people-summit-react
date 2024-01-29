@@ -33,7 +33,7 @@ const LandingFooter = () => {
 
   return (
     <footer className={Style["footer-container"]}>
-      <div className={Style["first-container-flex"]}>
+      <div className={Style["first-container-flex"]} style={{maxWidth:'1230px'}}>
         <div className={Style["left-content"]}>
           <h4>Follow Us</h4>
           {/* <p>
@@ -224,7 +224,7 @@ const LandingFooter = () => {
         </div>
       </div>
       <Divider className={Style["divider"]} />
-      <div className={Style["second-container-flex"]}>
+      <div className={Style["second-container-flex"]} style={{maxWidth:'1230px'}}>
         <p className={Style["text-right-reserved"]}>
           © 2024. ThePeopleSummit. All right reserved
         </p>

@@ -67,7 +67,7 @@ export const speakerFunctionsProvider = (state: any, dispatch: any) => {
     // yield put(homeActions.setLoading(true));
   
     try {
-      const response = await getAllPanelSpeakersAdminEndPonit(false,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a');
+      const response = await getAllPanelSpeakersAdminEndPonit(false,'1f00f0de-dc3a-4712-b9ba-dbc4c35f8045');
   
       if (response.status === 200) {
         const { panelsSpeakers } = response.data;
@@ -92,7 +92,7 @@ export const speakerFunctionsProvider = (state: any, dispatch: any) => {
 
   const getAllSpeakers = async (payload) => {
     try {
-      const response = await getAllSpeakersFromAPI(false,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a');
+      const response = await getAllSpeakersFromAPI(false,'1f00f0de-dc3a-4712-b9ba-dbc4c35f8045');
   
       if (response.status === 200) {
         const { speakers, idConferenceRelation, keynoteSpeakers } = response.data;

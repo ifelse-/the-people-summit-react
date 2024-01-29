@@ -217,7 +217,7 @@ const LandingHeader = () => {
               />}
 
             </div>
-            <div
+            {/* <div
               className={
                 userProfile?.role === "admin" &&
                 CASE_PARRAF[router.pathname] !== undefined
@@ -244,12 +244,12 @@ const LandingHeader = () => {
                   style={{ width: "100%", height: "100%" }}
                 />
               )}
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
       <div className={Style["space-channel"]}></div>
-      {(userProfile?.role === 'admin') && <div className={(userProfile?.role === 'admin') ? Style["container-admin"]: Style["container-admin-h"]} onClick={() => {}}>
+      {/* {(userProfile?.role === 'admin') && <div className={(userProfile?.role === 'admin') ? Style["container-admin"]: Style["container-admin-h"]} onClick={() => {}}>
             {bulSideBar ? (
               <CloseCircleFilled style={{ width:'100%',height:'100%', fontSize: '50px', display:'flex', justifyContent:'center',alignItems:'center', color:'white' }} />
             ) : (
@@ -264,7 +264,7 @@ const LandingHeader = () => {
                 {userProfile?.abbrName}
               </Avatar>
             )}
-          </div></a>}
+          </div></a>} */}
       <LoginModal
         openModal={modal}
         closeModal={setModal}

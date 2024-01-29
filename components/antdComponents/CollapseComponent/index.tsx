@@ -46,7 +46,7 @@ const CollapseComponent = ({
         {bulArrow && <div className={Style["detail-border"]}></div>}
         {informationCollapse}
         <div className={Style["container-button"]}>{buttons}</div>
-        {bulShowMore && (
+        {/* {bulShowMore && (
           <p
             className={Style["button-more-information"]}
             onClick={() => {
@@ -55,23 +55,13 @@ const CollapseComponent = ({
           >
             {`${visibleConfirmApply ? "Less" : "More"} information`}
           </p>
-        )}
+        )} */}
         <div
-          className={Style[`${visibleConfirmApply ? "collapseContaintTrue" : "collapseContaintFalse"}`]}
+          className={Style["collapseContaintTrue"]}
           ref={memberRef}
-          style={{ opacity: `${visibleConfirmApply ? "100%" : "0%"}` }}
+          style={{ opacity: "1" }}
         >
-          {dataIterated?.props?.children?.length > 0 && dataIterated?.props?.children?.length !== undefined ? (
-            <>
-              {dataStatic}
-              {dataIterated}
-            </>
-          ) : (
-            <>
-              {dataStatic}
-              {bulMessage ? <NoItemsMessageCard message={`There aren't members in this panel.`} /> : <div></div>}
-            </>
-          )}
+          {dataIterated}
         </div>
       </div>
     </>
