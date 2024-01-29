@@ -3,12 +3,14 @@ import Style from "./index.module.css";
 
 import { Modal, Tabs } from "antd";
 import type { TabsProps } from "antd";
+import CustomSpeakerSummit from "../../components/antdComponents/CustomSpeakerSummit";
 import { CustomButton, CustomButtonSummit, LayoutSummit } from "../../components";
 import Link from "next/link";
 import { INTERNAL_LINKS_SUMMIT, INTERNAL_LINKS } from "../../enum";
 import { convertToLocalTime } from "../../utils/format";
 import { CloseCircleFilled } from "@ant-design/icons";
 import Arrow from "../../public/img/arrow-conference.svg";
+import PopupSpeakerSummit from "../../components/antdComponents/PopupSpeakerSummit";
 import IconLogo from "../../public/img/logo-sidebar.svg";
 import MemberSpeakers from "../../components/containers/templateEvent/MembersSpeakers";
 import ButtonsAgenda from "../../components/containers/buttonsAgenda";
@@ -64,6 +66,8 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
   const [startDate, setStartDate] = useState('')
   const [changeSituation, setChangeSituation] = useState(false)
   const [timeZone, setTmeZone] = useState('')
+  const [openModal, setOpenModal] = useState(false);
+  const [userSelected, setUserSelected] = useState<any>({});
   const [statePanel, setStatePanel] = useState({
     id: '',
     link: '',
@@ -222,17 +226,16 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
       )
   }
 
+  const handleModalShowUser = async (visible = false, speaker = {}) => {
+    setOpenModal(visible);
+    setUserSelected(speaker);
+  };
+
   const dataIterated = (panels) => (
       <div className={Style["ajust-contain-conference"]}>
           {panels?.SpeakerMemberPanels?.map((user) => {
               return (
-                
-                  <MemberSpeakers
-                    isAdmin={false} 
-                    remove={() => {}}
-                    key={user?.id}
-                    usersPanel={user}
-                  />
+                <CustomSpeakerSummit casePanels={true} speaker={user.User || {}} funModal={handleModalShowUser} key={user?.id} />
               )
           })}
       </div>
@@ -366,6 +369,7 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
                               updateData={updateData}
                             />
                         }
+                        bulShowMore={true}
                         className={"container-panel"}
                         dataIterated={dataIterated(panel)}
                         dataStatic={dataStatic(panel)}
@@ -415,6 +419,7 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
                                   updateData={updateData}
                                 />
                             }
+                            bulShowMore={true}
                             className={"container-panel"}
                             dataIterated={dataIterated(panel)}
                             dataStatic={dataStatic(panel)}
@@ -641,10 +646,10 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
           <div className={Style["container-schedule"]}>
             <div className={Style["content-left"]}>
               {/* <p className={Style["firt-text"]}>HR CREDITS | AGENDA | CREATE</p> */}
-              <h3 className={Style["subtitle"]}>SCHEDULE AND AGENDA</h3>
-              <p className={Style["second-text"]}>
+              <h3 className={Style["subtitle"]}>AGENDA</h3>
+              {/* <p className={Style["second-text"]}>
                 A representation of the event planning of Design Conference
-              </p>
+              </p> */}
               <CustomButtonSummit
                 text={"VIEW ALL DAYS"}
                 size="lg"
@@ -737,6 +742,14 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
                           }}
                       />
                   </Modal>
+                  <PopupSpeakerSummit
+                    updatedEvent={{}}
+                    open={openModal}
+                    funModal={handleModalShowUser}
+                    speaker={userSelected}
+                    speakerId={userSelected?.id}
+                    idConferenceRelation={'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a'}
+                  />
               </div>
             </div>
           </div>
