@@ -3,10 +3,16 @@
   height: max-content;
   border-top: 1.8px solid rgba(255, 255, 255, 0.05);
   background: linear-gradient(180deg, #1a082b 0%, #1c003a 0.01%, #2d1672 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .footer-container .first-container-flex {
   display: flex;
+  justify-content: space-between;
+  width: 100%;
 }
 
 .footer-container .first-container-flex .left-content h4 {
@@ -84,7 +90,7 @@
 .footer-container .first-container-flex .rigth-content {
   display: flex;
   justify-content: center;
-  flex-grow: 1;
+  /* flex-grow: 1; */
 }
 
 .footer-container .first-container-flex .rigth-content .container {

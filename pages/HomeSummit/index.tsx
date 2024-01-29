@@ -68,6 +68,11 @@ const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps }: Props)
   let clockAnimation;
   let clockAnimation2;
 
+  const handleModalShowUser = (visible = false, speaker = {}) => {
+    setOpenModal(visible);
+    setUserSelected(speaker);
+  };
+
   useEffect(() => {
     if (router?.query?.out === 'true') {
       logOut();
@@ -219,13 +224,7 @@ const dataIterated = (panels) => (
     <div className={Style["ajust-contain-conference"]}>
         {panels?.SpeakerMemberPanels?.map((user) => {
             return (
-              
-                <MemberSpeakers
-                  isAdmin={false} 
-                  remove={() => {}}
-                  key={user?.id}
-                  usersPanel={user}
-                />
+              <CustomSpeakerSummit casePanels={true} speaker={user.User || {}} funModal={handleModalShowUser} key={user?.id} />
             )
         })}
     </div>
@@ -359,6 +358,7 @@ let myPanelsAgenda = filterPanels(fixDistribution(mySessions))?.map((panels, ind
                             updateData={updateData}
                           />
                       }
+                      bulShowMore={true}
                       className={"container-panel"}
                       dataIterated={dataIterated(panel)}
                       dataStatic={dataStatic(panel)}
@@ -418,23 +418,12 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
               {`${visibleConfirmApply ? "Less" : "More"} information`}
             </p>
           )} */}
-          {/* <div
-            className={Style[`${visibleConfirmApply ? "collapseContaintTrue" : "collapseContaintFalse"}`]}
-            ref={memberRef}
-            style={{ opacity: `${visibleConfirmApply ? "100%" : "0%"}` }}
-          >
-            {dataIterated?.props?.children?.length > 0 && dataIterated?.props?.children?.length !== undefined ? (
-              <>
-                {dataStatic}
-                {dataIterated}
-              </>
-            ) : (
-              <>
-                {dataStatic}
-                {bulMessage ? <NoItemsMessageCard message={`There aren't members in this panel.`} /> : <div></div>}
-              </>
-            )}
-          </div> */}
+            <div
+              className={Style["collapseContaintTrue"]}
+              style={{ opacity: "1" }}
+            >
+              {dataIterated(panel)}
+            </div>
         </div>
         })}
       </div>)
@@ -453,11 +442,6 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
   //     setText(JSON.parse(parrafPricing.text));
   //   }
   // }, [parrafPricing]);
-
-  const handleModalShowUser = (visible = false, speaker = {}) => {
-    setOpenModal(visible);
-    setUserSelected(speaker);
-  };
 
   const onChange = (key: string) => {
     console.log(key);
@@ -552,45 +536,47 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
       </div>
 
       <div className={Style["container-two-home-page"]}>
-        <div className={Style["content-cards"]}>
-          <div className={Style["card"]}>
-            <div className={Style["content-icon"]} />
-            <div className={Style["content-texts"]}>
-              <h5>30+</h5>
-              <p>Sessions</p>
+        <div className={Style["container-content-cards"]}>
+          <div className={Style["content-cards"]}>
+            <div className={Style["card"]}>
+              <div className={Style["content-icon"]} />
+              <div className={Style["content-texts"]}>
+                <h5>30+</h5>
+                <p>Sessions</p>
+              </div>
             </div>
+
+            <div className={Style["card"]}>
+              <div className={Style["content-icon"]} />
+              <div className={Style["content-texts"]}>
+                <h5>30+</h5>
+                <p>Speakers</p>
+              </div>
+            </div>
+
+            <div className={Style["card"]}>
+              <div className={Style["content-icon"]} />
+              <div className={Style["content-texts"]}>
+                <h5>30k+</h5>
+                <p>Participants</p>
+              </div>
+            </div>
+
+            {/* <div className={Style["card"]}>
+              <div className={Style["content-icon"]} />
+              <div className={Style["content-texts"]}>
+                <h5>100+</h5>
+                <p>
+                  Sponsor of big <br /> company
+                </p>
+              </div>
+            </div> */}
+
+            <div className={Style["meliuk-color"]} />
           </div>
-
-          <div className={Style["card"]}>
-            <div className={Style["content-icon"]} />
-            <div className={Style["content-texts"]}>
-              <h5>30+</h5>
-              <p>Speakers</p>
-            </div>
-          </div>
-
-          <div className={Style["card"]}>
-            <div className={Style["content-icon"]} />
-            <div className={Style["content-texts"]}>
-              <h5>30k+</h5>
-              <p>Participants</p>
-            </div>
-          </div>
-
-          {/* <div className={Style["card"]}>
-            <div className={Style["content-icon"]} />
-            <div className={Style["content-texts"]}>
-              <h5>100+</h5>
-              <p>
-                Sponsor of big <br /> company
-              </p>
-            </div>
-          </div> */}
-
-          <div className={Style["meliuk-color"]} />
         </div>
 
-        <div className={Style["content-section-one"]}>
+        <div className={Style["content-section-one"]} style={{width:'100%'}}>
           <div className={Style["container-summit"]}>
             <p className={Style["text-summit"]}>SUMMIT</p>
             <h4 className={Style["subtitle"]}>THE PEOPLE SUMMIT</h4>
@@ -627,10 +613,9 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
           />}
         </div>
 
-        <div className={Style["content-section-speakers"]}>
+        <div className={Style["content-section-speakers"]} style={{width:'100%'}}>
           {/* <p className={Style["firt-text"]}>EVENT CONFERENCE SPEAKERS</p> */}
           <h3 className={Style["subtitle"]}>The Speakers</h3>
-          <p className={Style["second-text"]}>Keynote Speakers</p>
           <div className={Style["container-speakers-cards"]}>
             {(allSpeakers?.keynote ? (allSpeakers?.keynote || []) : (speakersProps?.keynote || [])).map((speaker: SpeakerProps, index: number) => {
               return <CustomSpeakerSummit speaker={speaker} funModal={handleModalShowUser} key={index} />;
@@ -660,20 +645,14 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
           <div className={Style["meliuk-2"]} />
         </div>
 
-        <div className={Style["content-section-attend"]}>
+        <div className={Style["content-section-attend"]} style={{width:'100%'}}>
           {/* <p className={Style["firt-text"]}>TO ATTEND</p> */}
           <h3 className={Style["subtitle"]}>WHY TO ATTEND</h3>
-          <p className={Style["second-text"]}>
+          {/* <p className={Style["second-text"]}>
             8+ inspiring talks, meet the best product people around the world, and party together after the event!
-          </p>
+          </p> */}
           {/* <Carousel /> */}
-          <Carousel
-            className={Style["custom-carousel-desktop"]}
-            dots={false}
-            nextArrow={<Image src={IconArrowRight} alt="icon-right" className={Style["icon-right"]} />}
-            prevArrow={<Image src={IconArrowLeft} alt="icon-left" className={Style["icon-left"]} />}
-            arrows={true}
-          >
+          <div className={Style["custom-carousel-desktop"]}>
             <div className={Style["container-card"]}>
               <div className={Style["card"]}>
                 <div className={Style["part-top"]}>
@@ -728,358 +707,8 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
                 <div className={Style["Ellipse"]}></div>
               </div>
             </div>
-            <div className={Style["container-card"]}>
-              <div className={Style["card"]}>
-                <div className={Style["part-top"]}>
-                  <Image src={ImgCard1} alt="test" />
-                  <div className={Style["label"]}>
-                    <p>NETWORKING</p>
-                  </div>
-                </div>
-                <div className={Style["part-bottom"]}>
-                  <p>
-                    We built in the agenda of the conference numerous opportunities for you to connect with HR leaders
-                    and professionals from all over the world and expand your network!
-                  </p>
-                </div>
-                {/* <div className={Style["btn-back"]}>
-                  <div className={Style["icon"]}></div>
-                </div> */}
-              </div>
+          </div>
 
-              <div className={Style["card"]}>
-                <div className={Style["part-top"]}>
-                  <Image src={ImgCard2} alt="test" style={{ borderRadius: "20px" }} />
-                  <div className={Style["label"]}>
-                    <p>THOUGHT LEADERSHIP</p>
-                  </div>
-                </div>
-                <div className={Style["part-bottom"]}>
-                  <p>
-                    We are bringing the most talented, world-class global leaders to share their ideas, insights,
-                    stories, data, experiences with you. We have more than 500 global influencers coming to speak at the
-                    conference!
-                  </p>
-                </div>
-              </div>
-
-              <div className={Style["card"]}>
-                <div className={Style["part-top"]}>
-                  <Image src={ImgCard3} alt="test" />
-                  <div className={Style["label"]}>
-                    <p>Learning</p>
-                  </div>
-                </div>
-                <div className={Style["part-bottom"]}>
-                  <p>
-                    You will walk away with information, knowledge and ideas that will be critical for your work in HR.
-                    This conference is, after all, a remarkable learning experience with more than 100 sessions!
-                  </p>
-                </div>
-                {/* <div className={Style["btn-next"]}>
-                  <div className={Style["icon"]}></div>
-                </div> */}
-                <div className={Style["Ellipse"]}></div>
-              </div>
-            </div>
-
-            <div className={Style["container-card"]}>
-              <div className={Style["card"]}>
-                <div className={Style["part-top"]}>
-                  <Image src={ImgCard1} alt="test" />
-                  <div className={Style["label"]}>
-                    <p>NETWORKING</p>
-                  </div>
-                </div>
-                <div className={Style["part-bottom"]}>
-                  <p>
-                    We built in the agenda of the conference numerous opportunities for you to connect with HR leaders
-                    and professionals from all over the world and expand your network!
-                  </p>
-                </div>
-                {/* <div className={Style["btn-back"]}>
-                  <div className={Style["icon"]}></div>
-                </div> */}
-              </div>
-
-              <div className={Style["card"]}>
-                <div className={Style["part-top"]}>
-                  <Image src={ImgCard2} alt="test" style={{ borderRadius: "20px" }} />
-                  <div className={Style["label"]}>
-                    <p>THOUGHT LEADERSHIP</p>
-                  </div>
-                </div>
-                <div className={Style["part-bottom"]}>
-                  <p>
-                    We are bringing the most talented, world-class global leaders to share their ideas, insights,
-                    stories, data, experiences with you. We have more than 500 global influencers coming to speak at the
-                    conference!
-                  </p>
-                </div>
-              </div>
-
-              <div className={Style["card"]}>
-                <div className={Style["part-top"]}>
-                  <Image src={ImgCard3} alt="test" />
-                  <div className={Style["label"]}>
-                    <p>Learning</p>
-                  </div>
-                </div>
-                <div className={Style["part-bottom"]}>
-                  <p>
-                    You will walk away with information, knowledge and ideas that will be critical for your work in HR.
-                    This conference is, after all, a remarkable learning experience with more than 100 sessions!
-                  </p>
-                </div>
-                {/* <div className={Style["btn-next"]}>
-                  <div className={Style["icon"]}></div>
-                </div> */}
-                <div className={Style["Ellipse"]}></div>
-              </div>
-            </div>
-          </Carousel>
-
-          <Carousel
-            className={Style["custom-carousel-mobile"]}
-            dots={false}
-            nextArrow={<Image src={IconArrowRight} alt="icon-right" className={Style["icon-right"]} />}
-            prevArrow={<Image src={IconArrowLeft} alt="icon-left" className={Style["icon-left"]} />}
-            arrows={true}
-          >
-            <div className={Style["container-card"]}>
-              <div className={Style["card"]}>
-                <div className={Style["part-top"]}>
-                  <Image src={ImgCard1} alt="test" />
-                  <div className={Style["label"]}>
-                    <p>NETWORKING</p>
-                  </div>
-                </div>
-                <div className={Style["part-bottom"]}>
-                  <p>
-                    We built in the agenda of the conference numerous opportunities for you to connect with HR leaders
-                    and professionals from all over the world and expand your network!
-                  </p>
-                </div>
-                {/* <div className={Style["btn-back"]}>
-                  <div className={Style["icon"]}></div>
-                </div> */}
-              </div>
-
-              {/* <div className={Style["card"]}>
-                <div className={Style["part-top"]}>
-                  <Image
-                    src={ImgCard2}
-                    alt="test"
-                    style={{ borderRadius: "20px" }}
-                  />
-                  <div className={Style["label"]}>
-                    <p>THOUGHT LEADERSHIP</p>
-                  </div>
-                </div>
-                <div className={Style["part-bottom"]}>
-                  <p>
-                    We are bringing the most talented, world-class global
-                    leaders to share their ideas, insights, stories, data,
-                    experiences with you. We have more than 500 global
-                    influencers coming to speak at the conference!
-                  </p>
-                </div>
-              </div> */}
-
-              {/* <div className={Style["card"]}>
-                <div className={Style["part-top"]}>
-                  <Image src={ImgCard3} alt="test" />
-                  <div className={Style["label"]}>
-                    <p>Learning</p>
-                  </div>
-                </div>
-                <div className={Style["part-bottom"]}>
-                  <p>
-                    You will walk away with information, knowledge and ideas
-                    that will be critical for your work in HR. This conference
-                    is, after all, a remarkable learning experience with more
-                    than 100 sessions!
-                  </p>
-                </div>
- 
-                <div className={Style["Ellipse"]}></div>
-              </div> */}
-            </div>
-            <div className={Style["container-card"]}>
-              {/* <div className={Style["card"]}>
-                <div className={Style["part-top"]}>
-                  <Image src={ImgCard1} alt="test" />
-                  <div className={Style["label"]}>
-                    <p>NETWORKING</p>
-                  </div>
-                </div>
-                <div className={Style["part-bottom"]}>
-                  <p>
-                    We built in the agenda of the conference numerous
-                    opportunities for you to connect with HR leaders and
-                    professionals from all over the world and expand your
-                    network!
-                  </p>
-                </div>
-              </div> */}
-
-              <div className={Style["card"]}>
-                <div className={Style["part-top"]}>
-                  <Image src={ImgCard2} alt="test" style={{ borderRadius: "20px" }} />
-                  <div className={Style["label"]}>
-                    <p>THOUGHT LEADERSHIP</p>
-                  </div>
-                </div>
-                <div className={Style["part-bottom"]}>
-                  <p>
-                    We are bringing the most talented, world-class global leaders to share their ideas, insights,
-                    stories, data, experiences with you. We have more than 500 global influencers coming to speak at the
-                    conference!
-                  </p>
-                </div>
-              </div>
-
-              {/* <div className={Style["card"]}>
-                <div className={Style["part-top"]}>
-                  <Image src={ImgCard3} alt="test" />
-                  <div className={Style["label"]}>
-                    <p>Learning</p>
-                  </div>
-                </div>
-                <div className={Style["part-bottom"]}>
-                  <p>
-                    You will walk away with information, knowledge and ideas
-                    that will be critical for your work in HR. This conference
-                    is, after all, a remarkable learning experience with more
-                    than 100 sessions!
-                  </p>
-                </div>
-                <div className={Style["Ellipse"]}></div>
-              </div> */}
-            </div>
-
-            <div className={Style["container-card"]}>
-              {/* <div className={Style["card"]}>
-                <div className={Style["part-top"]}>
-                  <Image src={ImgCard1} alt="test" />
-                  <div className={Style["label"]}>
-                    <p>NETWORKING</p>
-                  </div>
-                </div>
-                <div className={Style["part-bottom"]}>
-                  <p>
-                    We built in the agenda of the conference numerous
-                    opportunities for you to connect with HR leaders and
-                    professionals from all over the world and expand your
-                    network!
-                  </p>
-                </div>
-
-              </div> */}
-
-              {/* <div className={Style["card"]}>
-                <div className={Style["part-top"]}>
-                  <Image
-                    src={ImgCard2}
-                    alt="test"
-                    style={{ borderRadius: "20px" }}
-                  />
-                  <div className={Style["label"]}>
-                    <p>THOUGHT LEADERSHIP</p>
-                  </div>
-                </div>
-                <div className={Style["part-bottom"]}>
-                  <p>
-                    We are bringing the most talented, world-class global
-                    leaders to share their ideas, insights, stories, data,
-                    experiences with you. We have more than 500 global
-                    influencers coming to speak at the conference!
-                  </p>
-                </div>
-              </div> */}
-
-              <div className={Style["card"]}>
-                <div className={Style["part-top"]}>
-                  <Image src={ImgCard3} alt="test" />
-                  <div className={Style["label"]}>
-                    <p>Learning</p>
-                  </div>
-                </div>
-                <div className={Style["part-bottom"]}>
-                  <p>
-                    You will walk away with information, knowledge and ideas that will be critical for your work in HR.
-                    This conference is, after all, a remarkable learning experience with more than 100 sessions!
-                  </p>
-                </div>
-
-                <div className={Style["Ellipse"]}></div>
-              </div>
-            </div>
-          </Carousel>
-          {/* <div className={Style["container-card"]}>
-            <div className={Style["card"]}>
-              <div className={Style["part-top"]}>
-                <Image src={ImgCard1} alt="test" />
-                <div className={Style["label"]}>
-                  <p>NETWORKING</p>
-                </div>
-              </div>
-              <div className={Style["part-bottom"]}>
-                <p>
-                  We built in the agenda of the conference numerous
-                  opportunities for you to connect with HR leaders and
-                  professionals from all over the world and expand your network!
-                </p>
-              </div>
-              <div className={Style["btn-back"]}>
-                <div className={Style["icon"]}></div>
-              </div>
-            </div>
-
-            <div className={Style["card"]}>
-              <div className={Style["part-top"]}>
-                <Image
-                  src={ImgCard2}
-                  alt="test"
-                  style={{ borderRadius: "20px" }}
-                />
-                <div className={Style["label"]}>
-                  <p>THOUGHT LEADERSHIP</p>
-                </div>
-              </div>
-              <div className={Style["part-bottom"]}>
-                <p>
-                  We are bringing the most talented, world-class global leaders
-                  to share their ideas, insights, stories, data, experiences
-                  with you. We have more than 500 global influencers coming to
-                  speak at the conference! 
-                </p>
-              </div>
-            </div>
-
-
-            <div className={Style["card"]}>
-              <div className={Style["part-top"]}>
-                <Image src={ImgCard3} alt="test" />
-                <div className={Style["label"]}>
-                  <p>Learning</p>
-                </div>
-              </div>
-              <div className={Style["part-bottom"]}>
-                <p>
-                  You will walk away with information, knowledge and ideas that
-                  will be critical for your work in HR. This conference is,
-                  after all, a remarkable learning experience with more than 100
-                  sessions!
-                </p>
-              </div>
-              <div className={Style["btn-next"]}>
-                <div className={Style["icon"]}></div>
-                
-              </div>
-              <div className={Style["Ellipse"]}></div>
-            </div>
-          </div> */}
           <div className={Style["btn-participate"]}>
             {userProfile?.registerConference2024 ? (
                 <div
@@ -1111,17 +740,17 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
           <div className={Style["meliuk-1"]} />
         </div>
 
-        <div className={Style["content-section-schedule"]}>
+        <div className={Style["content-section-schedule"]} style={{width:'100%'}}>
           <div className={Style["container-schedule"]}>
             <div className={Style["content-left"]}>
-              <p className={Style["firt-text"]}>SCHEDULE</p>
-              <h3 className={Style["subtitle"]}>SCHEDULE AND AGENDA</h3>
-              <p className={Style["second-text"]}>A representation of the event planning of Design Conference</p>
+              {/* <p className={Style["firt-text"]}>SCHEDULE</p> */}
+              <h3 className={Style["subtitle"]}>AGENDA</h3>
+              {/* <p className={Style["second-text"]}>A representation of the event planning of Design Conference</p> */}
               <Link
                 href={`${INTERNAL_LINKS_SUMMIT.AGENDA_SUMMIT}`}
               >
                 <CustomButtonSummit
-                  text={"VIEW ALL SCHEDULED"}
+                  text={"VIEW FULL AGENDA"}
                   size="lg"
                   type="primary"
                   style={{
@@ -1136,7 +765,7 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
           </div>
         </div>
 
-        <div className={Style["content-section-conferences"]}>
+        <div className={Style["content-section-conferences"]} style={{width:'100%'}}>
           {/* <p className={Style["firt-text"]}>Conferences</p> */}
           <h3 className={Style["subtitle"]}>CONFERENCE ORGANIZERS</h3>
           {/* <p className={Style["second-text"]}>

@@ -508,7 +508,7 @@ const TemplateEvent = ({
                   informationCollapse={content(panel)}
                   buttons={<div></div>}
                   className={"container-panel"}
-                  bulShowMore={false}
+                  bulShowMore={true}
                   bulMessage={panel?.type === "Simulations" ? false : true}
                 />
               );
