@@ -220,15 +220,25 @@ const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps }: Props)
     )
 }
 
-const dataIterated = (panels) => (
-    <div className={Style["ajust-contain-conference"]}>
-        {panels?.SpeakerMemberPanels?.map((user) => {
-            return (
-              <CustomSpeakerSummit casePanels={true} speaker={user.User || {}} funModal={handleModalShowUser} key={user?.id} />
-            )
-        })}
-    </div>
-)
+const dataIterated = (panels) => {
+  let externalFixed = panels?.arrayControlIdsExternal?.map(e => {
+    return JSON.parse(e)
+  })
+  return (
+      <div className={Style["ajust-contain-conference"]}>
+          {panels?.SpeakerMemberPanels?.map((user) => {
+              return (
+                <CustomSpeakerSummit casePanels={true} speaker={user.User || {}} funModal={handleModalShowUser} key={user?.id} />
+              )
+          })}
+          {externalFixed?.map((user,index) => {
+              return (
+                <CustomSpeakerSummit casePanels={true} speaker={user} funModal={handleModalShowUser} key={index} />
+              )
+          })}
+      </div>
+  )
+}
 
 const dataStatic = (panels) => (
     <p className={Style["container-panel-speaker-parraf"]} style={{ marginBottom: "40px", fontSize: "18px" }}>
@@ -465,7 +475,6 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
   }, []);
   
   useEffect(() => {    
-    console.log('speakers-: ', speakers)
     setAllSpeakers({
       speakers: speakers?.speakers ? speakers?.speakers : speakersProps?.speakers || [],
       keynote: speakers?.keynoteSpeakers ? speakers?.keynoteSpeakers : speakersProps?.keynote || [],
