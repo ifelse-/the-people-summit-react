@@ -923,7 +923,7 @@
   flex-direction: row;
   justify-content: space-around;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 40px;
 }
 .container-agenda-data .content-collapse .title-collapse {
   color: white;
