@@ -46,7 +46,6 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
   }, []);
   
   useEffect(() => {    
-    console.log('speakers: ', speakers)
     setAllSpeakers({
       speakers: speakers?.speakers ? speakers?.speakers : speakersProps?.speakers || [],
       keynote: speakers?.keynoteSpeakers ? speakers?.keynoteSpeakers : speakersProps?.keynote || [],
