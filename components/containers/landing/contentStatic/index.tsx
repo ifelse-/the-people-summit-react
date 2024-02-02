@@ -134,7 +134,7 @@ const ContentStatic = ({parrafHomeP}) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?title=${encodeURIComponent('We Are Powering The Future Of HR | Hacking HR Lab')}&imageUrl=${encodeURIComponent(text['imagepreviuw'])}&width=${encodeURIComponent(1600)}`
+  // const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?title=${encodeURIComponent('We Are Powering The Future Of HR | Hacking HR Lab')}&imageUrl=${encodeURIComponent(text['imagepreviuw'])}&width=${encodeURIComponent(1200)}`
 
   return (
     <>
