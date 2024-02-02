@@ -497,18 +497,6 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
 
   return (
     <LayoutSummit canonical="https://www.thepeoplesummit.io/" image={imageUrl} imageFor={event?.imageLinkPreviuw}>
-      {event?.imageLinkPreviuw && (
-        <div style={{position:'absolute',opacity:0}}>
-          <Image
-            layout="responsive"
-            width={1400}
-            height={300}
-            src={event?.imageLinkPreviuw}
-            alt={'previuw-the-peoplesummit'}
-            loading="lazy"
-          />
-        </div>
-      )}
       <div className={Style["container-home-page"]}>
         <div className={Style["content"]}>
           <p className={Style["date"]}>25 - 28 MARCH, 2024</p>
@@ -652,6 +640,18 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
           {/* <p className={Style["firt-text"]}>EVENT CONFERENCE SPEAKERS</p> */}
           <h3 className={Style["subtitle"]}>The Speakers</h3>
           <div className={Style["container-speakers-cards"]}>
+            {event?.imageLinkPreviuw && (
+              <div style={{opacity:0}}>
+                <Image
+                  layout="responsive"
+                  width={1400}
+                  height={300}
+                  src={event?.imageLinkPreviuw}
+                  alt={'previuw-the-peoplesummit'}
+                  loading="lazy"
+                />
+              </div>
+            )}
             {orderAlpha(allSpeakers?.keynote ? (allSpeakers?.keynote || []) : (speakersProps?.keynote || []))?.map((speaker: SpeakerProps, index: number) => {
               return <CustomSpeakerSummit speaker={speaker} funModal={handleModalShowUser} key={index} />;
             })}
