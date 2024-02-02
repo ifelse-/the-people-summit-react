@@ -497,6 +497,18 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
 
   return (
     <LayoutSummit canonical="https://www.thepeoplesummit.io/" image={imageUrl} imageFor={event?.imageLinkPreviuw}>
+      {event?.imageLinkPreviuw && (
+        <div style={{position:'absolute',opacity:0}}>
+          <Image
+            layout="responsive"
+            width={1400}
+            height={300}
+            src={event?.imageLinkPreviuw}
+            alt={'previuw-the-peoplesummit'}
+            loading="lazy"
+          />
+        </div>
+      )}
       <div className={Style["container-home-page"]}>
         <div className={Style["content"]}>
           <p className={Style["date"]}>25 - 28 MARCH, 2024</p>

@@ -98,6 +98,18 @@ const Community: NextPage<any> = ({event}) => {
   return (
     // <Layout parrafHeader={parrafHeaderP} parrafFooter={parrafFooterP} title="Send Your Inquiry | Hacking HR Lab" image={imageUrl} description={`${textFixedSituation['metaheader']}`} imageFor={textFixedSituation['imagepreviuw']} canonical={'https://hackinghrlab.io/contact/'}>
     <LayoutSummit canonical="https://thepeoplesummit.io/contact" image={imageUrl} imageFor={event?.imageLinkPreviuw} >
+      {event?.imageLinkPreviuw && (
+        <div style={{position:'absolute',opacity:0}}>
+          <Image
+            layout="responsive"
+            width={1400}
+            height={300}
+            src={event?.imageLinkPreviuw}
+            alt={'previuw-the-peoplesummit'}
+            loading="lazy"
+          />
+        </div>
+      )}
       <div className={Style["container-speakers-page"]}>
         <div className={Style["content"]}>
           <div className={Style["container-title-year"]}>

@@ -127,7 +127,7 @@ function convertToUTCTime(date, tz) {
   return res;
 }
 
-function convertToLocalTime(date, timezone) {
+function convertToLocalTime(date, timezone, bul=false) {
   let currentTimezone:any = TIMEZONE_LIST.find((item) => item.value === timezone);
 
   if (currentTimezone) {
@@ -137,7 +137,7 @@ function convertToLocalTime(date, timezone) {
   }
 
 
-  const dateFormatUtc = moment(date, 'YYYY-MM-DDTHH:mm:ss[Z]').utc();
+  const dateFormatUtc = moment(date, 'YYYY-MM-DDTHH:mm:ssZ').utc().format("YYYY-MM-DD HH:mm");
 
   const localTimezone = moment.tz.guess();
 

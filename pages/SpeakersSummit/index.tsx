@@ -3,6 +3,7 @@ import Style from "./index.module.css";
 
 import { GetStaticProps, NextPage } from "next";
 import { CustomButtonSummit, LayoutSummit } from "../../components";
+import Image from "next/image";
 import CustomSpeakerSummit from "../../components/antdComponents/CustomSpeakerSummit";
 import PopupSpeakerSummit from "../../components/antdComponents/PopupSpeakerSummit";
 import Link from "next/link";
@@ -70,6 +71,18 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
 
   return (
     <LayoutSummit canonical="https://www.thepeoplesummit.io/SpeakersSummit" image={imageUrl} imageFor={event?.imageLinkPreviuw}>
+      {event?.imageLinkPreviuw && (
+        <div style={{position:'absolute',opacity:0}}>
+          <Image
+            layout="responsive"
+            width={1400}
+            height={300}
+            src={event?.imageLinkPreviuw}
+            alt={'previuw-the-peoplesummit'}
+            loading="lazy"
+          />
+        </div>
+      )}
       <div className={Style["container-speakers-page"]}>
         <div className={Style["content"]}>
           <div className={Style["container-title-year"]}>

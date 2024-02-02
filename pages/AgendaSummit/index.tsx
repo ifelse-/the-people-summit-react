@@ -598,6 +598,18 @@ const Agenda: NextPage<any> = ({ agendaProps, event }) => {
 
   return (
     <LayoutSummit canonical="https://thepeoplesummit.io/AgendaSummit" image={imageUrl} imageFor={event?.imageLinkPreviuw}>
+      {event?.imageLinkPreviuw && (
+        <div style={{position:'absolute',opacity:0}}>
+          <Image
+            layout="responsive"
+            width={1400}
+            height={300}
+            src={event?.imageLinkPreviuw}
+            alt={'previuw-the-peoplesummit'}
+            loading="lazy"
+          />
+        </div>
+      )}
       <div className={Style["container-agenda-page"]}>
         <div className={Style["content"]}>
           <div className={Style["container-title-year"]}>
