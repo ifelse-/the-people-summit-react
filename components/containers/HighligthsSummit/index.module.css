@@ -1,7 +1,7 @@
 .container-highlights-page {
   height: max-content;
   background: linear-gradient(180deg, rgba(28, 3, 103, 0.82) 0%, #29003c 100%),
-    url(../../public/img/background-highlights-summit.svg);
+    url(../../../public/img/background-highlights-summit.svg);
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -267,7 +267,7 @@
 
 .container-highlights-page .content-section-one .meliuk-color-1 {
   position: absolute;
-  background-image: url(../../public/img/Meliuk-liuk-color-summit.svg);
+  background-image: url(../../../public/img/Meliuk-liuk-color-summit.svg);
   background-position: center;
   background-repeat: no-repeat;
   background-size: 100%;
@@ -280,7 +280,7 @@
 
 .container-highlights-page .content-section-one .meliuk-color-2 {
   position: absolute;
-  background-image: url(../../public/img/Meliuk-liuk-color-summit.svg);
+  background-image: url(../../../public/img/Meliuk-liuk-color-summit.svg);
   background-position: center;
   background-repeat: no-repeat;
   background-size: 100%;
@@ -294,7 +294,7 @@
 
 .container-highlights-page .round-tube-1 {
   position: absolute;
-  background-image: url(../../public/img/Round-tube-summit-1.svg);
+  background-image: url(../../../public/img/Round-tube-summit-1.svg);
   background-position: center;
   background-repeat: no-repeat;
   width: 360px;
@@ -305,7 +305,7 @@
 
 .container-highlights-page .round-tube-2 {
   position: absolute;
-  background-image: url(../../public/img/Round-tube-summit-2.svg);
+  background-image: url(../../../public/img/Round-tube-summit-2.svg);
   background-position: center;
   background-repeat: no-repeat;
   height: 454px;
@@ -316,7 +316,7 @@
 
 .container-two-highlights-page .content-section-schedule .meliuk-color-1 {
   position: absolute;
-  background-image: url(../../public/img/Meliuk-liuk-color-summit.svg);
+  background-image: url(../../../public/img/Meliuk-liuk-color-summit.svg);
   background-position: center;
   background-repeat: no-repeat;
   background-size: 100%;

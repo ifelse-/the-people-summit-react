@@ -14,6 +14,7 @@ import downloadDropdownOptions from "../../containers/downloadDropdownOptions";
 import { SpeakerProps } from "../../../interfaces/speakers";
 import { Context } from "../../../context";
 import Style from "./index.module.css";
+import ButtonsAgenda from "../../containers/buttonsAgenda";
 import LoginModal from "../../antdComponents/LoginModal";
 import Link from "next/link";
 
@@ -63,6 +64,12 @@ const PopupSpeakerSummit = ({
     ],
     timezone: "America/Los_Angeles",
   });
+
+  const updateData = () => {
+    if (userProfile.id !== -1) {
+      getAllPanelsOfOneUser(userProfile.id, "mySessionss", 'e2fc36b9-bc40-441b-80c0-f0fc5f754cd3' )
+    }
+}
 
   const hadleFilterStatus = (data) => {
     return data?.allPanelsOfOneUser?.filter((object) => object?.SpeakerPanel?.status === "active");
@@ -217,45 +224,12 @@ const PopupSpeakerSummit = ({
         )}
         <Space direction="vertical">
           <div className={`${Style["d-flex"]} ${Style["calendar"]}`}>
-            {userProfile.id !== -1 ? <Space
-              size="middle"
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-start",
-              }}
-            >
-              {`${startTime?.format("MMMM DD")} From ${startTime?.format("HH:mm a")} to ${endTime?.format(
-                "HH:mm a"
-              )} (${userTimezone})`}
-              <Dropdown
-                menu={{
-                  items: downloadDropdownOptions(
-                    startTime,
-                    endTime,
-                    1,
-                    linkToConnect,
-                    updatedEvent,
-                    eventCouncil,
-                    panels?.panelName
-                  ) as any,
-                }}
-              >
-                <div
-                  // href="/#"
-                  className={Style["ant-dropdown-link"]}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                  }}
-                >
-                  <Space>
-                    {"Download Calendar"}
-                    <DownOutlined />
-                  </Space>
-                </div>
-              </Dropdown>
-            </Space> : <p onClick={() => {setModal(true)}}>Download Calendar</p>}
+            <ButtonsAgenda
+              setActiveMessages={() => {}}
+              panels={panels}
+              allMySessions={[]}
+              updateData={updateData}
+            />
           </div>
         </Space>
         <div className={Style["ajust-contain"]} style={{ paddingTop: "20px" }}>

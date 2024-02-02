@@ -1,11 +1,11 @@
 import { GetStaticProps, NextPage } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Sponsor1 from "../../public/img/img-sponsor-1-summit.svg";
-import Sponsor2 from "../../public/img/img-sponsor-2-summit.svg";
-import Sponsor3 from "../../public/img/img-sponsor-3-summit.svg";
-import { CustomButtonSummit, LayoutSummit } from "../../components";
-import { INTERNAL_LINKS_SUMMIT } from "../../enum";
+import Sponsor1 from "../../../public/img/img-sponsor-1-summit.svg";
+import Sponsor2 from "../../../public/img/img-sponsor-2-summit.svg";
+import Sponsor3 from "../../../public/img/img-sponsor-3-summit.svg";
+import { CustomButtonSummit, LayoutSummit } from "../..";
+import { INTERNAL_LINKS_SUMMIT } from "../../../enum";
 import Style from "./index.module.css";
 
 const Sponsors: NextPage<any> = () => {
