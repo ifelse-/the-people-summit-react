@@ -66,7 +66,7 @@ const Community: NextPage<any> = ({event}) => {
   // };
 
 
-  // const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?title=${encodeURIComponent('Send Your inquiry | Partnership And Sponsorships')}&imageUrl=${encodeURIComponent(textFixedSituation['imagepreviuw'])}&width=${encodeURIComponent(1600)}`
+  // const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?title=${encodeURIComponent('Send Your inquiry | Partnership And Sponsorships')}&imageUrl=${encodeURIComponent(textFixedSituation['imagepreviuw'])}&width=${encodeURIComponent(1200)}`
 
   // const filterOption = (input: string, option?: { label: string; value: string }) =>
   // (option?.label ?? '').toLowerCase().includes(input.toLowerCase());
@@ -93,7 +93,7 @@ const Community: NextPage<any> = ({event}) => {
     searchsituation()
   },[])
 
-  const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?title=${encodeURIComponent('The People Summit')}&imageUrl=${event?.imageLinkPreviuw}&width=${encodeURIComponent(1600)}`
+  const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?title=${encodeURIComponent('The People Summit')}&imageUrl=${event?.imageLinkPreviuw}&width=${encodeURIComponent(1200)}`
 
   return (
     // <Layout parrafHeader={parrafHeaderP} parrafFooter={parrafFooterP} title="Send Your Inquiry | Hacking HR Lab" image={imageUrl} description={`${textFixedSituation['metaheader']}`} imageFor={textFixedSituation['imagepreviuw']} canonical={'https://hackinghrlab.io/contact/'}>

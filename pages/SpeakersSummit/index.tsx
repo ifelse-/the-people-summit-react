@@ -67,7 +67,7 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
     setCurrentSpeakers((allSpeakers?.speakers ? (allSpeakers?.speakers || []) : (speakersProps?.speakers || []))?.slice(indexOfFirstItem, indexOfLastItem));
   }, [allSpeakers, indexOfFirstItem, indexOfLastItem]);
 
-  const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?title=${encodeURIComponent('The People Summit')}&imageUrl=${event?.imageLinkPreviuw}&width=${encodeURIComponent(1600)}`
+  const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?title=${encodeURIComponent('The People Summit')}&imageUrl=${event?.imageLinkPreviuw}&width=${encodeURIComponent(1200)}`
 
   return (
     <LayoutSummit canonical="https://www.thepeoplesummit.io/SpeakersSummit" image={imageUrl} imageFor={event?.imageLinkPreviuw}>

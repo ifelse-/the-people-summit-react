@@ -12,7 +12,7 @@ const HomePage: NextPage<any> = ({ speakersProps, idConferenceRelation, agendaPr
   //   "We Are Powering The Future Of HR | Hacking HR Lab"
   // )}&imageUrl=${encodeURIComponent(
   //   JSON.parse(parrafHome?.text)["imagepreviuw"]
-  // )}&width=${encodeURIComponent(1600)}`;
+  // )}&width=${encodeURIComponent(1200)}`;
   return <HomeSummit speakersProps={speakersProps} idConferenceRelation={idConferenceRelation} agendaProps={agendaProps} event={event} />;
 };
 
