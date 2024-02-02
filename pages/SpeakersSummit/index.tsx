@@ -7,12 +7,12 @@ import CustomSpeakerSummit from "../../components/antdComponents/CustomSpeakerSu
 import PopupSpeakerSummit from "../../components/antdComponents/PopupSpeakerSummit";
 import Link from "next/link";
 import { INTERNAL_LINKS_SUMMIT } from "../../enum";
-import { getAllSpeakersFromAPI } from "../../api";
+import { getAllSpeakersFromAPI, getEvent } from "../../api";
 import { Divider, Pagination } from "antd";
 import { SpeakerProps } from "../../interfaces/speakers";
 import { Context } from "../../context";
 
-const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConferenceRelation }) => {
+const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConferenceRelation, event }) => {
   const { speakers, getAllSpeakers, userProfile } = useContext(Context);
   const [openModal, setOpenModal] = useState(false);
   const [userSelected, setUserSelected] = useState<any>({});
@@ -52,13 +52,24 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
     })
   }, [speakers]);
 
+  const orderAlpha = (data) => {
+    return data.sort(function (a, b) {
+      let namea = a.User ? a.User.firstName : a.firstName
+      let nameb = b.User ? b.User.firstName : b.firstName
+      if (namea.toLowerCase() > nameb.toLowerCase()) {return 1;}
+      if (namea.toLowerCase() < nameb.toLowerCase()) {return -1;}
+      return 0;
+    });
+  }
 
   useEffect(() => {
     setCurrentSpeakers((allSpeakers?.speakers ? (allSpeakers?.speakers || []) : (speakersProps?.speakers || []))?.slice(indexOfFirstItem, indexOfLastItem));
   }, [allSpeakers, indexOfFirstItem, indexOfLastItem]);
 
+  const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?title=${encodeURIComponent('The People Summit')}&imageUrl=${event?.imageLinkPreviuw}&width=${encodeURIComponent(1600)}`
+
   return (
-    <LayoutSummit title="Speakers">
+    <LayoutSummit canonical="https://www.thepeoplesummit.io/SpeakersSummit" image={imageUrl} imageFor={event?.imageLinkPreviuw}>
       <div className={Style["container-speakers-page"]}>
         <div className={Style["content"]}>
           <div className={Style["container-title-year"]}>
@@ -127,11 +138,11 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
           <h3 className={Style["subtitle"]}>The Speakers</h3>
           {/* <p className={Style["second-text"]}>Keynote Speakers</p> */}
           <div className={Style["container-speakers-cards"]}>
-            {(allSpeakers?.keynote ? (allSpeakers?.keynote || []) : (speakersProps?.keynote || [])).map((speaker: SpeakerProps, index: number) => {
+            {orderAlpha(allSpeakers?.keynote ? (allSpeakers?.keynote || []) : (speakersProps?.keynote || [])).map((speaker: SpeakerProps, index: number) => {
               return <CustomSpeakerSummit speaker={speaker} funModal={handleModalShowUser} key={index} />;
             })}
             <Divider className={Style["divider"]} />
-            {(currentSpeakers || []).map((speaker: SpeakerProps, index: number) => {
+            {orderAlpha(currentSpeakers || []).map((speaker: SpeakerProps, index: number) => {
               return <CustomSpeakerSummit speaker={speaker} funModal={handleModalShowUser} key={index} />;
             })}
             {(allSpeakers?.speakers ? (allSpeakers?.speakers || []) : (speakersProps?.speakers || [])).length > 0 &&
@@ -165,7 +176,8 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
 
 export const getStaticProps: GetStaticProps = async () => {
   // const response:any = await getOneParrafEndPoint( CASE_PARRAF["/community"], true);
-  const response2: any = await getAllSpeakersFromAPI(true, '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a');
+  const response2: any = await getAllSpeakersFromAPI(true, 'e2fc36b9-bc40-441b-80c0-f0fc5f754cd3');
+  const response4:any = await getEvent({id:184,bul:true})
 
   return {
     props: {
@@ -175,6 +187,7 @@ export const getStaticProps: GetStaticProps = async () => {
         keynote: response2?.data?.keynoteSpeakers ? response2?.data?.keynoteSpeakers : [],
       },
       idConferenceRelation: response2.data.idConferenceRelation || null,
+      event: response4.data.event || {}
     },
   };
 };

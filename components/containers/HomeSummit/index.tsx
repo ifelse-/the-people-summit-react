@@ -7,33 +7,33 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import Router from "next/router";
-import { Context } from '../../context';
+import { Context } from '../../../context';
 import { Carousel, Divider, Modal, Steps, Tabs, Timeline } from "antd";
 import type { TabsProps } from "antd";
-import { CustomButton, CustomButtonSummit, LayoutSummit } from "../../components";
-import Arrow from "../../public/img/arrow-conference.svg";
+import { CustomButton, CustomButtonSummit, LayoutSummit } from "../..";
+import Arrow from "../../../public/img/arrow-conference.svg";
 // images
-import IconLogoHacking from "../../public/img/Logo-header.svg";
-import IconLogo from "../../public/img/logo-sidebar.svg";
+import IconLogoHacking from "../../../public/img/Logo-header.svg";
+import IconLogo from "../../../public/img/logo-sidebar.svg";
 import { CloseCircleFilled } from "@ant-design/icons";
-import IconLogoChangingWork from "../../public/img/Changing Work light.png";
-import ImgCard1 from "../../public/img/Global-conference-summit-1.svg";
-import ImgCard2 from "../../public/img/Global-conference-summit-2.svg";
-import ImgCard3 from "../../public/img/Global-conference-summit-3.svg";
-import IconArrowLeft from "../../public/img/fluent_arrow-up-16-filled-left-summit.svg";
-import IconArrowRight from "../../public/img/fluent_arrow-up-16-filled-rigth-summit.svg";
-import CustomSpeakerSummit from "../../components/antdComponents/CustomSpeakerSummit";
-import PopupSpeakerSummit from "../../components/antdComponents/PopupSpeakerSummit";
-import { INTERNAL_LINKS, INTERNAL_LINKS_SUMMIT } from "../../enum";
-import { SpeakerProps } from "../../interfaces/speakers";
-import { getAllPanelSpeakersAdminEndPonit, getAllSpeakersFromAPI } from "../../api";
-import ButtonsAgenda from "../../components/containers/buttonsAgenda";
-import CollapseComponent from "../../components/antdComponents/CollapseComponent";
-import { convertToLocalTime } from "../../utils/format";
-import MemberSpeakers from "../../components/containers/templateEvent/MembersSpeakers";
+import IconLogoChangingWork from "../../../public/img/Changing Work light.png";
+import ImgCard1 from "../../../public/img/Global-conference-summit-1.svg";
+import ImgCard2 from "../../../public/img/Global-conference-summit-2.svg";
+import ImgCard3 from "../../../public/img/Global-conference-summit-3.svg";
+import IconArrowLeft from "../../../public/img/fluent_arrow-up-16-filled-left-summit.svg";
+import IconArrowRight from "../../../public/img/fluent_arrow-up-16-filled-rigth-summit.svg";
+import CustomSpeakerSummit from "../../antdComponents/CustomSpeakerSummit";
+import PopupSpeakerSummit from "../../antdComponents/PopupSpeakerSummit";
+import { INTERNAL_LINKS, INTERNAL_LINKS_SUMMIT } from "../../../enum";
+import { SpeakerProps } from "../../../interfaces/speakers";
+import { getAllPanelSpeakersAdminEndPonit, getAllSpeakersFromAPI } from "../../../api";
+import ButtonsAgenda from "../buttonsAgenda";
+import CollapseComponent from "../../antdComponents/CollapseComponent";
+import { convertToLocalTime } from "../../../utils/format";
+import MemberSpeakers from "../templateEvent/MembersSpeakers";
 import moment from "moment";
-import TimezoneList from "../../enum/TimezoneList";
-import Login from "../../components/containers/Login";
+import TimezoneList from "../../../enum/TimezoneList";
+import Login from "../Login";
 
 interface Props {
   speakersProps: {
@@ -42,9 +42,10 @@ interface Props {
   };
   agendaProps: any;
   idConferenceRelation: string | null;
+  event?: any
 }
 
-const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps }: Props) => {
+const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps, event }: Props) => {
   const { category:allCategories, getAllPanelsOfOneUser, getAllPanelSpeakers, userProfile, speakers, logOut, getAllSpeakers, isAuthenticated } = useContext( Context );
   const [openModal, setOpenModal] = useState(false);
   const [userSelected, setUserSelected] = useState<any>({});
@@ -92,14 +93,14 @@ const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps }: Props)
 
   useEffect(() => {
       if (userProfile.id !== -1) {
-        getAllPanelsOfOneUser(userProfile.id, "mySessionss", '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a' )
+        getAllPanelsOfOneUser(userProfile.id, "mySessionss", 'e2fc36b9-bc40-441b-80c0-f0fc5f754cd3' )
       }
       getAllPanelSpeakers("All")
   }, [userProfile])
 
   const updateData = () => {
       if (userProfile.id !== -1) {
-        getAllPanelsOfOneUser(userProfile.id, "mySessionss", '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a' )
+        getAllPanelsOfOneUser(userProfile.id, "mySessionss", 'e2fc36b9-bc40-441b-80c0-f0fc5f754cd3' )
       }
   }
 
@@ -220,18 +221,29 @@ const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps }: Props)
     )
 }
 
+const orderAlpha = (data) => {
+  return data.sort(function (a, b) {
+    let namea = a.User ? a.User.firstName : a.firstName
+    let nameb = b.User ? b.User.firstName : b.firstName
+    if (namea.toLowerCase() > nameb.toLowerCase()) {return 1;}
+    if (namea.toLowerCase() < nameb.toLowerCase()) {return -1;}
+    return 0;
+  });
+}
+
 const dataIterated = (panels) => {
   let externalFixed = panels?.arrayControlIdsExternal?.map(e => {
     return JSON.parse(e)
   })
+
   return (
       <div className={Style["ajust-contain-conference"]}>
-          {panels?.SpeakerMemberPanels?.map((user) => {
+          {orderAlpha(panels?.SpeakerMemberPanels)?.map((user) => {
               return (
                 <CustomSpeakerSummit casePanels={true} speaker={user.User || {}} funModal={handleModalShowUser} key={user?.id} />
               )
           })}
-          {externalFixed?.map((user,index) => {
+          {orderAlpha(externalFixed)?.map((user,index) => {
               return (
                 <CustomSpeakerSummit casePanels={true} speaker={user} funModal={handleModalShowUser} key={index} />
               )
@@ -459,7 +471,7 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
 
   useEffect(() => {
     const getAgenda = async () => {
-      const response:any = await getAllPanelSpeakersAdminEndPonit(true,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a')
+      const response:any = await getAllPanelSpeakersAdminEndPonit(true,'e2fc36b9-bc40-441b-80c0-f0fc5f754cd3')
       setAgenda(response?.data?.panelsSpeakers ? response?.data?.panelsSpeakers : [])
     };
     
@@ -481,8 +493,10 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
     })
   }, [speakers]);
 
+  const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?title=${encodeURIComponent('The People Summit')}&imageUrl=${event?.imageLinkPreviuw}&width=${encodeURIComponent(1600)}`
+
   return (
-    <LayoutSummit title="Home">
+    <LayoutSummit canonical="https://www.thepeoplesummit.io/" image={imageUrl} imageFor={event?.imageLinkPreviuw}>
       <div className={Style["container-home-page"]}>
         <div className={Style["content"]}>
           <p className={Style["date"]}>25 - 28 MARCH, 2024</p>
@@ -626,11 +640,11 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
           {/* <p className={Style["firt-text"]}>EVENT CONFERENCE SPEAKERS</p> */}
           <h3 className={Style["subtitle"]}>The Speakers</h3>
           <div className={Style["container-speakers-cards"]}>
-            {(allSpeakers?.keynote ? (allSpeakers?.keynote || []) : (speakersProps?.keynote || [])).map((speaker: SpeakerProps, index: number) => {
+            {orderAlpha(allSpeakers?.keynote ? (allSpeakers?.keynote || []) : (speakersProps?.keynote || []))?.map((speaker: SpeakerProps, index: number) => {
               return <CustomSpeakerSummit speaker={speaker} funModal={handleModalShowUser} key={index} />;
             })}
             <Divider className={Style["divider"]} />
-            {(allSpeakers?.speakers ? (allSpeakers?.speakers || []) : (speakersProps?.speakers || [])).map((speaker: SpeakerProps, index: number) => {
+            {orderAlpha(allSpeakers?.speakers ? (allSpeakers?.speakers || []) : (speakersProps?.speakers || []))?.map((speaker: SpeakerProps, index: number) => {
               return <CustomSpeakerSummit speaker={speaker} funModal={handleModalShowUser} key={index} />;
             })}
 

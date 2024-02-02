@@ -3,6 +3,7 @@ import Style from "./index.module.css";
 
 import { CustomButton, CustomButtonSummit, LayoutSummit } from "../../components";
 import { GetStaticProps, NextPage } from "next";
+import { getEvent } from "../../api";
 import Link from "next/link";
 // import { Context } from "../../context";
 
@@ -14,7 +15,7 @@ import {INTERNAL_LINKS_SUMMIT} from "../../enum"
 import Image from "next/image";
 import iconEmail from '../../public/img/icon-email-us.svg';
 
-const Community: NextPage<any> = ({parrafContactP}) => {
+const Community: NextPage<any> = ({event}) => {
   // const [loading, setLoading] = useState(false)
   // const [text,setText] = useState('')
   // const [openModal, setOpenModal] = useState(false)
@@ -92,9 +93,11 @@ const Community: NextPage<any> = ({parrafContactP}) => {
     searchsituation()
   },[])
 
+  const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?title=${encodeURIComponent('The People Summit')}&imageUrl=${event?.imageLinkPreviuw}&width=${encodeURIComponent(1600)}`
+
   return (
     // <Layout parrafHeader={parrafHeaderP} parrafFooter={parrafFooterP} title="Send Your Inquiry | Hacking HR Lab" image={imageUrl} description={`${textFixedSituation['metaheader']}`} imageFor={textFixedSituation['imagepreviuw']} canonical={'https://hackinghrlab.io/contact/'}>
-    <LayoutSummit title="Home">
+    <LayoutSummit canonical="https://thepeoplesummit.io/contact" image={imageUrl} imageFor={event?.imageLinkPreviuw} >
       <div className={Style["container-speakers-page"]}>
         <div className={Style["content"]}>
           <div className={Style["container-title-year"]}>
@@ -132,11 +135,15 @@ const Community: NextPage<any> = ({parrafContactP}) => {
   );
 };
 
-// export const getStaticProps: GetStaticProps = async () => {
+export const getStaticProps: GetStaticProps = async () => {
+  // const response:any = await getOneParrafEndPoint( CASE_PARRAF["/community"], true);
+  const response4:any = await getEvent({id:184,bul:true})
 
-//   return {
-    
-//   }
-// };
+  return {
+    props: {
+      event: response4.data.event || {}
+    },
+  };
+};
 
 export default Community;

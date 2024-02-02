@@ -42,7 +42,8 @@ const CustomSpeakerSummit = ({ speaker, funModal, casePanels = false }: SProps) 
       <div className={Style["content-container"]}>
         {/* <div className={Style["linkedin-icon"]} /> */}
         <div className={Style["content"]}>
-          <p className={Style["name"]} style={{fontSize:'30px', marginTop:'15px', marginBottom:'15px', whiteSpace: 'nowrap'}}>{`${firstName} ${lastName}`}</p>
+          <p className={Style["name"]} style={{fontSize:'30px', marginTop:'15px', marginBottom:'5px', whiteSpace: 'nowrap'}}>{`${firstName}`}</p>
+          <p className={Style["name"]} style={{fontSize:'30px', marginTop:'5px', marginBottom:'15px', whiteSpace: 'nowrap'}}>{`${lastName}`}</p>
           <p className={Style["profession"]}>{titleProfessions}</p>
           <div>
             <Divider className={Style["divider"]} />

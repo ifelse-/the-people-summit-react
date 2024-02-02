@@ -1,7 +1,7 @@
 .container-home-page {
   height: max-content;
   background: linear-gradient(180deg, rgba(28, 3, 103, 0.82) 0%, #29003c 100%),
-    url(../../public/img/background-home-summit.svg);
+    url(../../../public/img/background-home-summit.svg);
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -156,7 +156,7 @@
   background-position: top right;
   background-size: 50%;
   background-repeat: no-repeat;
-  background-image: url(../../public/img/Lingkaran-summit.svg);
+  background-image: url(../../../public/img/Lingkaran-summit.svg);
 }
 
 .container-two-home-page .content-cards .card:nth-child(1) {
@@ -181,28 +181,28 @@
 }
 
 .container-two-home-page .content-cards .card:nth-child(1) .content-icon {
-  background-image: url(../../public/img/Icon-card-1-home-summit.svg);
+  background-image: url(../../../public/img/Icon-card-1-home-summit.svg);
   background-position: center;
   background-size: 100%;
   background-repeat: no-repeat;
 }
 
 .container-two-home-page .content-cards .card:nth-child(2) .content-icon {
-  background-image: url(../../public/img/Icon-card-2-home-summit.svg);
+  background-image: url(../../../public/img/Icon-card-2-home-summit.svg);
   background-position: center;
   background-size: 100%;
   background-repeat: no-repeat;
 }
 
 .container-two-home-page .content-cards .card:nth-child(3) .content-icon {
-  background-image: url(../../public/img/Icon-card-3-home-summit.svg);
+  background-image: url(../../../public/img/Icon-card-3-home-summit.svg);
   background-position: center;
   background-size: 100%;
   background-repeat: no-repeat;
 }
 
 .container-two-home-page .content-cards .card:nth-child(4) .content-icon {
-  background-image: url(../../public/img/Icon-card-4-home-summit.svg);
+  background-image: url(../../../public/img/Icon-card-4-home-summit.svg);
   background-position: center;
   background-size: 100%;
   background-repeat: no-repeat;
@@ -481,7 +481,7 @@
 }
 
 .container-two-home-page .content-section-attend .container-card .card .Ellipse {
-  background-image: url(../../public/img/Ellipse-77-card-attend-summit.svg);
+  background-image: url(../../../public/img/Ellipse-77-card-attend-summit.svg);
   background-repeat: no-repeat;
   background-position: center right;
   width: 100%;
@@ -512,7 +512,7 @@
   height: 30px;
   background-repeat: no-repeat;
   background-size: 100%;
-  background-image: url(../../public/img/fluent_arrow-up-16-filled-left-summit.svg);
+  background-image: url(../../../public/img/fluent_arrow-up-16-filled-left-summit.svg);
 }
 
 .container-two-home-page .content-section-attend .container-card .card .btn-next {
@@ -537,7 +537,7 @@
   height: 30px;
   background-repeat: no-repeat;
   background-size: 100%;
-  background-image: url(../../public/img/fluent_arrow-up-16-filled-rigth-summit.svg);
+  background-image: url(../../../public/img/fluent_arrow-up-16-filled-rigth-summit.svg);
 }
 
 .container-two-home-page .content-section-attend .btn-participate {
@@ -756,17 +756,17 @@
 }
 
 .container-two-home-page .content-section-conferences .container-card .card:nth-child(1) {
-  background-image: url(../../public/img/Global-conference-summit-4.svg);
+  background-image: url(../../../public/img/Global-conference-summit-4.svg);
 }
 
 .container-two-home-page .content-section-conferences .container-card .card:nth-child(2) {
-  background-image: url(../../public/img/Global-conference-summit-5.svg);
+  background-image: url(../../../public/img/Global-conference-summit-5.svg);
   margin-top: 68px;
   background-color: black;
 }
 
 .container-two-home-page .content-section-conferences .container-card .card:nth-child(3) {
-  background-image: url(../../public/img/Global-conference-summit-6.svg);
+  background-image: url(../../../public/img/Global-conference-summit-6.svg);
   background-color: #121a2d;
 }
 
@@ -816,7 +816,7 @@
 
 .container-two-home-page .content-cards .meliuk-color {
   position: absolute;
-  background-image: url(../../public/img/Meliuk-liuk-color-summit.svg);
+  background-image: url(../../../public/img/Meliuk-liuk-color-summit.svg);
   background-position: center;
   background-repeat: no-repeat;
   background-size: 100%;
@@ -829,7 +829,7 @@
 
 .container-two-home-page .content-section-speakers .meliuk-1 {
   position: absolute;
-  background-image: url(../../public/img/Meliuk-liuk-summit.svg);
+  background-image: url(../../../public/img/Meliuk-liuk-summit.svg);
   background-position: center;
   background-repeat: no-repeat;
   background-size: auto;
@@ -841,7 +841,7 @@
 
 .container-two-home-page .content-section-speakers .meliuk-2 {
   position: absolute;
-  background-image: url(../../public/img/Meliuk-liuk-summit.svg);
+  background-image: url(../../../public/img/Meliuk-liuk-summit.svg);
   background-position: center;
   background-repeat: no-repeat;
   background-size: auto;
@@ -853,7 +853,7 @@
 
 .container-two-home-page .content-section-attend .meliuk-1 {
   position: absolute;
-  background-image: url(../../public/img/Meliuk-liuk-summit.svg);
+  background-image: url(../../../public/img/Meliuk-liuk-summit.svg);
   background-position: center;
   background-repeat: no-repeat;
   background-size: auto;
@@ -866,7 +866,7 @@
 
 .container-two-home-page .content-section-conferences .meliuk-1 {
   position: absolute;
-  background-image: url(../../public/img/Meliuk-liuk-summit.svg);
+  background-image: url(../../../public/img/Meliuk-liuk-summit.svg);
   background-position: center;
   background-repeat: no-repeat;
   background-size: auto;
@@ -878,7 +878,7 @@
 
 .container-two-home-page .content-section-conferences .meliuk-2 {
   position: absolute;
-  background-image: url(../../public/img/Meliuk-liuk-summit.svg);
+  background-image: url(../../../public/img/Meliuk-liuk-summit.svg);
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;

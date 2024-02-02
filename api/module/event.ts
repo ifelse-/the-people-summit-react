@@ -32,8 +32,12 @@ export const getEventForId = (id,bul=false) => {
   }
 }
 
-export const getEvent = ({ id }) => {
-  return httpClient.get(`public/event/get/${id}`);
+export const getEvent = ({ id, bul }) => {
+  if(bul){
+    return fetchClient("GET",`public/event/get/${id}`);
+  }else{
+    return httpClient.get(`public/event/get/${id}`);
+  }
 };
 
 export const sendInvite = (data) => {

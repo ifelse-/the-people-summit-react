@@ -30,10 +30,10 @@ const EventTypesData = {
 };
 
 import { GetStaticProps, NextPage } from "next";
-import { getAllPanelSpeakersAdminEndPonit } from "../../api";
+import { getAllPanelSpeakersAdminEndPonit, getEvent } from "../../api";
 import Login from "../../components/containers/Login";
 
-const Agenda: NextPage<any> = ({ agendaProps }) => {
+const Agenda: NextPage<any> = ({ agendaProps, event }) => {
   const [agenda, setAgenda] = useState();
   const { category:allCategories, getAllPanelsOfOneUser, getAllPanelSpeakers, userProfile, speakers, isAuthenticated } = useContext( Context );
   let arrayOfEvents = [];
@@ -75,7 +75,7 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
   });
   useEffect(() => {
     const getAgenda = async () => {
-      const response:any = await getAllPanelSpeakersAdminEndPonit(true,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a')
+      const response:any = await getAllPanelSpeakersAdminEndPonit(true,'e2fc36b9-bc40-441b-80c0-f0fc5f754cd3')
       setAgenda(response?.data?.panelsSpeakers ? response?.data?.panelsSpeakers : [])
     };
     getAgenda();
@@ -98,14 +98,14 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
 
   useEffect(() => {
       if (userProfile.id !== -1) {
-        getAllPanelsOfOneUser(userProfile.id, "mySessionss", '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a' )
+        getAllPanelsOfOneUser(userProfile.id, "mySessionss", 'e2fc36b9-bc40-441b-80c0-f0fc5f754cd3' )
       }
       getAllPanelSpeakers("All")
   }, [userProfile])
 
   const updateData = () => {
       if (userProfile.id !== -1) {
-        getAllPanelsOfOneUser(userProfile.id, "mySessionss", '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a' )
+        getAllPanelsOfOneUser(userProfile.id, "mySessionss", 'e2fc36b9-bc40-441b-80c0-f0fc5f754cd3' )
       }
   }
 
@@ -231,18 +231,28 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
     setUserSelected(speaker);
   };
 
+  const orderAlpha = (data) => {
+    return data.sort(function (a, b) {
+      let namea = a.User ? a.User.firstName : a.firstName
+      let nameb = b.User ? b.User.firstName : b.firstName
+      if (namea.toLowerCase() > nameb.toLowerCase()) {return 1;}
+      if (namea.toLowerCase() < nameb.toLowerCase()) {return -1;}
+      return 0;
+    });
+  }
+
   const dataIterated = (panels) => {
     let externalFixed = panels?.arrayControlIdsExternal?.map(e => {
       return JSON.parse(e)
     })
     return (
       <div className={Style["ajust-contain-conference"]}>
-          {panels?.SpeakerMemberPanels?.map((user) => {
+          {orderAlpha(panels?.SpeakerMemberPanels)?.map((user) => {
               return (
                 <CustomSpeakerSummit casePanels={true} speaker={user.User || {}} funModal={handleModalShowUser} key={user?.id} />
               )
           })}
-          {externalFixed?.map((user,index) => {
+          {orderAlpha(externalFixed)?.map((user,index) => {
               return (
                 <CustomSpeakerSummit casePanels={true} speaker={user} funModal={handleModalShowUser} key={index} />
               )
@@ -584,8 +594,10 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
   //   // },
   // ];
 
+  const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?title=${encodeURIComponent('The People Summit')}&imageUrl=${event?.imageLinkPreviuw}&width=${encodeURIComponent(1600)}`
+
   return (
-    <LayoutSummit title="Agenda">
+    <LayoutSummit canonical="https://thepeoplesummit.io/AgendaSummit" image={imageUrl} imageFor={event?.imageLinkPreviuw}>
       <div className={Style["container-agenda-page"]}>
         <div className={Style["content"]}>
           <div className={Style["container-title-year"]}>
@@ -757,7 +769,7 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
                     funModal={handleModalShowUser}
                     speaker={userSelected}
                     speakerId={userSelected?.id}
-                    idConferenceRelation={'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a'}
+                    idConferenceRelation={'e2fc36b9-bc40-441b-80c0-f0fc5f754cd3'}
                   />
               </div>
             </div>
@@ -771,13 +783,15 @@ const Agenda: NextPage<any> = ({ agendaProps }) => {
 
 
 export const getStaticProps: GetStaticProps = async () => {
-  const responses3:any = await getAllPanelSpeakersAdminEndPonit(true,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a')
+  const responses3:any = await getAllPanelSpeakersAdminEndPonit(true,'e2fc36b9-bc40-441b-80c0-f0fc5f754cd3')
+  const response4:any = await getEvent({id:184,bul:true})
 
   return {
     props: {
       // parrafCommunityP: response.data.parraf,
       agendaProps: {
-        agenda: responses3?.data?.panelsSpeakers ? responses3?.data?.panelsSpeakers : []
+        agenda: responses3?.data?.panelsSpeakers ? responses3?.data?.panelsSpeakers : [],
+        event: response4.data.event || {}
       },
     },
   };
