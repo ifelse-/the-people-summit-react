@@ -3,6 +3,7 @@ import Style from "./index.module.css";
 
 import { GetStaticProps, NextPage } from "next";
 import { CustomButtonSummit, LayoutSummit } from "../../components";
+import Image from "next/image";
 import CustomSpeakerSummit from "../../components/antdComponents/CustomSpeakerSummit";
 import PopupSpeakerSummit from "../../components/antdComponents/PopupSpeakerSummit";
 import Link from "next/link";
@@ -70,6 +71,18 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
 
   return (
     <LayoutSummit canonical="https://www.thepeoplesummit.io/SpeakersSummit" image={imageUrl} imageFor={event?.imageLinkPreviuw}>
+      {event?.imageLinkPreviuw && (
+        <div style={{position:'absolute',opacity:0}}>
+          <Image
+            layout="responsive"
+            width={1400}
+            height={300}
+            src={event?.imageLinkPreviuw}
+            alt={'previuw-the-peoplesummit'}
+            loading="lazy"
+          />
+        </div>
+      )}
       <div className={Style["container-speakers-page"]}>
         <div className={Style["content"]}>
           <div className={Style["container-title-year"]}>
@@ -176,7 +189,7 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
 
 export const getStaticProps: GetStaticProps = async () => {
   // const response:any = await getOneParrafEndPoint( CASE_PARRAF["/community"], true);
-  const response2: any = await getAllSpeakersFromAPI(true, '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a');
+  const response2: any = await getAllSpeakersFromAPI(true, 'e2fc36b9-bc40-441b-80c0-f0fc5f754cd3');
   const response4:any = await getEvent({id:184,bul:true})
 
   return {
