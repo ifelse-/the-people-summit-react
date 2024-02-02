@@ -4,11 +4,11 @@ import { GetStaticProps, NextPage } from "next";
 
 import { Tabs, Timeline } from "antd";
 import type { TabsProps } from "antd";
-import { CustomButtonSummit, LayoutSummit } from "../../components";
+import { CustomButtonSummit, LayoutSummit } from "../..";
 import Link from "next/link";
 import { useRouter } from 'next/navigation';
-import { Context } from '../../context';
-import { INTERNAL_LINKS_SUMMIT } from "../../enum";
+import { Context } from '../../../context';
+import { INTERNAL_LINKS_SUMMIT } from "../../../enum";
 
 const Highlights: NextPage<any> = () => {
 

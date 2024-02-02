@@ -176,7 +176,7 @@ const ButtonsAgenda = ({
         e.preventDefault();
         e.stopPropagation();
         window.open(
-            `${process.env.REACT_APP_API_ENDPOINT}/public/speakers/ics/${id}?userTimezone=${userTimezone}`,
+            `${process.env.NEXT_PUBLIC_APP_API_ENDPOINT}public/speakers/ics/${id}?userTimezone=${userTimezone}`,
             "_blank"
         );
     };
@@ -188,7 +188,7 @@ const ButtonsAgenda = ({
             panelName
         )}&dates=${convertedStartTime.format("YYYYMMDDTHHmmss")}/${convertedEndTime.format("YYYYMMDDTHHmmss")}&details=${encodeURIComponent(
             description
-        )}&location=https://www.hackinghrlab.io/global-conference&trp=false&sprop=https://www.hackinghrlab.io/&sprop=name:`;
+        )}&location=https://thepeoplesummit.io/&trp=false&sprop=https://www.hackinghrlab.io/&sprop=name:`;
         window.open(googleCalendarUrl, "_blank");
     };
 
@@ -199,7 +199,7 @@ const ButtonsAgenda = ({
             panelName
         )}&desc=${encodeURIComponent(
             description
-        )}&in_loc=https://www.hackinghrlab.io/global-conference`;
+        )}&in_loc=https://thepeoplesummit.io/`;
         window.open(yahooCalendarUrl, "_blank");
     };
 
