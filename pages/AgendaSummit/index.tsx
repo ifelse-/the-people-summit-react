@@ -594,7 +594,7 @@ const Agenda: NextPage<any> = ({ agendaProps, event }) => {
   //   // },
   // ];
 
-  const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?title=${encodeURIComponent('The People Summit')}&imageUrl=${event?.imageLinkPreviuw}&width=${encodeURIComponent(1600)}`
+  const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?title=${encodeURIComponent('The People Summit')}&imageUrl=${event?.imageLinkPreviuw}&width=${encodeURIComponent(1200)}`
 
   return (
     <LayoutSummit canonical="https://thepeoplesummit.io/AgendaSummit" image={imageUrl} imageFor={event?.imageLinkPreviuw}>
