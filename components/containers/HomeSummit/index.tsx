@@ -641,7 +641,7 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
           <h3 className={Style["subtitle"]}>The Speakers</h3>
           <div className={Style["container-speakers-cards"]}>
             {event?.imageLinkPreviuw && (
-              <div style={{opacity:0}}>
+              <div style={{position:'absolute',opacity:0}}>
                 <Image
                   layout="responsive"
                   width={1400}
