@@ -20,7 +20,7 @@ interface SProps {
 
 const CustomSpeakerSummit = ({ speaker, funModal, casePanels = false }: SProps) => {
   const { firstName = "", lastName = "", titleProfessions = "", id = 1, img, abbrName } = speaker;
-
+  
   return (
     <div className={Style["speakers-card"]}>
       {img?.length > 0 ? (
