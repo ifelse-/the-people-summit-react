@@ -241,9 +241,40 @@ const Agenda: NextPage<any> = ({ agendaProps, event }) => {
     });
   }
 
+  const escapeDoubleQuotesWithinString = (cadena, startString, endString) => {
+    let dentroDelRango = false;
+    let cadenaEscapada = '';
+
+    for (let i = 0; i < cadena.length; i++) {
+      // Comprobamos si estamos dentro del rango startString y endString
+      if (cadena.substring(i, i + startString.length) === startString) {
+        dentroDelRango = true;
+        cadenaEscapada += startString;
+        i += startString.length - 1; // Saltamos al final del startString
+        continue;
+      } else if (cadena.substring(i, i + endString.length) === endString) {
+        dentroDelRango = false;
+        cadenaEscapada += endString;
+        i += endString.length - 1; // Saltamos al final del endString
+        continue;
+      }
+
+      // Escapamos las comillas si estamos dentro del rango y no son parte de `{"` o `"}` 
+      if (dentroDelRango && cadena[i] === '"' && !(cadena[i - 1] === "{" && cadena[i] === '"') && !(cadena[i] === '"' && cadena[i + 1] === "}")) {
+        cadenaEscapada += '\\"';
+      } else {
+        cadenaEscapada += cadena[i];
+      }
+    }
+
+    return cadenaEscapada;
+  }
+
   const dataIterated = (panels) => {
     let externalFixed = panels?.arrayControlIdsExternal?.map(e => {
-      return JSON.parse(e)
+      const startString = '":"';
+      const endString = '","';
+      return JSON.parse(escapeDoubleQuotesWithinString(e,startString,endString))
     })
     return (
       <div className={Style["ajust-contain-conference"]}>
