@@ -98,6 +98,22 @@ export const authFunctionsProvider = (state: any, dispatch: any) => {
     }
   };
 
+  const registerConference2024 = () => {
+    try{
+      dispatch({ type: "SIGN_IN", payload: {
+        ...userProfile,
+        registerConference2023: true,
+        registerConference2024: true,
+        isAuthenticated: true
+      }})
+    }catch(error){
+      console.log(error);
+      notification.error({
+        message: error.response.data.msg,
+      });
+    }
+  }
+
   const checkSession = async ({ payload }) => {
     try {
 
@@ -187,6 +203,7 @@ export const authFunctionsProvider = (state: any, dispatch: any) => {
     login,
     signup,
     checkSession,
-    logOut
+    logOut,
+    registerConference2024
   };
 };

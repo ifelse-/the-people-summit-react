@@ -78,7 +78,8 @@ interface ContextProps {
   login: (data: any) => any;
   signup: (data: any) => any;
   checkSession: (data: any) => any;
-  logOut: () => any,
+  logOut: () => any;
+  registerConference2024: () => any;
 
   // Methods User
   getUser: () => any;
