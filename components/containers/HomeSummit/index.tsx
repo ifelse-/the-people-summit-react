@@ -1032,7 +1032,9 @@ let myPanelsAgenda = filterPanels(fixDistribution(mySessions))?.map((panels, ind
             alt="icon-logo"
             className={Style["icon-logo"]}
           />
-          <p style={{color:'white'}}>Register Succesfully!!</p>
+          <p style={{color:'white'}}>✨Thank you for registering for The People Summit!✨</p>
+          <p style={{color:'white'}}>You will receive a confirmation email shortly.</p>
+          <p style={{color:'white'}}>Have a lovely day!</p>
         </div>
       </Modal>  
     </LayoutSummit>
