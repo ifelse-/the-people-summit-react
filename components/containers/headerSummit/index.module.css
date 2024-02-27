@@ -16,13 +16,6 @@
   top: 0px;
 }
 
-.login-container{
-  width:100%;
-  height:auto;
-  padding:80px;
-  background: white;
-}
-
 .container-admin,.container-admin-h{
   transition: all 1s ease-in;
   transform: scale(1) rotateZ(0deg);
