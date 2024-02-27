@@ -22,7 +22,9 @@ const CustomSpeakerSummit = ({ speaker, funModal, casePanels = false }: SProps) 
   const { firstName = "", lastName = "", titleProfessions = "", id = 1, img, abbrName } = speaker;
   
   return (
-    <div className={Style["speakers-card"]}>
+    <div className={Style["speakers-card"]} onClick={() => {
+      funModal(true, speaker);
+    }}>
       {img?.length > 0 ? (
         <Avatar src={img} alt="picture-profile" className={casePanels ? Style["picture-profile-2"] : Style["picture-profile"]} style={{ borderRadius: "50%" }} />
       ) : (
@@ -47,12 +49,7 @@ const CustomSpeakerSummit = ({ speaker, funModal, casePanels = false }: SProps) 
           <p className={Style["profession"]}>{titleProfessions}</p>
           <div>
             <Divider className={Style["divider"]} />
-            <p
-              className={Style["text-click-here"]}
-              onClick={() => {
-                funModal(true, speaker);
-              }}
-              >
+            <p className={Style["text-click-here"]}>
               Click here to see Bio/Session
             </p>
           </div>

@@ -1,10 +1,10 @@
-import React, { useState, useContext, useEffect } from "react";
+import React, { useState, useContext, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import axios from "axios";
 import { useRouter } from "next/router";
-import { Dropdown, MenuProps, Avatar } from "antd";
+import { Dropdown, MenuProps, Avatar, Modal } from "antd";
 
 import { Context } from "../../../context";
 
@@ -19,8 +19,14 @@ import LoginModal from "../../antdComponents/LoginModal";
 
 const LandingHeader = () => {
   const [modal, setModal] = useState(false);
+  
   const [isLoginBul, setIsLoginBul] = useState(true);
   const [text, setText] = useState([]);
+
+  let bulContactHub = false
+  const loginForm = useRef(null)
+  const [bulModalCase,setBulModalCase] = useState(false)
+
   const [drawer, setDrawer] = useState(false);
   const [maxWidth440, setMaxWidth440] = useState(false);
   let router = useRouter();
@@ -34,7 +40,8 @@ const LandingHeader = () => {
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    setModal(true);
+    setBulModalCase(true);
+    cargSnippets()
   };
 
   useEffect(() => {
@@ -67,6 +74,29 @@ const LandingHeader = () => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const cargSnippets = () => {
+    let data:any = window
+    if(loginForm.current){
+        if(data.hbspt && !bulContactHub && loginForm.current.children.length <= 1){
+            bulContactHub = true
+            data.hbspt.forms.create({
+                region: "na1",
+                portalId: "44528938",
+                formId: "e68235c9-dcf2-473c-b162-ea5f63d7cb2d",
+                target: `#${loginForm.current.id}`
+            });
+        }else{
+            setTimeout(() => {
+                cargSnippets()
+            }, 500);
+        } 
+    }else{
+        setTimeout(() => {
+            cargSnippets()
+        }, 500);
+    } 
+  }
 
   return (
     <>
@@ -270,6 +300,15 @@ const LandingHeader = () => {
         closeModal={setModal}
         isLoginBul={isLoginBul}
       />
+      <Modal
+        width={"1000px"}
+        footer={null}
+        open={bulModalCase}
+        onCancel={() => setBulModalCase(false)}
+      >
+        <div id="login-container" className={Style["login-container"]} ref={loginForm}>
+        </div>
+      </Modal>   
     </>
   );
 };

@@ -1,10 +1,10 @@
-import React, { useState, useContext, useEffect } from "react";
+import React, { useState, useContext, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from 'next/navigation'
 import axios from "axios";
 import { useRouter } from "next/router";
-import { Dropdown, MenuProps, Avatar } from "antd";
+import { Dropdown, MenuProps, Avatar, Modal } from "antd";
 
 import { Context } from '../../../context';
 
@@ -23,9 +23,9 @@ const LandingHeader = () => {
   const [text, setText] = useState([])
   const [drawer, setDrawer] = useState(false);
   const [maxWidth440, setMaxWidth440] = useState(false);
+  const [bulModalCase, setBulModalCase] = useState(false)
   let router = useRouter()
   const pathname = usePathname();
-
 
   const { userProfile, getUser, setBulSideBar, parraf, next } = useContext(Context)
 
@@ -34,7 +34,7 @@ const LandingHeader = () => {
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    setModal(true);
+    setBulModalCase(true);
   };
 
   useEffect(() => {

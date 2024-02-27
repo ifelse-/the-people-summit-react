@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useState, useRef } from "react";
 import Style from "./index.module.css";
 
 import { GetStaticProps, NextPage } from "next";
@@ -9,7 +9,7 @@ import PopupSpeakerSummit from "../../components/antdComponents/PopupSpeakerSumm
 import Link from "next/link";
 import { INTERNAL_LINKS_SUMMIT } from "../../enum";
 import { getAllSpeakersFromAPI, getEvent } from "../../api";
-import { Divider, Pagination } from "antd";
+import { Divider, Pagination, Modal } from "antd";
 import { SpeakerProps } from "../../interfaces/speakers";
 import { Context } from "../../context";
 
@@ -23,6 +23,10 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const [currentSpeakers, setCurrentSpeakers] = useState()
+
+  let bulContactHub = false
+  const loginForm = useRef(null)
+  const [bulModalCase,setBulModalCase] = useState(false)
 
   const handleChangePage = (page: number, pageSize: number) => {
     setItemsPerPage(pageSize);
@@ -69,6 +73,29 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
 
   const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?title=${encodeURIComponent('The People Summit')}&imageUrl=${event?.imageLinkPreviuw}&width=${encodeURIComponent(1200)}`
 
+  const cargSnippets = () => {
+    let data:any = window
+    if(loginForm.current){
+        if(data.hbspt && !bulContactHub && loginForm.current.children.length <= 1){
+            bulContactHub = true
+            data.hbspt.forms.create({
+                region: "na1",
+                portalId: "44528938",
+                formId: "e68235c9-dcf2-473c-b162-ea5f63d7cb2d",
+                target: `#${loginForm.current.id}`
+            });
+        }else{
+            setTimeout(() => {
+                cargSnippets()
+            }, 500);
+        } 
+    }else{
+        setTimeout(() => {
+            cargSnippets()
+        }, 500);
+    } 
+  }
+
   return (
     <LayoutSummit canonical="https://www.thepeoplesummit.io/SpeakersSummit" image={imageUrl} imageFor={event?.imageLinkPreviuw}>
       {event?.imageLinkPreviuw && (
@@ -87,10 +114,9 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
         <div className={Style["content"]}>
           <div className={Style["container-title-year"]}>
             <h1 className={Style["title"]}>SPEAKERS</h1>
-            {/* <p className={Style["text"]}>
-              This is the largest online HR conference in the world withhundreds of speakers, dozens of sessions and
-              thousands of participants.
-            </p> */}
+            <p className={Style["text"]}>
+              We are bringing the most talented, world-class global leaders to share their ideas, insights, stories, data, experiences with you. 
+            </p>
           </div>
           <p className={Style["text-p"]}>
             <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT.HOME_SUMMIT} passHref>
@@ -136,6 +162,10 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
               background: "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
               borderRadius: 0,
               border: 0,
+            }}
+            onClick={() => {
+              setBulModalCase(true);
+              cargSnippets()
             }}
           />}
           <div className={Style["meliuk-color-1"]} />
@@ -183,6 +213,15 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
         speakerId={userSelected?.id}
         idConferenceRelation={idConferenceRelation}
       />
+      <Modal
+        width={"1000px"}
+        footer={null}
+        open={bulModalCase}
+        onCancel={() => setBulModalCase(false)}
+      >
+        <div id="login-container" className={Style["login-container"]} ref={loginForm}>
+        </div>
+      </Modal>  
     </LayoutSummit>
   );
 };
