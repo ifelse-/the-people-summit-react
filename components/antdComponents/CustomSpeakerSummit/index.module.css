@@ -9,8 +9,8 @@
 .speakers-card{
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
+  justify-content: flex-start;
+  align-items: center;
 }
 
 .speakers-card .picture-profile, .speakers-card .picture-profile-2 {
