@@ -6,6 +6,13 @@
     justify-content: center;
 }
 
+.login-container{
+    width:100%;
+    height:auto;
+    padding:80px;
+    background: white;
+  }
+
 .button-add,
 .button-add-2,
 .button-added,

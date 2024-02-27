@@ -925,6 +925,13 @@
   flex-wrap: wrap;
   gap: 40px;
 }
+
+.login-container{
+  width:100%;
+  height:auto;
+  padding:80px;
+  background: white;
+}
 .container-agenda-data .content-collapse .title-collapse {
   color: white;
   font-style: normal;
