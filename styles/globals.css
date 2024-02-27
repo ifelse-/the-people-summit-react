@@ -23,13 +23,6 @@ body {
   overflow: hidden scroll;
 }
 
-.login-container{
-  width:100%;
-  height:auto;
-  padding:80px;
-  background: white;
-}
-
 
 @font-face {
   font-family: Barlow;

@@ -23,6 +23,13 @@
   margin-top: 20px;
 }
 
+.login-container{
+  width:100%;
+  height:auto;
+  padding:80px;
+  background: white;
+}
+
 .container-speakers-page .content .title {
   color: #fff;
   text-align: center;
