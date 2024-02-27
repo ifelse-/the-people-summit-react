@@ -43,6 +43,13 @@
   font-weight: 400;
 }
 
+.login-container{
+  width:100%;
+  height:auto;
+  padding:80px;
+  background: white;
+}
+
 .container-home-page .content .year {
   color: #fff;
   font-family: "Plus Jakarta Sans" !important;

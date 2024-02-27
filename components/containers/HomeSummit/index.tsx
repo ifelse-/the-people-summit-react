@@ -1016,7 +1016,7 @@ let myPanelsAgenda = filterPanels(fixDistribution(mySessions))?.map((panels, ind
         open={bulModalCase}
         onCancel={() => setBulModalCase(false)}
       >
-        <div id="login-container" className={Style["login-container"]} ref={loginForm}>
+        <div id="login-container-2" className={Style["login-container"]} ref={loginForm}>
         </div>
       </Modal>  
       <Modal
