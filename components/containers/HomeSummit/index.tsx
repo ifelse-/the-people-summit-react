@@ -1,4 +1,4 @@
-import React, { useState, useContext, useEffect, useCallback } from "react";
+import React, { useState, useContext, useEffect, useCallback, useRef } from "react";
 import Style from "./index.module.css";
 
 // import { Context } from "../../context";
@@ -34,6 +34,7 @@ import MemberSpeakers from "../templateEvent/MembersSpeakers";
 import moment from "moment";
 import TimezoneList from "../../../enum/TimezoneList";
 import Login from "../Login";
+import LogoSidebar from "../../../public/img/logo-headerSUMMIT.svg";
 
 interface Props {
   speakersProps: {
@@ -46,7 +47,7 @@ interface Props {
 }
 
 const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps, event }: Props) => {
-  const { category:allCategories, getAllPanelsOfOneUser, getAllPanelSpeakers, userProfile, speakers, logOut, getAllSpeakers, isAuthenticated } = useContext( Context );
+  const { category:allCategories, getAllPanelsOfOneUser, getAllPanelSpeakers, userProfile, speakers, logOut, getAllSpeakers, isAuthenticated, registerConference2024 } = useContext( Context );
   const [openModal, setOpenModal] = useState(false);
   const [userSelected, setUserSelected] = useState<any>({});
   const [allSpeakers, setAllSpeakers] = useState<any>();
@@ -64,6 +65,13 @@ const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps, event }:
       type: ''
   })
 
+  const [bulRegisterMessage, setBulRegisterMessage] = useState(false) 
+  let bulContactHub = false
+  const loginForm = useRef(null)
+  const [bulModalCase,setBulModalCase] = useState(false)
+
+  const register = router.query.register;
+
   const { allPanelsOfOneUser: mySessions, allPanels } = speakers
     
   let clockAnimation;
@@ -73,6 +81,18 @@ const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps, event }:
     setOpenModal(visible);
     setUserSelected(speaker);
   };
+
+  useEffect(() => {
+    if(register === 'true'){
+      localStorage.setItem("register", 'true')
+      registerConference2024()
+      setBulRegisterMessage(true)
+      Router.push({ pathname: '/' });
+    }
+    if(localStorage.getItem("register") === 'true'){
+      registerConference2024()
+    }
+  },[register])
 
   useEffect(() => {
     if (router?.query?.out === 'true') {
@@ -425,63 +445,63 @@ let myPanelsAgenda = filterPanels(fixDistribution(mySessions))?.map((panels, ind
   )
 })
 
-const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length > 0 ? allPanels : (agenda ? agenda : agendaProps?.agenda)))?.map((panels, index) => {
+  const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length > 0 ? allPanels : (agenda ? agenda : agendaProps?.agenda)))?.map((panels, index) => {
 
-  let startTime = convertToLocalTime(panels[0]?.startDate, panels[0]?.timeZone)
+    let startTime = convertToLocalTime(panels[0]?.startDate, panels[0]?.timeZone)
 
-  return {
-    key: index?.toString(),
-    label: (
-      <div className={Style["tab-container"]}>
-        <h4 className={Style["day"]}>{startTime.format("dddd")}</h4>
-        <div className={Style["container-date"]}>
-          <p className={Style["p-date"]}>
-            {startTime.format("DD")} <span>{startTime.format("MMMM")}</span>
-          </p>
-        </div>
-      </div>
-    ),
-    children: (
-      <div className={Style["container-agenda-data"]}>
-        {(panels || [])?.map((panel: any, index: number) => {
-
-          return <div
-          className={Style['container-panel']}
-          key={index}
-          // style={bulArrow ? {background: 'rgb(91 38 225 / 48%)', color: 'white'} : { marginLeft: "0px", boxShadow: "rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px" }}
-        >
-          {true && <img className={Style["arrow"]} src={Arrow.src} alt="arrow" />}
-          {true && <div className={Style["detail-border"]}></div>}
-          {content(panel)}
-            <div className={Style["container-button"]}>
-              <ButtonsAgenda
-                setActiveMessages={() => {}}
-                panels={panel}
-                allMySessions={mySessions}
-                updateData={updateData}
-              />
-            </div>
-          {/* {bulShowMore && (
-            <p
-              className={Style["button-more-information"]}
-              onClick={() => {
-                collapseFunction();
-              }}
-            >
-              {`${visibleConfirmApply ? "Less" : "More"} information`}
+    return {
+      key: index?.toString(),
+      label: (
+        <div className={Style["tab-container"]}>
+          <h4 className={Style["day"]}>{startTime.format("dddd")}</h4>
+          <div className={Style["container-date"]}>
+            <p className={Style["p-date"]}>
+              {startTime.format("DD")} <span>{startTime.format("MMMM")}</span>
             </p>
-          )} */}
-            <div
-              className={Style["collapseContaintTrue"]}
-              style={{ opacity: "1" }}
-            >
-              {dataIterated(panel)}
-            </div>
+          </div>
         </div>
-        })}
-      </div>)
-  }
-})
+      ),
+      children: (
+        <div className={Style["container-agenda-data"]}>
+          {(panels || [])?.map((panel: any, index: number) => {
+
+            return <div
+            className={Style['container-panel']}
+            key={index}
+            // style={bulArrow ? {background: 'rgb(91 38 225 / 48%)', color: 'white'} : { marginLeft: "0px", boxShadow: "rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px" }}
+          >
+            {true && <img className={Style["arrow"]} src={Arrow.src} alt="arrow" />}
+            {true && <div className={Style["detail-border"]}></div>}
+            {content(panel)}
+              <div className={Style["container-button"]}>
+                <ButtonsAgenda
+                  setActiveMessages={() => {}}
+                  panels={panel}
+                  allMySessions={mySessions}
+                  updateData={updateData}
+                />
+              </div>
+            {/* {bulShowMore && (
+              <p
+                className={Style["button-more-information"]}
+                onClick={() => {
+                  collapseFunction();
+                }}
+              >
+                {`${visibleConfirmApply ? "Less" : "More"} information`}
+              </p>
+            )} */}
+              <div
+                className={Style["collapseContaintTrue"]}
+                style={{ opacity: "1" }}
+              >
+                {dataIterated(panel)}
+              </div>
+          </div>
+          })}
+        </div>)
+    }
+  })
 
   // const [openModal, setOpenModal] = useState(false);
   // const [text, setText] = useState([]);
@@ -525,6 +545,29 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
   }, [speakers]);
 
   const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?title=${encodeURIComponent('The People Summit')}&imageUrl=${event?.imageLinkPreviuw}&width=${encodeURIComponent(1200)}`
+
+  const cargSnippets = () => {
+    let data:any = window
+    if(loginForm.current){
+        if(data.hbspt && !bulContactHub && loginForm.current.children.length <= 1){
+            bulContactHub = true
+            data.hbspt.forms.create({
+                region: "na1",
+                portalId: "44528938",
+                formId: "e68235c9-dcf2-473c-b162-ea5f63d7cb2d",
+                target: `#${loginForm.current.id}`
+            });
+        }else{
+            setTimeout(() => {
+                cargSnippets()
+            }, 500);
+        } 
+    }else{
+        setTimeout(() => {
+            cargSnippets()
+        }, 500);
+    } 
+  }
 
   return (
     <LayoutSummit canonical="https://www.thepeoplesummit.io/" image={imageUrl} imageFor={event?.imageLinkPreviuw}>
@@ -572,10 +615,10 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
               style={{
                 background: "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
               }}
-              // onClick={(e:React.MouseEvent<HTMLButtonElement>) => {
-              //   setIsLoginBul(true)
-              //   handleClick(e)
-              // }}
+              onClick={() => {
+                setBulModalCase(true);
+                cargSnippets()
+              }}
             />}
             {/* <div className={Style["container-logo"]}>
               <Image
@@ -635,10 +678,14 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
             <p className={Style["text-summit"]}>SUMMIT</p>
             <h4 className={Style["subtitle"]}>THE PEOPLE SUMMIT</h4>
           </div>
-          <p className={Style["paraf"]}>
-            This is the largest online HR conference in the world with hundreds of speakers, dozens of sessions and
-            thousands of participants.
-          </p>
+          <div style={{width:'100%',display:'flex',flexDirection:'column', padding:'30px', gap:'30px'}}>
+            <p className={Style["paraf"]}>
+            Formerly known as Hacking HR{'’'}s {'“'}HR Innovation and Future of Work Global Conference{'”'}, The People Summit This is the largest online HR conference in the world. 
+            </p>
+            <p className={Style["paraf"]}>
+              We bring together an amazing lineup of speakers to discuss powerful and actionable ideas with the thousands of participants who join us from all over the world. 
+            </p>
+          </div>
           {userProfile?.registerConference2024 ? (
                 <div
                   style={{
@@ -663,6 +710,10 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
             type="primary"
             style={{
               background: "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
+            }}
+            onClick={() => {
+              setBulModalCase(true);
+              cargSnippets()
             }}
           />}
         </div>
@@ -747,9 +798,7 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
                 </div>
                 <div className={Style["part-bottom"]}>
                   <p>
-                    We are bringing the most talented, world-class global leaders to share their ideas, insights,
-                    stories, data, experiences with you. We have more than 500 global influencers coming to speak at the
-                    conference!
+                    We are bringing the most talented, world-class global leaders to share their ideas, insights, stories, data, experiences with you. 
                   </p>
                 </div>
               </div>
@@ -763,8 +812,7 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
                 </div>
                 <div className={Style["part-bottom"]}>
                   <p>
-                    You will walk away with information, knowledge and ideas that will be critical for your work in HR.
-                    This conference is, after all, a remarkable learning experience with more than 100 sessions!
+                    You will walk away with information, knowledge and ideas that will be critical for your work in HR and as a business leader. This conference is, after all, a remarkable learning experience.
                   </p>
                 </div>
                 {/* <div className={Style["btn-next"]}>
@@ -800,6 +848,10 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
               type="primary"
               style={{
                 background: "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
+              }}
+              onClick={() => {
+                setBulModalCase(true);
+                cargSnippets()
               }}
             />}
           </div>
@@ -958,6 +1010,31 @@ const items: TabsProps["items"] = filterPanels(fixDistribution(allPanels.length 
         speakerId={userSelected?.id}
         idConferenceRelation={idConferenceRelation}
       />
+      <Modal
+        width={"1000px"}
+        footer={null}
+        open={bulModalCase}
+        onCancel={() => setBulModalCase(false)}
+      >
+        <div id="login-container" className={Style["login-container"]} ref={loginForm}>
+        </div>
+      </Modal>  
+      <Modal
+        width={"600px"}
+        footer={null}
+        open={bulRegisterMessage}
+        closeIcon={<CloseCircleFilled style={{color:'white'}} className={Style["custom-modal-close"]} />}
+        onCancel={() => setBulRegisterMessage(false)}
+      >
+        <div style={{width:'100%',height:'auto',display:'flex',flexDirection:'column',padding:'60px',gap:'30px',justifyContent:'center',alignItems:'center', background: 'linear-gradient(180deg, #1a082b 0%, #1c003a 0.01%, #2d1672 100%)', borderRadius:'20px'}}>
+          <Image
+            src={LogoSidebar}
+            alt="icon-logo"
+            className={Style["icon-logo"]}
+          />
+          <p style={{color:'white'}}>Register Succesfully!!</p>
+        </div>
+      </Modal>  
     </LayoutSummit>
   );
 };

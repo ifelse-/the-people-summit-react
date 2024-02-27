@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useContext, useCallback } from "react";
+import React, { useEffect, useState, useContext, useCallback, useRef } from "react";
 import Style from "./index.module.css";
 
 import { Modal, Tabs } from "antd";
@@ -56,10 +56,6 @@ const Agenda: NextPage<any> = ({ agendaProps, event }) => {
     });
   }, [uniqueClasses]);
 
-  useEffect(() => {
-    console.log(mySessions)
-  },[mySessions])
-
   const [dataCategoriesState, setDataCategoriesState] = useState<any>({})
   const [bulModalConfirmDetail, setBulModalConfirmDetail] = useState(false)
   const [bulModal, setBulModal] = useState(false)
@@ -73,6 +69,11 @@ const Agenda: NextPage<any> = ({ agendaProps, event }) => {
     link: '',
     type: ''
   });
+
+  let bulContactHub = false
+  const loginForm = useRef(null)
+  const [bulModalCase,setBulModalCase] = useState(false)
+
   useEffect(() => {
     const getAgenda = async () => {
       const response:any = await getAllPanelSpeakersAdminEndPonit(true,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a')
@@ -625,6 +626,29 @@ const Agenda: NextPage<any> = ({ agendaProps, event }) => {
   //   // },
   // ];
 
+  const cargSnippets = () => {
+    let data:any = window
+    if(loginForm.current){
+        if(data.hbspt && !bulContactHub && loginForm.current.children.length <= 1){
+            bulContactHub = true
+            data.hbspt.forms.create({
+                region: "na1",
+                portalId: "44528938",
+                formId: "e68235c9-dcf2-473c-b162-ea5f63d7cb2d",
+                target: `#${loginForm.current.id}`
+            });
+        }else{
+            setTimeout(() => {
+                cargSnippets()
+            }, 500);
+        } 
+    }else{
+        setTimeout(() => {
+            cargSnippets()
+        }, 500);
+    } 
+  }
+
   const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?title=${encodeURIComponent('The People Summit')}&imageUrl=${event?.imageLinkPreviuw}&width=${encodeURIComponent(1200)}`
 
   return (
@@ -696,6 +720,10 @@ const Agenda: NextPage<any> = ({ agendaProps, event }) => {
                     "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
                   borderRadius: 0,
                   border: 0,
+                }}
+                onClick={() => {
+                  setBulModalCase(true);
+                  cargSnippets()
                 }}
             />}
           <div className={Style["meliuk-color-1"]} />
@@ -820,6 +848,15 @@ const Agenda: NextPage<any> = ({ agendaProps, event }) => {
           <div className={Style["meliuk-color-1"]} />
         </div>
       </div>
+      <Modal
+        width={"1000px"}
+        footer={null}
+        open={bulModalCase}
+        onCancel={() => setBulModalCase(false)}
+      >
+        <div id="login-container" className={Style["login-container"]} ref={loginForm}>
+        </div>
+      </Modal>  
     </LayoutSummit>
   );
 };

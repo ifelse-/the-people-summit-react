@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useContext } from "react";
+import React, { useEffect, useState, useContext, useRef } from "react";
 import { CustomButtonSummit } from "../../../components";
 import { CloseCircleFilled } from "@ant-design/icons";
 import { Dropdown, Menu, Space, Modal, notification } from "antd"
@@ -26,6 +26,9 @@ const ButtonsAgenda = ({
 
     const [bulAddedToMyAgenda, setBulAddedToMyAgenda] = useState(false)
     const [toMyPersonalAgenda, setToMyPersonalAgenda] = useState(false)
+    let bulContactHub = false
+    const loginForm = useRef(null)
+    const [bulModalCase,setBulModalCase] = useState(false)
     const [modal, setModal] = useState(false)
 
     const convertedStartTime = convertToLocalTime(
@@ -213,6 +216,29 @@ const ButtonsAgenda = ({
             }
         }
     }, [userProfile, setBulAddedToMyAgenda, usersAddedToThisAgenda])
+    
+    const cargSnippets = () => {
+        let data:any = window
+        if(loginForm.current){
+            if(data.hbspt && !bulContactHub && loginForm.current.children.length <= 1){
+                bulContactHub = true
+                data.hbspt.forms.create({
+                    region: "na1",
+                    portalId: "44528938",
+                    formId: "e68235c9-dcf2-473c-b162-ea5f63d7cb2d",
+                    target: `#${loginForm.current.id}`
+                });
+            }else{
+                setTimeout(() => {
+                    cargSnippets()
+                }, 500);
+            } 
+        }else{
+            setTimeout(() => {
+                cargSnippets()
+            }, 500);
+        } 
+    }
 
     return (
         <>
@@ -267,7 +293,10 @@ const ButtonsAgenda = ({
             </div> : <button
                 className={Style["button-download"]}
                 style={{ marginTop: '10px' }}
-                onClick={(e) => { setModal(true) }}
+                onClick={() => {
+                    setBulModalCase(true);
+                    cargSnippets()
+                }}
             >
                 DOWNLOAD CALENDAR REMINDER
             </button>}
@@ -331,6 +360,15 @@ const ButtonsAgenda = ({
                 </div>
             </Modal>
             <LoginModal openModal={modal} closeModal={setModal} isLoginBul={true} />
+            <Modal
+                width={"1000px"}
+                footer={null}
+                open={bulModalCase}
+                onCancel={() => setBulModalCase(false)}
+            >
+                <div id="login-container" className={Style["login-container"]} ref={loginForm}>
+                </div>
+            </Modal>  
         </>
     );
 };
