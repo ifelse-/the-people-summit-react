@@ -114,10 +114,6 @@ const Community: NextPage<any> = ({event}) => {
         <div className={Style["content"]}>
           <div className={Style["container-title-year"]}>
             <h1 className={Style["title"]}>CONTACT</h1>
-            <p className={Style["text"]}>
-              This is the largest online HR conference in the world withhundreds of speakers, dozens of sessions and
-              thousands of participants.
-            </p>
           </div>
           <p className={Style["text-p"]}>
             <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT.HOME_SUMMIT} passHref>
