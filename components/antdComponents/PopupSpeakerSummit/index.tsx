@@ -275,11 +275,55 @@ const PopupSpeakerSummit = ({
     }
   };
 
-  const allPanelsConcil = hadleFilterStatus(speakers)?.map((panels, index) => {
-    let startTime = convertToLocalTime(panels?.SpeakerPanel?.startDate, eventCouncil?.timezone);
+  const orderPanelForDay = (data) => {
+
+    let arrayFixed = [];
+    let num = -1;
+    let titlesDateReady;
+
+    if (data !== undefined) {
+      let newArray = data.map(e => e.SpeakerPanel)
+      const arrayOrderTime = newArray.sort((a, b) => {
+        let aTime:any = convertToLocalTime(a?.startDate, a?.timeZone).format("YYYY");
+        let bTime:any = convertToLocalTime(b?.startDate, b?.timeZone).format("YYYY");
+
+        let aTimeRest:any = convertToLocalTime(a?.startDate, a?.timeZone).format(
+          "MMDDHHmm"
+        );
+        let bTimeRest:any = convertToLocalTime(b?.startDate, b?.timeZone).format(
+          "MMDDHHmm"
+        );
+
+        return Number(bTime - bTimeRest) - Number(aTime - aTimeRest);
+      });
+
+      for (let i = 0; i < arrayOrderTime.length; i++) {
+        let dateNow:any = arrayOrderTime[i].startDate;
+        let timezone:any = arrayOrderTime[i].timeZone;
+        if (titlesDateReady !== convertToLocalTime(dateNow, timezone).format('YYYY-MM-DD')) {
+          titlesDateReady = convertToLocalTime(dateNow, timezone).format('YYYY-MM-DD');
+          num++;
+          if (!arrayFixed[num]) {
+            arrayFixed.push([]);
+          }
+          arrayFixed[num].push(arrayOrderTime[i]);
+        } else {
+          arrayFixed[num].push(arrayOrderTime[i]);
+        }
+        
+        
+      }
+      return arrayFixed
+    }
+
+    return arrayFixed
+  }
+
+  const allPanelsConcil = orderPanelForDay(hadleFilterStatus(speakers))?.map((panels, index) => {
+    let startTime = convertToLocalTime(panels[0]?.startDate, panels[0]?.timeZone);
 
     return (
-      <div key={index} id={index}>
+      <div key={index}>
         <p className={Style["title-date"]}>
           <span className={Style["container-arrow-title"]}>
             <img
@@ -295,21 +339,11 @@ const PopupSpeakerSummit = ({
         <div className={Style["data-height"]} style={{ height: "0px" }}>
           <div className={Style["container-collapse-title-change"]} style={{ position: "absolute" }}>
             {/* aqui borre */}
-            <div className={Style["container-panel"]}>{content(panels?.SpeakerPanel)}</div>
-            {/* {panels?.map((panel, index) => {
+            {panels?.map((panel, index) => {
               return (
-                <CollapseComponent
-                  index={panel?.id}
-                  key={index}
-                  informationCollapse={content(panel)}
-                  buttons={<div></div>}
-                  className={"container-panel"}
-                  style={{ background: "red" }}
-                  bulShowMore={false}
-                  bulMessage={panel?.type === "Simulations" ? false : true}
-                />
+                <div className={Style["container-panel"]}>{content(panel)}</div>
               );
-            })} */}
+            })}
           </div>
         </div>
       </div>
