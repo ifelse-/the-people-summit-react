@@ -114,9 +114,9 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
         <div className={Style["content"]}>
           <div className={Style["container-title-year"]}>
             <h1 className={Style["title"]}>SPEAKERS</h1>
-            <p className={Style["text"]}>
-              We are bringing the most talented, world-class global leaders to share their ideas, insights, stories, data, experiences with you. 
-            </p>
+            {/* <p className={Style["text"]}>
+              We are bringing the most talented, world-class global leaders to share their ideas, insights, stories, data, experiences with you.
+            </p> */}
           </div>
           <p className={Style["text-p"]}>
             <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT.HOME_SUMMIT} passHref>
@@ -131,8 +131,7 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
             <h4 className={Style["subtitle"]}>THE PEOPLE SUMMIT</h4>
           </div>
           <p className={Style["paraf"]}>
-            This is the largest online HR conference in the world with hundreds of speakers, dozens of sessions and
-            thousands of participants.
+          We are bringing the most talented, world-class global leaders to share their ideas, insights, stories, data, experiences with you.
           </p>
           {userProfile?.registerConference2024 ? (
                 <div
