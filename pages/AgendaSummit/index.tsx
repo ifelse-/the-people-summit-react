@@ -688,8 +688,7 @@ const Agenda: NextPage<any> = ({ agendaProps, event }) => {
             <h4 className={Style["subtitle"]}>THE PEOPLE SUMMIT</h4>
           </div>
           <p className={Style["paraf"]}>
-            This is the largest online HR conference in the world with hundreds
-            of speakers, dozens of sessions and thousands of participants.
+            This is the largest online HR conference in the world! Check out the amazing agenda we put together for you.
           </p>
           {userProfile?.registerConference2024 ? (
                 <div
