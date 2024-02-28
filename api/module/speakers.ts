@@ -22,13 +22,12 @@ export const getAllPanelsOfOneUserEndPoint = (
   idConferenceRelation?: string,
   externalSpeaker?: any
 ) => {
-  console.log(idConferenceRelation)
   return httpClient.get(`public/speakers/all-panel-of-user`, {
     params: {
       id: UserId,
       type,
       idConferenceRelation,
-      externalSpeakerEmail: externalSpeaker?.email || undefined,
+      externalSpeakerEmail: externalSpeaker?.uuid || undefined,
     },
   });
 };
