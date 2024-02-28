@@ -341,7 +341,7 @@ const PopupSpeakerSummit = ({
             {/* aqui borre */}
             {panels?.map((panel, index) => {
               return (
-                <div className={Style["container-panel"]}>{content(panel)}</div>
+                <div key={index} className={Style["container-panel"]}>{content(panel)}</div>
               );
             })}
           </div>
