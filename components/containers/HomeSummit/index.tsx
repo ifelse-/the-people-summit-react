@@ -865,7 +865,7 @@ let myPanelsAgenda = filterPanels(fixDistribution(mySessions))?.map((panels, ind
               <h3 className={Style["subtitle"]}>AGENDA</h3>
               {/* <p className={Style["second-text"]}>A representation of the event planning of Design Conference</p> */}
               <Link
-                href={`${INTERNAL_LINKS_SUMMIT.AGENDA_SUMMIT}`}
+                href={`${INTERNAL_LINKS_SUMMIT.AGENDA_SUMMIT}`} passHref
               >
                 <CustomButtonSummit
                   text={"VIEW FULL AGENDA"}
