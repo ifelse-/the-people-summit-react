@@ -12,7 +12,6 @@ export { default as LayoutSummit } from "./layouts/metaheaderSummit";
 
 //containers
 export { default as HeaderLanding } from "./containers/header";
-export { default as Landing } from "./containers/landing";
 export { default as BlogCard } from "./containers/blogCard";
 export { default as EventCard } from "./containers/eventCard";
 export { default as TemplateBlog } from "./containers/templateBlog";

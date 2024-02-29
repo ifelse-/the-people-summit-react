@@ -16,7 +16,7 @@ import { INTERNAL_LINKS } from "../../../enum";
 import MemberSpeakers from "./MembersSpeakers";
 import { useRouter } from "next/router";
 import clsx from "clsx";
-import ImgCertificateStamp from "../../../public/img/img-certificate-stamp.png";
+// import ImgCertificateStamp from "../../../public/img/img-certificate-stamp.png";
 import ImgHHRLogo from "../../../public/img/img-certificate-logo.png";
 import ImgSignature from "../../../public/img/img-signature.png";
 import IconLogo from "../../../public/img/logo-sidebar.svg";
@@ -1555,7 +1555,7 @@ const TemplateEvent = ({
                   <h5 className={Style["certificate-text1"]}>Date</h5>
                 </div>
                 <div className={Style["certificate-bottom-image"]}>
-                  <img src={ImgCertificateStamp.src} sizes="100" alt="certificate-img" />
+                  {/* <img src={ImgCertificateStamp.src} sizes="100" alt="certificate-img" /> */}
                 </div>
                 <div className={Style["certificate-bottom-sign"]}>
                   <div className={Style["certificate-signature"]}>
