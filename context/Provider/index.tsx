@@ -64,17 +64,13 @@ export const Provider: FC<Props> = ({ children }) => {
   const [state, dispatch] = useReducer(Reducer, INITIAL_STATE);
 
   //event functions
-  const { getChallenge } = challengeFunctionsProvider(state, dispatch);
-  const { getAllChannel } = channelFunctionsProvider(state, dispatch);
-  const { getOneParraf } = parrafFunctionsProvider(state, dispatch);
-  const { getCategories } = categoryFunctionsProvider(state, dispatch);
 
   useEffect(() => {
-    getChallenge();
-    getAllChannel();
-    getCategories();
-    getOneParraf({type:'parrafHeader'});
-    getOneParraf({type:'parrafFooter'});
+    // getChallenge();
+    // getAllChannel();
+    // getCategories();
+    // getOneParraf({type:'parrafHeader'});
+    // getOneParraf({type:'parrafFooter'});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

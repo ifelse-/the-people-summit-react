@@ -1,6 +1,7 @@
 import { Dispatch, SetStateAction } from "react";
 import { Avatar, Divider } from "antd";
 
+import Image from "next/image";
 import Style from "./index.module.css";
 import { SpeakerProps } from "../../../interfaces/speakers";
 
@@ -26,7 +27,15 @@ const CustomSpeakerSummit = ({ speaker, funModal, casePanels = false }: SProps) 
       funModal(true, speaker);
     }}>
       {img?.length > 0 ? (
-        <Avatar src={img} alt="picture-profile" className={casePanels ? Style["picture-profile-2"] : Style["picture-profile"]} style={{ borderRadius: "50%" }} />
+        <Image
+          src={img}
+          loading="lazy"
+          width={150}
+          height={150}
+          alt="picture-profile" 
+          className={casePanels ? Style["picture-profile-2"] : Style["picture-profile"]} 
+          style={{ borderRadius: "50%" }} 
+        />
       ) : (
         <Avatar
           alt="picture-profile"
