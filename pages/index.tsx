@@ -1,8 +1,10 @@
-import { Landing, Layout } from "../components";
+// import { Layout } from "../components";
 
 import { GetStaticProps, NextPage } from "next";
-import { CASE_PARRAF } from "../enum";
-import { getAllPanelSpeakersAdminEndPonit, getAllSpeakersFromAPI, getOneParrafEndPoint, getEvent } from "../api";
+// import { CASE_PARRAF } from "../enum";
+import { getAllPanelSpeakersAdminEndPonit, getAllSpeakersFromAPI, 
+  // getOneParrafEndPoint, 
+  getEvent } from "../api";
 import HomeSummit from "../components/containers/HomeSummit";
 
 const HomePage: NextPage<any> = ({ speakersProps, idConferenceRelation, agendaProps, event }) => {

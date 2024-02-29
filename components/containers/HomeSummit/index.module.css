@@ -1,7 +1,7 @@
 .container-home-page {
   height: max-content;
   background: linear-gradient(180deg, rgba(28, 3, 103, 0.82) 0%, #29003c 100%),
-    url(../../../public/img/background-home-summit.svg);
+    url(../../../public/img/background-home-summit.jpeg);
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -762,7 +762,7 @@
   padding-bottom: 8px;
 }
 
-.container-two-home-page .content-section-conferences .container-card .card:nth-child(1) {
+/* .container-two-home-page .content-section-conferences .container-card .card:nth-child(1) {
   background-image: url(../../../public/img/Global-conference-summit-4.svg);
 }
 
@@ -775,7 +775,7 @@
 .container-two-home-page .content-section-conferences .container-card .card:nth-child(3) {
   background-image: url(../../../public/img/Global-conference-summit-6.svg);
   background-color: #121a2d;
-}
+} */
 
 .container-two-home-page .content-section-conferences .container-card .card .footer-card {
   width: 389px;

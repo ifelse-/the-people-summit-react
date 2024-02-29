@@ -72,26 +72,23 @@ const Layout: NextPage<Props> = ({ children, image, canonical, imageFor }) => {
             <meta name="twitter:url" content={canonical || `${process.env.NEXT_PUBLIC_BASE_URL}${router.asPath}`} />
             <link rel="canonical" href={canonical || `${process.env.NEXT_PUBLIC_BASE_URL}${router.asPath}`} />
         </Head>
-        {/* <SideChangeText> */}
           <main>
-            <div style={{position:'absolute',left:'-400%',width:'755px',height:'305px',maxWidth:'1400px'}}>
-              <Image 
-                // fill={true} 
-                alt="thumbnail" 
-                // layout="responsive"
-                width={755}
-                height={305}
-                style={{backgroundColor: 'transparent', objectFit: 'cover', display: 'inline-block', minHeight:'1px', minWidth: '1px'}} 
-                src={imageFor || ''} 
-              />
-            </div>
-            <LandingHeader/>
+          <div style={{position:'absolute',left:'-400%',width:'755px',height:'305px',maxWidth:'1400px'}}>
+            {imageFor && <Image 
+              // fill={true} 
+              alt="thumbnail" 
+              // layout="responsive"
+              width={755}
+              height={305}
+              style={{backgroundColor: 'transparent', objectFit: 'cover', display: 'inline-block', minHeight:'1px', minWidth: '1px'}} 
+              src={imageFor || ''} 
+            />}
+          </div>
+          <LandingHeader/>
             {children}
-            <LandingFooter/>
-          </main> 
-        {/* </SideChangeText> */}
+          <LandingFooter/>
+        </main> 
         <Script charSet="utf-8" type="text/javascript" src="//js.hsforms.net/forms/embed/v2.js"></Script>
-        {/* <Script type="text/javascript" src="https://app.secureprivacy.ai/script/6514478c2b1db07cf53dc7d0.js"/> */}
         <section>
           <script
             type="application/ld+json"

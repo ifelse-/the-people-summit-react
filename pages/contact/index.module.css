@@ -1,7 +1,7 @@
 .container-speakers-page {
   height: max-content;
   background: linear-gradient(180deg, rgba(28, 3, 103, 0.82) 0%, #29003c 100%),
-    url(../../public/img/background-speakers-summit.svg);
+    url(../../public/img/background-speakers-summit.jpeg);
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;

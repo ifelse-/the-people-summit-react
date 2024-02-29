@@ -1,7 +1,7 @@
 .container-agenda-page {
   height: max-content;
   background: linear-gradient(180deg, rgba(28, 3, 103, 0.82) 0%, #29003c 100%),
-    url(../../public/img/background-highlights-summit.svg);
+    url(../../public/img/background-highlights-summit.jpeg);
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;

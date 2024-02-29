@@ -17,11 +17,9 @@ import IconLogoHacking from "../../../public/img/Logo-header.svg";
 import IconLogo from "../../../public/img/logo-sidebar.svg";
 import { CloseCircleFilled } from "@ant-design/icons";
 import IconLogoChangingWork from "../../../public/img/Changing Work light.png";
-import ImgCard1 from "../../../public/img/Global-conference-summit-1.svg";
-import ImgCard2 from "../../../public/img/Global-conference-summit-2.svg";
-import ImgCard3 from "../../../public/img/Global-conference-summit-3.svg";
-import IconArrowLeft from "../../../public/img/fluent_arrow-up-16-filled-left-summit.svg";
-import IconArrowRight from "../../../public/img/fluent_arrow-up-16-filled-rigth-summit.svg";
+import ImgCard1 from "../../../public/img/Global-conference-summit-1.jpg";
+import ImgCard2 from "../../../public/img/Global-conference-summit-2.jpg";
+import ImgCard3 from "../../../public/img/Global-conference-summit-3.jpg";
 import CustomSpeakerSummit from "../../antdComponents/CustomSpeakerSummit";
 import PopupSpeakerSummit from "../../antdComponents/PopupSpeakerSummit";
 import { INTERNAL_LINKS, INTERNAL_LINKS_SUMMIT } from "../../../enum";
@@ -30,7 +28,6 @@ import { getAllPanelSpeakersAdminEndPonit, getAllSpeakersFromAPI } from "../../.
 import ButtonsAgenda from "../buttonsAgenda";
 import CollapseComponent from "../../antdComponents/CollapseComponent";
 import { convertToLocalTime } from "../../../utils/format";
-import MemberSpeakers from "../templateEvent/MembersSpeakers";
 import moment from "moment";
 import TimezoneList from "../../../enum/TimezoneList";
 import Login from "../Login";
@@ -672,7 +669,6 @@ let myPanelsAgenda = filterPanels(fixDistribution(mySessions))?.map((panels, ind
             <div className={Style["meliuk-color"]} />
           </div>
         </div>
-
         <div className={Style["content-section-one"]} style={{width:'100%'}}>
           <div className={Style["container-summit"]}>
             <p className={Style["text-summit"]}>SUMMIT</p>
@@ -762,7 +758,7 @@ let myPanelsAgenda = filterPanels(fixDistribution(mySessions))?.map((panels, ind
           <div className={Style["meliuk-2"]} />
         </div>
 
-        <div className={Style["content-section-attend"]} style={{width:'100%'}}>
+        <div className={Style["content-section-attend"]} id="whytoattend" style={{width:'100%'}}>
           {/* <p className={Style["firt-text"]}>TO ATTEND</p> */}
           <h3 className={Style["subtitle"]}>WHY TO ATTEND</h3>
           {/* <p className={Style["second-text"]}>
@@ -773,7 +769,7 @@ let myPanelsAgenda = filterPanels(fixDistribution(mySessions))?.map((panels, ind
             <div className={Style["container-card"]}>
               <div className={Style["card"]}>
                 <div className={Style["part-top"]}>
-                  <Image src={ImgCard1} alt="test" />
+                  <Image src={ImgCard1} alt="test" style={{borderRadius: "20px", transform:'scale(1.01)'}}/>
                   <div className={Style["label"]}>
                     <p>NETWORKING</p>
                   </div>
@@ -791,7 +787,7 @@ let myPanelsAgenda = filterPanels(fixDistribution(mySessions))?.map((panels, ind
 
               <div className={Style["card"]}>
                 <div className={Style["part-top"]}>
-                  <Image src={ImgCard2} alt="test" style={{ borderRadius: "20px" }} />
+                  <Image src={ImgCard2} alt="test" style={{ borderRadius: "20px", transform:'scale(1.01)' }} />
                   <div className={Style["label"]}>
                     <p>THOUGHT LEADERSHIP</p>
                   </div>
@@ -805,7 +801,7 @@ let myPanelsAgenda = filterPanels(fixDistribution(mySessions))?.map((panels, ind
 
               <div className={Style["card"]}>
                 <div className={Style["part-top"]}>
-                  <Image src={ImgCard3} alt="test" />
+                  <Image src={ImgCard3} alt="test" style={{ borderRadius: "20px", transform:'scale(1.01)' }} />
                   <div className={Style["label"]}>
                     <p>Learning</p>
                   </div>
@@ -936,72 +932,72 @@ let myPanelsAgenda = filterPanels(fixDistribution(mySessions))?.map((panels, ind
         </div>
       </div>
       <Modal
-                className={Style["custom-modal"]}
-                wrapClassName={Style["custom-modal-wrap"]}
-                title={
-                    <div className={Style["custom-modal-title"]}>
-                        <h3>This session has not started yet.</h3>
-                        <div className={Style["custom-modal-logo"]}>
-                            <Image src={IconLogo} alt="custom-logo" />
-                        </div>
-                        <p style={{ margin: '0px', padding: '40px' }}>It will start on {convertToLocalTime(startDate, timeZone).format("MM-DD-YYYY hh:mm a")}. The session will be open five minutes before the start time mentioned. Thank you!</p>
-                    </div>
-                }
-                centered
-                onCancel={() => setBulModalConfirmDetail(false)}
-                open={bulModalConfirmDetail}
-                closable={true}
-                footer={[]}
-                width={"400px"}
-                style={{ padding: '0px 20px' }}
-                closeIcon={<CloseCircleFilled className={Style["custom-modal-close"]} />}
-            >
-                <div className={Style["container-buttons"]}>
-                  <CustomButton
-                    key="Ok"
-                    text="Ok"
-                    type="primary"
-                    size="xs"
-                    className={Style["button-modal"]}
-                    style={{ padding: "0px 10px", marginLeft: "0px" }}
-                    onClick={() => { setBulModalConfirmDetail(false) }}
-                  />
+        className={Style["custom-modal"]}
+        wrapClassName={Style["custom-modal-wrap"]}
+        title={
+            <div className={Style["custom-modal-title"]}>
+                <h3>This session has not started yet.</h3>
+                <div className={Style["custom-modal-logo"]}>
+                    <Image src={IconLogo} alt="custom-logo" />
                 </div>
-            </Modal>
-            <Modal
-                open={bulModal}
-                footer={null}
-                // width={400}
-                // bodyStyle={{ overflow: "auto", padding: "20px" }}
-                // className={Style["modal-container-login"]}
-                onCancel={() => {
-                  setBulModal(false);
-                  if (localStorage.getItem("community") !== null) {
+                <p style={{ margin: '0px', padding: '40px' }}>It will start on {convertToLocalTime(startDate, timeZone).format("MM-DD-YYYY hh:mm a")}. The session will be open five minutes before the start time mentioned. Thank you!</p>
+            </div>
+        }
+        centered
+        onCancel={() => setBulModalConfirmDetail(false)}
+        open={bulModalConfirmDetail}
+        closable={true}
+        footer={[]}
+        width={"400px"}
+        style={{ padding: '0px 20px' }}
+        closeIcon={<CloseCircleFilled className={Style["custom-modal-close"]} />}
+    >
+        <div className={Style["container-buttons"]}>
+          <CustomButton
+            key="Ok"
+            text="Ok"
+            type="primary"
+            size="xs"
+            className={Style["button-modal"]}
+            style={{ padding: "0px 10px", marginLeft: "0px" }}
+            onClick={() => { setBulModalConfirmDetail(false) }}
+          />
+        </div>
+      </Modal>
+      <Modal
+          open={bulModal}
+          footer={null}
+          // width={400}
+          // bodyStyle={{ overflow: "auto", padding: "20px" }}
+          // className={Style["modal-container-login"]}
+          onCancel={() => {
+            setBulModal(false);
+            if (localStorage.getItem("community") !== null) {
+              setChangeSituation(false);
+            }
+          }}
+      >
+        <Login
+            // login={true}
+            // signup={false}
+            // type={'ladingPague'}
+            // history={null}
+            confirm={() => { }}
+            // match={{ params: {} }}
+            modal={() => {
+                setBulModal(false);
+                if (!isAuthenticated) {
                     setChangeSituation(false);
-                  }
-                }}
-            >
-              <Login
-                  // login={true}
-                  // signup={false}
-                  // type={'ladingPague'}
-                  // history={null}
-                  confirm={() => { }}
-                  // match={{ params: {} }}
-                  modal={() => {
-                      setBulModal(false);
-                      if (!isAuthenticated) {
-                          setChangeSituation(false);
-                      }
-                  }}
-                  onClose={() => {
-                      setBulModal(false);
-                      if (!isAuthenticated) {
-                          setChangeSituation(false);
-                      }
-                  }}
-              />
-            </Modal>
+                }
+            }}
+            onClose={() => {
+                setBulModal(false);
+                if (!isAuthenticated) {
+                    setChangeSituation(false);
+                }
+            }}
+        />
+      </Modal>
       <PopupSpeakerSummit
         updatedEvent={{}}
         open={openModal}
