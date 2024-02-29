@@ -3,6 +3,7 @@ import LandingHeader from '../../containers/headerSummit';
 import LandingFooter from '../../containers/footerSummit'
 import SideChangeText from '../SideChangeText';
 import { useRouter } from 'next/router';
+import { GoogleFonts } from 'next-google-fonts';
 import { NextPage } from 'next';
 import Image from "next/image";
 import Script from 'next/script';
@@ -71,6 +72,8 @@ const Layout: NextPage<Props> = ({ children, image, canonical, imageFor }) => {
             <meta name="twitter:card" content="summary_large_image" />
             <meta name="twitter:url" content={canonical || `${process.env.NEXT_PUBLIC_BASE_URL}${router.asPath}`} />
             <link rel="canonical" href={canonical || `${process.env.NEXT_PUBLIC_BASE_URL}${router.asPath}`} />
+            <link rel="preconnect" href="https://fonts.gstatic.com" />
+            <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet" />
         </Head>
           <main>
           <div style={{position:'absolute',left:'-400%',width:'755px',height:'305px',maxWidth:'1400px'}}>
@@ -85,6 +88,7 @@ const Layout: NextPage<Props> = ({ children, image, canonical, imageFor }) => {
             />}
           </div>
           <LandingHeader/>
+            <GoogleFonts href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" />
             {children}
           <LandingFooter/>
         </main> 
