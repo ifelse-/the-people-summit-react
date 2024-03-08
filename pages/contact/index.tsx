@@ -80,7 +80,7 @@ const Community: NextPage<any> = ({event}) => {
         data.hbspt.forms.create({
           region: "na1",
           portalId: "44528938",
-          formId: "f9ab5368-523a-443d-a422-b94b3e1eeb58",
+          formId: "a16fd506-be23-4ea1-babc-b20ff9c25630",
           target: `#${contactForm.current.id}`
         })
       }else{
