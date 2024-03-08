@@ -284,18 +284,24 @@ const dataIterated = (panels) => {
     return JSON.parse(escapeDoubleQuotesWithinString(e,startString,endString))
   })
 
+  const orderForModerator = (data) => {
+    let newData = data?.sort((a, b) => {
+      const isAdminA = String(a.isModerator).toLowerCase() === 'true';
+      const isAdminB = String(b.isModerator).toLowerCase() === 'true';
+      return isAdminA === isAdminB ? 0 : isAdminA ? 1 : -1
+    });
+    return newData
+  }
+
+  let users = [...panels?.SpeakerMemberPanels,...externalFixed]
+
   return (
       <div className={Style["ajust-contain-conference"]}>
-          {orderAlpha(panels?.SpeakerMemberPanels)?.map((user) => {
-              return (
-                <CustomSpeakerSummit casePanels={true} speaker={user.User || {}} funModal={handleModalShowUser} key={user?.id} />
-              )
-          })}
-          {orderAlpha(externalFixed)?.map((user,index) => {
-              return (
-                <CustomSpeakerSummit casePanels={true} speaker={user} funModal={handleModalShowUser} key={index} />
-              )
-          })}
+        {orderForModerator(orderAlpha(users))?.map((user:any,index:number) => {
+          return (
+            <CustomSpeakerSummit casePanels={true} speaker={user.User || (user || {})} funModal={handleModalShowUser} key={index} />
+          )
+        })}
       </div>
   )
 }

@@ -448,7 +448,8 @@ const PopupSpeakerSummit = ({
             </div> */}
             <div className={Style["biography"]}>
               <p>Biography:</p>
-              <p>{speaker?.about}</p>
+              {speaker?.about && <p>{speaker?.about}</p>}
+              {speaker?.description && <p>{speaker?.description}</p>}
             </div>
           </div>
         </div>
