@@ -1,7 +1,7 @@
 import { fetchClient, httpClient } from "../apis";
 
 export const addParrafEndPoint = (parraf) => {
-    return httpClient.post(`public/speakers/add-parraf`, {
+    return httpClient.post(`public/speakers/add-parraff`, {
         parraf
     })
 }
@@ -19,11 +19,11 @@ export const getOneParrafEndPoint = (type: string, bul = false) => {
 }
 
 export const deleteParrafEndPoint = (ParrafId) => {
-    return httpClient.delete(`private/speakers/delete-parraf/${ParrafId}`)
+    return httpClient.delete(`private/speakers/delete-parraff/${ParrafId}`)
 }
 
 export const editParrafEndPoint = (parraf) => {
-    return httpClient.post(`private/speakers/edit-parraf`, {
+    return httpClient.post(`private/speakers/edit-parraff`, {
         parraf
     })
 }
