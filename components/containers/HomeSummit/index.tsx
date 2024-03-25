@@ -190,7 +190,7 @@ const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps, event }:
                       onClick={(e) => {
                           e.preventDefault()
                           if (bulTime) {
-                            window.open(daysSelected[moment(panels?.startDate, "YYYY-MM-DD hh:mm a")?.tz(searchTimeZone(panels?.timeZone))?.format("YYYYMMDD")], "_blank");
+                            window.open(daysSelected[convertToLocalTime(panels?.startDate, panels?.timeZone)?.format("YYYYMMDD")], "_blank");
                           } else {
                             setTmeZone(panels?.timeZone)
                             setStartDate(panels?.startDate)
