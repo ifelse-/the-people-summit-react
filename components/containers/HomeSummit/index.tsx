@@ -150,7 +150,7 @@ const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps, event }:
   const content = (panels) => {
 
     let daysSelected = {
-      '20240325':'https://www.linkedin.com/events/thepeoplesummit-day17174427271368249344/theater/',
+      '20240325':'https://www.linkedin.com/feed/update/urn:li:activity:7178047748984774656',
       '20240326':'https://www.linkedin.com/events/thepeoplesummit-day27174428262360657920/theater/',
       '20240327':'https://www.linkedin.com/events/thepeoplesummit-day37174428757808623617/theater/',
       '20240328':'https://www.linkedin.com/events/thepeoplesummit-day47174429082535825408/theater/',
