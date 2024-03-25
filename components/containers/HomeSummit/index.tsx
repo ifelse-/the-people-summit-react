@@ -149,6 +149,14 @@ const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps, event }:
 
   const content = (panels) => {
 
+    let daysSelected = {
+      '20240325':'https://www.linkedin.com/events/thepeoplesummit-day17174427271368249344/theater/',
+      '20240326':'https://www.linkedin.com/events/thepeoplesummit-day27174428262360657920/theater/',
+      '20240327':'https://www.linkedin.com/events/thepeoplesummit-day37174428757808623617/theater/',
+      '20240328':'https://www.linkedin.com/events/thepeoplesummit-day47174429082535825408/theater/',
+      '20240329':'https://www.linkedin.com/events/thepeoplesummit-day57174429876257501184/theater/',
+    }
+
     let categories
     let bulTime
 
@@ -177,33 +185,19 @@ const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps, event }:
             <div className={Style["content-information"]}>
                 <div className={Style["content-first-information"]}>
                     <button
-                        className={Style["button-add-2"]}
-                        style={{ marginTop: '-5px', marginBottom: '15px' }}
-                        onClick={(e) => {
-                            e.preventDefault()
-                            if (bulTime) {
-                                if (!isAuthenticated) {
-                                    setStatePanel({
-                                        id: panels?.id,
-                                        link: panels?.link,
-                                        type: panels?.type
-                                    })
-                                    setChangeSituation(true)
-                                    setBulModal(true)
-                                } else {
-                                    if (panels?.type === 'Panels') {
-                                        window.open(`${INTERNAL_LINKS.MICRO_CONFERENCE}/${panels?.id}?type=2023`, "_blank");
-                                    } else {
-                                        window.open(`${panels?.link}`, "_blank");
-                                    }
-                                }
-                            } else {
-                                setTmeZone(panels?.timeZone)
-                                setStartDate(panels?.startDate)
-                                setBulModalConfirmDetail(true)
-                            }
-                        }}
-                        >JOIN SESSION</button>
+                      className={Style["button-add-2"]}
+                      style={{ marginTop: '-5px', marginBottom: '15px' }}
+                      onClick={(e) => {
+                          e.preventDefault()
+                          if (bulTime) {
+                            window.open(daysSelected[moment(panels?.startDate, "YYYY-MM-DD hh:mm a")?.tz(searchTimeZone(panels?.timeZone))?.format("YYYYMMDD")], "_blank");
+                          } else {
+                            setTmeZone(panels?.timeZone)
+                            setStartDate(panels?.startDate)
+                            setBulModalConfirmDetail(true)
+                          }
+                      }}
+                    >JOIN SESSION</button>
                     <p className={Style["p-content"]}>Description:
                         <span className={Style["date"]}> {panels?.description}</span>
                     </p>
