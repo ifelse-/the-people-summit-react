@@ -159,6 +159,10 @@ const Agenda: NextPage<any> = ({ agendaProps, event }) => {
           })
       }
 
+      let dateNow2 = moment(moment.utc(), "YYYY-MM-DD hh:mm a")
+        .tz(searchTimeZone(panels?.timeZone))
+        ?.format("YYYYMMDD");
+
       const dateNow = moment(moment.utc(), 'YYYY-MM-DD hh:mm a').tz(searchTimeZone(panels?.timeZone))?.format('YYYYMMDDHHmm')
 
       if (panels?.type === "Panels") {
@@ -178,7 +182,7 @@ const Agenda: NextPage<any> = ({ agendaProps, event }) => {
                         onClick={(e) => {
                           e.preventDefault()
                           if (bulTime) {
-                            window.open(daysSelected[moment(panels?.startDate, "YYYY-MM-DD hh:mm a")?.tz(searchTimeZone(panels?.timeZone))?.format("YYYYMMDD")], "_blank");
+                            window.open(daysSelected[dateNow2], "_blank");
                           } else {
                             setTmeZone(panels?.timeZone)
                             setStartDate(panels?.startDate)
