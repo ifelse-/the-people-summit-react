@@ -157,6 +157,10 @@ const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps, event }:
       '20240329':'https://www.linkedin.com/events/thepeoplesummit-day57174429876257501184/theater/',
     }
 
+    let dateNow2 = moment(moment.utc(), "YYYY-MM-DD hh:mm a")
+          .tz(searchTimeZone(panels?.timeZone))
+          ?.format("YYYYMMDD");
+
     let categories
     let bulTime
 
@@ -189,7 +193,7 @@ const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps, event }:
                       onClick={(e) => {
                           e.preventDefault()
                           if (bulTime) {
-                            window.open(daysSelected[convertToLocalTime(panels?.startDate, panels?.timeZone)?.format("YYYYMMDD")], "_blank");
+                            window.open(daysSelected[dateNow2], "_blank");
                           } else {
                             setTmeZone(panels?.timeZone)
                             setStartDate(panels?.startDate)
