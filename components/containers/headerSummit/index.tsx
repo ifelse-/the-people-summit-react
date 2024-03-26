@@ -186,7 +186,11 @@ const LandingHeader = () => {
           '20240329':'https://www.linkedin.com/events/thepeoplesummit-day57174429876257501184/theater/',
         }
 
-        window.open(daysSelected[convertToLocalTime(eventLive?.startDate, eventLive?.timeZone)?.format("YYYYMMDD")], "_blank");
+        let dateNow = moment(moment.utc(), "YYYY-MM-DD hh:mm a")
+          .tz(searchTimeZone(eventLive?.timeZone))
+          ?.format("YYYYMMDD");
+
+        window.open(daysSelected[dateNow], "_blank");
       }}>
         <div className={Style["live-circle"]}></div>
         <div>LIVE</div>
