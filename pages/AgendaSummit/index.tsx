@@ -141,7 +141,7 @@ const Agenda: NextPage<any> = ({ agendaProps, event }) => {
     let daysSelected = {
       '20240325':'https://www.linkedin.com/feed/update/urn:li:activity:7178047748984774656',
       '20240326':'https://www.linkedin.com/video/live/urn:li:ugcPost:7178428185120763904/?actorCompanyId=11298508',
-      '20240327':'https://www.linkedin.com/events/thepeoplesummit-day37174428757808623617/theater/',
+      '20240327':'https://www.linkedin.com/video/live/urn:li:ugcPost:7178790880131129345/',
       '20240328':'https://www.linkedin.com/events/thepeoplesummit-day47174429082535825408/theater/',
       '20240329':'https://www.linkedin.com/events/thepeoplesummit-day57174429876257501184/theater/',
     }
