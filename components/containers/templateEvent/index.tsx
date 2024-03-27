@@ -359,10 +359,10 @@ const TemplateEvent = ({
           <b>Session Date</b>:{` ${startTime?.format("LL")}`}
         </p>
         <p className={Style["title-collapse"]} style={{ margin: "0px", marginTop: "3px" }}>
-          <b>Session Start Time:</b> {startTime?.format("HH:mm")} {moment.tz.guess()}
+          <b>Session Start Time:</b> {startTime?.format("HH:mm a")} {moment.tz.guess()}
         </p>
         <p className={Style["title-collapse"]} style={{ margin: "0px", marginTop: "3px" }}>
-          <b>Session End Time:</b> {endTime?.format("HH:mm")} {moment.tz.guess()}
+          <b>Session End Time:</b> {endTime?.format("HH:mm a")} {moment.tz.guess()}
         </p>
         {/* {panels?.typePanel?.length !== 0 && (
           <p className={Style["title-collapse"]} style={{ margin: "0px", marginTop: "3px" }}>

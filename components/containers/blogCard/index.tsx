@@ -98,7 +98,7 @@ const BlogCard = ({
                     at{" "}
                     {moment(data?.datePublic, "YYYY-MM-DD HH:mm")
                       .startOf("hour")
-                      .format("HH:mm")}{" "}
+                      .format("HH:mm a")}{" "}
                     (Pacific Time)
                   </span>
                 ))}
