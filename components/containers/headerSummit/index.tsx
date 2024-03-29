@@ -140,8 +140,8 @@ const LandingHeader = () => {
     };
 
     const eventSelected = events.filter((data) => showButtonFunction(
-      [{startTime: data.startDate, endTime: data.endDate}],
-      data.timeZone,
+      [{startTime: data?.startDate, endTime: data?.endDate}],
+      data?.timeZone,
     ) === true );
 
     return eventSelected[0];
@@ -186,8 +186,8 @@ const LandingHeader = () => {
           '20240329':'https://www.linkedin.com/events/thepeoplesummit-day57174429876257501184/theater/',
         }
 
-        console.log(moment(eventLive.startDate, "YYYY-MM-DD hh:mm a")?.format("YYYYMMDD"))
-        window.open(daysSelected[moment(eventLive.startDate, "YYYY-MM-DD hh:mm a")?.format("YYYYMMDD")], "_blank");
+        console.log(moment(eventLive?.startDate, "YYYY-MM-DD hh:mm a")?.format("YYYYMMDD"))
+        window.open(daysSelected[moment(eventLive?.startDate, "YYYY-MM-DD hh:mm a")?.format("YYYYMMDD")], "_blank");
       }}>
         <div className={Style["live-circle"]}></div>
         <div>LIVE</div>
