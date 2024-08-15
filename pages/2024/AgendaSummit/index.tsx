@@ -3,22 +3,22 @@ import Style from "./index.module.css";
 
 import { Modal, Tabs } from "antd";
 import type { TabsProps } from "antd";
-import CustomSpeakerSummit from "../../components/antdComponents/CustomSpeakerSummit";
-import { CustomButton, CustomButtonSummit, LayoutSummit } from "../../components";
+import CustomSpeakerSummit from "../../../components/antdComponents/CustomSpeakerSummit";
+import { CustomButton, CustomButtonSummit, LayoutSummit } from "../../../components";
 import Link from "next/link";
-import { INTERNAL_LINKS_SUMMIT, INTERNAL_LINKS } from "../../enum";
-import { convertToLocalTime } from "../../utils/format";
+import { INTERNAL_LINKS_SUMMIT, INTERNAL_LINKS } from "../../../enum";
+import { convertToLocalTime } from "../../../utils/format";
 import { CloseCircleFilled } from "@ant-design/icons";
-import Arrow from "../../public/img/arrow-conference.svg";
-import PopupSpeakerSummit from "../../components/antdComponents/PopupSpeakerSummit";
-import IconLogo from "../../public/img/logo-sidebar.svg";
-import MemberSpeakers from "../../components/containers/templateEvent/MembersSpeakers";
-import ButtonsAgenda from "../../components/containers/buttonsAgenda";
+import Arrow from "../../../public/img/arrow-conference.svg";
+import PopupSpeakerSummit from "../../../components/antdComponents/PopupSpeakerSummit";
+import IconLogo from "../../../public/img/logo-sidebar.svg";
+import MemberSpeakers from "../../../components/containers/templateEvent/MembersSpeakers";
+import ButtonsAgenda from "../../../components/containers/buttonsAgenda";
 // import downloadDropdownOptions from "../../components/containers/downloadDropdownOptions";
-import CollapseComponent from "../../components/antdComponents/CollapseComponent";
+import CollapseComponent from "../../../components/antdComponents/CollapseComponent";
 import moment from "moment";
-import TimeZoneList from "../../enum/TimezoneList";
-import { Context } from '../../context';
+import TimeZoneList from "../../../enum/TimezoneList";
+import { Context } from '../../../context';
 import Image from "next/image";
 
 const EventTypesData = {
@@ -30,8 +30,8 @@ const EventTypesData = {
 };
 
 import { GetStaticProps, NextPage } from "next";
-import { getAllPanelSpeakersAdminEndPonit, getEvent } from "../../api";
-import Login from "../../components/containers/Login";
+import { getAllPanelSpeakersAdminEndPonit, getEvent } from "../../../api";
+import Login from "../../../components/containers/Login";
 
 const Agenda: NextPage<any> = ({ agendaProps, event }) => {
   const [agenda, setAgenda] = useState();

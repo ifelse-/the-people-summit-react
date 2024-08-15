@@ -1,19 +1,19 @@
 import React, {useContext, useState, useEffect, useRef} from "react";
 import Style from "./index.module.css";
 
-import { CustomButton, CustomButtonSummit, LayoutSummit } from "../../components";
+import { CustomButton, CustomButtonSummit, LayoutSummit } from "../../../components";
 import { GetStaticProps, NextPage } from "next";
-import { getEvent } from "../../api";
+import { getEvent } from "../../../api";
 import Link from "next/link";
 // import { Context } from "../../context";
 
 // import { Layout } from "../../components";
 // import { Form, FormItemProps, Input, Modal } from "antd";
 // const { TextArea } = Input;
-import {INTERNAL_LINKS_SUMMIT} from "../../enum"
+import {INTERNAL_LINKS_SUMMIT} from "../../../enum"
 // import { getOneParrafEndPoint } from "../../api";
 import Image from "next/image";
-import iconEmail from '../../public/img/icon-email-us.svg';
+import iconEmail from '../../../public/img/icon-email-us.svg';
 
 const Community: NextPage<any> = ({event}) => {
   // const [loading, setLoading] = useState(false)

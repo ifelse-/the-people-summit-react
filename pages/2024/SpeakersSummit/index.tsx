@@ -2,16 +2,16 @@ import React, { useContext, useEffect, useState, useRef } from "react";
 import Style from "./index.module.css";
 
 import { GetStaticProps, NextPage } from "next";
-import { CustomButtonSummit, LayoutSummit } from "../../components";
+import { CustomButtonSummit, LayoutSummit } from "../../../components";
 import Image from "next/image";
-import CustomSpeakerSummit from "../../components/antdComponents/CustomSpeakerSummit";
-import PopupSpeakerSummit from "../../components/antdComponents/PopupSpeakerSummit";
+import CustomSpeakerSummit from "../../../components/antdComponents/CustomSpeakerSummit";
+import PopupSpeakerSummit from "../../../components/antdComponents/PopupSpeakerSummit";
 import Link from "next/link";
-import { INTERNAL_LINKS_SUMMIT } from "../../enum";
-import { getAllSpeakersFromAPI, getEvent } from "../../api";
+import { INTERNAL_LINKS_SUMMIT } from "../../../enum";
+import { getAllSpeakersFromAPI, getEvent } from "../../../api";
 import { Divider, Pagination, Modal } from "antd";
-import { SpeakerProps } from "../../interfaces/speakers";
-import { Context } from "../../context";
+import { SpeakerProps } from "../../../interfaces/speakers";
+import { Context } from "../../../context";
 
 const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConferenceRelation, event }) => {
   const { speakers, getAllSpeakers, userProfile } = useContext(Context);

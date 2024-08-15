@@ -1,7 +1,7 @@
 .container-speakers-page {
   height: max-content;
   background: linear-gradient(180deg, rgba(28, 3, 103, 0.82) 0%, #29003c 100%),
-    url(../../public/img/background-speakers-summit.jpeg);
+    url(../../../public/img/background-speakers-summit.jpeg);
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -279,7 +279,7 @@
 
 .container-speakers-page .content-section-one .meliuk-color-1 {
   position: absolute;
-  background-image: url(../../public/img/Meliuk-liuk-color-summit.svg);
+  background-image: url(../../../public/img/Meliuk-liuk-color-summit.svg);
   background-position: center;
   background-repeat: no-repeat;
   background-size: 100%;
@@ -292,7 +292,7 @@
 
 .container-speakers-page .content-section-one .meliuk-color-2 {
   position: absolute;
-  background-image: url(../../public/img/Meliuk-liuk-color-summit.svg);
+  background-image: url(../../../public/img/Meliuk-liuk-color-summit.svg);
   background-position: center;
   background-repeat: no-repeat;
   background-size: 100%;
@@ -306,7 +306,7 @@
 
 .container-speakers-page .round-tube-1 {
   position: absolute;
-  background-image: url(../../public/img/Round-tube-summit-1.svg);
+  background-image: url(../../../public/img/Round-tube-summit-1.svg);
   background-position: center;
   background-repeat: no-repeat;
   width: 360px;
@@ -317,7 +317,7 @@
 
 .container-speakers-page .round-tube-2 {
   position: absolute;
-  background-image: url(../../public/img/Round-tube-summit-2.svg);
+  background-image: url(../../../public/img/Round-tube-summit-2.svg);
   background-position: center;
   background-repeat: no-repeat;
   height: 454px;
@@ -328,7 +328,7 @@
 
 .container-two-speakers-page .meliuk-1 {
   position: absolute;
-  background-image: url(../../public/img/Meliuk-liuk-summit.svg);
+  background-image: url(../../../public/img/Meliuk-liuk-summit.svg);
   background-position: center;
   background-repeat: no-repeat;
   background-size: 100%;
