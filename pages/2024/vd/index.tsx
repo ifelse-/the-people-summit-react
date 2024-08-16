@@ -5,7 +5,7 @@ import { Spin } from "antd";
 import Image from "next/image";
 
 import { Context } from "../../../context";
-import IconLoading from "../../public/img/icon-loading.gif";
+import IconLoading from "../../../public/img/icon-loading.gif";
 
 const Vd = () => {
   const { getFilesPostById } = useContext(Context);
