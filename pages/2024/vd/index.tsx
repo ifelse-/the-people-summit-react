@@ -1,10 +1,10 @@
 import { useEffect, useContext, useRef } from "react";
 import { useRouter } from "next/router";
-import { INTERNAL_LINKS } from "../../enum";
+import { INTERNAL_LINKS } from "../../../enum";
 import { Spin } from "antd";
 import Image from "next/image";
 
-import { Context } from "../../context";
+import { Context } from "../../../context";
 import IconLoading from "../../public/img/icon-loading.gif";
 
 const Vd = () => {
