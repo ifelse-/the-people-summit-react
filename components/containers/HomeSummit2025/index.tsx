@@ -564,7 +564,7 @@ let myPanelsAgenda = filterPanels(fixDistribution(mySessions))?.map((panels, ind
     <LayoutSummit canonical="https://www.thepeoplesummit.io/" image={imageUrl} imageFor={event?.imageLinkPreviuw}>
       <div className={Style["container-home-page"]}>
         <div className={Style["content"]}>
-          <p className={Style["date"]}>25 - 29 MARCH, 2025</p>
+          <p className={Style["date"]}>21 - 25 April, 2025</p>
           <div className={Style["container-title-year"]}>
             <h1 className={Style["title"]}>
               <span>THE</span>PEOPLE SUMMIT
