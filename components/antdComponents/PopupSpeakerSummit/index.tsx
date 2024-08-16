@@ -17,6 +17,7 @@ import Style from "./index.module.css";
 import ButtonsAgenda from "../../containers/buttonsAgenda";
 import LoginModal from "../../antdComponents/LoginModal";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const EventTypesData = {
   presentation: "Presentation",
@@ -43,6 +44,7 @@ const PopupSpeakerSummit = ({
 }) => {
   const { speakers, getAllPanelsOfOneUser, userProfile } = useContext(Context);
   const [modal, setModal] = useState(false)
+  const pathname = usePathname();
 
   const [eventCouncil, setEvent] = useState({
     CouncilEventPanels: [
@@ -67,7 +69,12 @@ const PopupSpeakerSummit = ({
 
   const updateData = () => {
     if (userProfile.id !== -1) {
-      getAllPanelsOfOneUser(userProfile.id, "mySessionss", '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a' )
+        if(pathname === "/" || pathname === "/SpeakersSummit" || pathname === "/AgendaSummit" || pathname === "/SponsorsSummit" || pathname === "/contact"){
+          getAllPanelsOfOneUser(userProfile.id, "mySessionss", 'fcb13de1-1cc9-44e7-a517-9163f7899402' )
+
+        }else if(pathname === "/2024" || pathname === "/2024/SpeakersSummit" || pathname === "/2024/AgendaSummit" || pathname === "/2024/SponsorsSummit" || pathname === "/2024/contact"){
+          getAllPanelsOfOneUser(userProfile.id, "mySessionss", '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a' )
+        }
     }
 }
 

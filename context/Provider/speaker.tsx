@@ -1,5 +1,6 @@
 import { notification } from "antd";
 import { getAllPanelsOfOneUserEndPoint, addedToPersonalAgendaEndPoint, getAllPanelSpeakersAdminEndPonit, getAllSpeakersFromAPI } from "../../api/module/speakers";
+import { usePathname } from "next/navigation";
 
 export const speakers = {
   allPanelsOfOneUser: [],
@@ -10,6 +11,7 @@ export const speakers = {
 };
 
 export const speakerFunctionsProvider = (state: any, dispatch: any) => {
+  const pathname = usePathname();
   const getAllPanelsOfOneUser = async (
     userId: any,
     type: any,
@@ -67,10 +69,17 @@ export const speakerFunctionsProvider = (state: any, dispatch: any) => {
     // yield put(homeActions.setLoading(true));
   
     try {
-      const response = await getAllPanelSpeakersAdminEndPonit(false,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a');
+      const response:any = async () => {
+        if(pathname === "/" || pathname === "/SpeakersSummit" || pathname === "/AgendaSummit" || pathname === "/SponsorsSummit" || pathname === "/contact"){
+          return await getAllPanelSpeakersAdminEndPonit(false,'fcb13de1-1cc9-44e7-a517-9163f7899402');
+        }else if(pathname === "/2024" || pathname === "/2024/SpeakersSummit" || pathname === "/2024/AgendaSummit" || pathname === "/2024/SponsorsSummit" || pathname === "/2024/contact"){
+          return await getAllPanelSpeakersAdminEndPonit(false,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a');
+        }
+      }
+      
   
       if (response.status === 200) {
-        const { panelsSpeakers } = response.data;
+        const { panelsSpeakers } = response().data;
   
         dispatch({
           type: "SET_ALL_PANELS_USER",
@@ -92,8 +101,14 @@ export const speakerFunctionsProvider = (state: any, dispatch: any) => {
 
   const getAllSpeakers = async (payload) => {
     try {
-      const response = await getAllSpeakersFromAPI(false,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a');
-  
+      const response:any = async () => {
+        if(pathname === "/" || pathname === "/SpeakersSummit" || pathname === "/AgendaSummit" || pathname === "/SponsorsSummit" || pathname === "/contact"){
+          return await getAllSpeakersFromAPI(false,'fcb13de1-1cc9-44e7-a517-9163f7899402');
+        }else if(pathname === "/2024" || pathname === "/2024/SpeakersSummit" || pathname === "/2024/AgendaSummit" || pathname === "/2024/SponsorsSummit" || pathname === "/2024/contact"){
+          return await getAllSpeakersFromAPI(false,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a');
+        }
+      } 
+
       if (response.status === 200) {
         const { speakers, idConferenceRelation, keynoteSpeakers } = response.data;
         dispatch({

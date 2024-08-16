@@ -77,7 +77,7 @@ const Agenda: NextPage<any> = ({ agendaProps, event }) => {
 
   useEffect(() => {
     const getAgenda = async () => {
-      const response:any = await getAllPanelSpeakersAdminEndPonit(true,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a')
+      const response:any = await getAllPanelSpeakersAdminEndPonit(true,'fcb13de1-1cc9-44e7-a517-9163f7899402')
       setAgenda(response?.data?.panelsSpeakers ? response?.data?.panelsSpeakers : [])
     };
     getAgenda();
@@ -100,14 +100,14 @@ const Agenda: NextPage<any> = ({ agendaProps, event }) => {
 
   useEffect(() => {
       if (userProfile.id !== -1) {
-        getAllPanelsOfOneUser(userProfile.id, "mySessionss", '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a' )
+        getAllPanelsOfOneUser(userProfile.id, "mySessionss", 'fcb13de1-1cc9-44e7-a517-9163f7899402' )
       }
       getAllPanelSpeakers("All")
   }, [userProfile])
 
   const updateData = () => {
       if (userProfile.id !== -1) {
-        getAllPanelsOfOneUser(userProfile.id, "mySessionss", '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a' )
+        getAllPanelsOfOneUser(userProfile.id, "mySessionss", 'fcb13de1-1cc9-44e7-a517-9163f7899402' )
       }
   }
 
@@ -845,7 +845,7 @@ const Agenda: NextPage<any> = ({ agendaProps, event }) => {
                     funModal={handleModalShowUser}
                     speaker={userSelected}
                     speakerId={userSelected?.id}
-                    idConferenceRelation={'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a'}
+                    idConferenceRelation={'fcb13de1-1cc9-44e7-a517-9163f7899402'}
                   />
               </div>
             </div>
@@ -868,7 +868,7 @@ const Agenda: NextPage<any> = ({ agendaProps, event }) => {
 
 
 export const getStaticProps: GetStaticProps = async () => {
-  const responses3:any = await getAllPanelSpeakersAdminEndPonit(true,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a')
+  const responses3:any = await getAllPanelSpeakersAdminEndPonit(true,'fcb13de1-1cc9-44e7-a517-9163f7899402')
   const response4:any = await getEvent({id:184,bul:true})
 
   return {

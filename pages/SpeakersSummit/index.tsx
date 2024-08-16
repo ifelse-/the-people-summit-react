@@ -237,7 +237,7 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
 
 export const getStaticProps: GetStaticProps = async () => {
   // const response:any = await getOneParrafEndPoint( CASE_PARRAF["/community"], true);
-  const response2: any = await getAllSpeakersFromAPI(true, '7e6588d3-5a1c-481e-b8c7-62db5c73bb2a');
+  const response2: any = await getAllSpeakersFromAPI(true, 'fcb13de1-1cc9-44e7-a517-9163f7899402');
   const response4:any = await getEvent({id:184,bul:true})
 
   return {

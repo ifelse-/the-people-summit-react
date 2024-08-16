@@ -112,14 +112,14 @@ const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps, event }:
 
   useEffect(() => {
       if (userProfile.id !== -1) {
-        getAllPanelsOfOneUser(userProfile.id, "mySessionss", 'a856c683-270e-4f34-80a7-a99940a27392' )
+        getAllPanelsOfOneUser(userProfile.id, "mySessionss", 'fcb13de1-1cc9-44e7-a517-9163f7899402' )
       }
       getAllPanelSpeakers("All")
   }, [userProfile])
 
   const updateData = () => {
       if (userProfile.id !== -1) {
-        getAllPanelsOfOneUser(userProfile.id, "mySessionss", 'a856c683-270e-4f34-80a7-a99940a27392' )
+        getAllPanelsOfOneUser(userProfile.id, "mySessionss", 'fcb13de1-1cc9-44e7-a517-9163f7899402' )
       }
   }
 
@@ -505,7 +505,7 @@ let myPanelsAgenda = filterPanels(fixDistribution(mySessions))?.map((panels, ind
 
   useEffect(() => {
     const getAgenda = async () => {
-      const response:any = await getAllPanelSpeakersAdminEndPonit(true,'a856c683-270e-4f34-80a7-a99940a27392')
+      const response:any = await getAllPanelSpeakersAdminEndPonit(true,'fcb13de1-1cc9-44e7-a517-9163f7899402')
       setAgenda(response?.data?.panelsSpeakers ? response?.data?.panelsSpeakers : [])
     };
     
