@@ -22,7 +22,7 @@ import ImgCard2 from "../../../public/img/Global-conference-summit-2.jpg";
 import ImgCard3 from "../../../public/img/Global-conference-summit-3.jpg";
 import CustomSpeakerSummit from "../../antdComponents/CustomSpeakerSummit";
 import PopupSpeakerSummit from "../../antdComponents/PopupSpeakerSummit";
-import { INTERNAL_LINKS, INTERNAL_LINKS_SUMMIT } from "../../../enum";
+import { INTERNAL_LINKS, Links2024, Links2025 } from "../../../enum";
 import { SpeakerProps } from "../../../interfaces/speakers";
 import { getAllPanelSpeakersAdminEndPonit, getAllSpeakersFromAPI } from "../../../api";
 import ButtonsAgenda from "../buttonsAgenda";
@@ -32,6 +32,7 @@ import moment from "moment";
 import TimezoneList from "../../../enum/TimezoneList";
 import Login from "../Login";
 import LogoSidebar from "../../../public/img/logo-headerSUMMIT.svg";
+import { usePathname } from "next/navigation";
 
 interface Props {
   speakersProps: {
@@ -66,6 +67,7 @@ const HomeSummit = ({ speakersProps, idConferenceRelation, agendaProps, event }:
   let bulContactHub = false
   const loginForm = useRef(null)
   const [bulModalCase,setBulModalCase] = useState(false)
+  const pathname = usePathname();
 
   const register = router.query.register;
 
@@ -569,6 +571,14 @@ let myPanelsAgenda = filterPanels(fixDistribution(mySessions))?.map((panels, ind
     } 
   }
 
+  const INTERNAL_LINKS_SUMMIT = () => {
+    if(pathname === "/" || pathname === "/SpeakersSummit" || pathname === "/AgendaSummit" || pathname === "/SponsorsSummit" || pathname === "/contact"){
+      return Links2025
+    }else if(pathname === "/2024" || pathname === "/2024/SpeakersSummit" || pathname === "/2024/AgendaSummit" || pathname === "/2024/SponsorsSummit" || pathname === "/2024/contact"){
+      return Links2024
+    }
+  }
+
   return (
     <LayoutSummit canonical="https://www.thepeoplesummit.io/" image={imageUrl} imageFor={event?.imageLinkPreviuw}>
       <div className={Style["container-home-page"]}>
@@ -587,48 +597,6 @@ let myPanelsAgenda = filterPanels(fixDistribution(mySessions))?.map((panels, ind
           <p className={Style["text-p"]}>
             <span>At the intersection</span> of culture, business, and technology
           </p>
-
-          <div className={Style["section-btn-logo"]}>
-            {userProfile?.registerConference2024 ? (
-                <div
-                  style={{
-                    background: "#00b574",
-                    color: "white",
-                    height: "40px",
-                    padding: "10px",
-                    fontWeight: "700",
-                    fontSize: "20px",
-                    borderRadius: "5px",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    marginRight: "10px",
-                  }}
-                >
-                  You Are Now Registered!
-                </div>
-              ) :<CustomButtonSummit
-              // className={Style["button-speaker"]}
-              text={"REGISTER NOW"}
-              size="lg"
-              type="primary"
-              style={{
-                background: "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
-              }}
-              onClick={() => {
-                setBulModalCase(true);
-                cargSnippets()
-              }}
-            />}
-            {/* <div className={Style["container-logo"]}>
-              <Image
-                src={IconLogoHacking}
-                alt="icon-logo"
-                className={Style["icon-logo"]}
-              />
-              <p>HACKING HR&#39;S 2024 GLOBAL VIRTUAL CONFERENCE</p>
-            </div> */}
-          </div>
         </div>
       </div>
 
@@ -685,36 +653,6 @@ let myPanelsAgenda = filterPanels(fixDistribution(mySessions))?.map((panels, ind
               We bring together an amazing lineup of speakers to discuss powerful and actionable ideas with the thousands of participants who join us from all over the world. 
             </p>
           </div>
-          {userProfile?.registerConference2024 ? (
-                <div
-                  style={{
-                    background: "#00b574",
-                    color: "white",
-                    height: "40px",
-                    padding: "10px",
-                    fontWeight: "700",
-                    fontSize: "20px",
-                    borderRadius: "5px",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    marginRight: "10px",
-                  }}
-                >
-                  You Are Now Registered!
-                </div>
-              ) :<CustomButtonSummit
-            text={"REGISTER NOW"}
-            size="lg"
-            type="primary"
-            style={{
-              background: "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
-            }}
-            onClick={() => {
-              setBulModalCase(true);
-              cargSnippets()
-            }}
-          />}
         </div>
 
         <div className={Style["content-section-speakers"]} style={{width:'100%'}}>
@@ -751,7 +689,7 @@ let myPanelsAgenda = filterPanels(fixDistribution(mySessions))?.map((panels, ind
                   background: "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
                 }}
                 onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
-                  router.push(INTERNAL_LINKS_SUMMIT.SPEAKERS_SUMMIT);
+                  router.push(INTERNAL_LINKS_SUMMIT().SPEAKERS_SUMMIT);
                 }}
               />
             </div>
@@ -821,39 +759,6 @@ let myPanelsAgenda = filterPanels(fixDistribution(mySessions))?.map((panels, ind
               </div>
             </div>
           </div>
-
-          <div className={Style["btn-participate"]}>
-            {userProfile?.registerConference2024 ? (
-                <div
-                  style={{
-                    background: "#00b574",
-                    color: "white",
-                    height: "40px",
-                    padding: "10px",
-                    fontWeight: "700",
-                    fontSize: "20px",
-                    borderRadius: "5px",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    marginRight: "10px",
-                  }}
-                >
-                  You Are Now Registered!
-                </div>
-              ) :<CustomButtonSummit
-              text={"REGISTER NOW"}
-              size="lg"
-              type="primary"
-              style={{
-                background: "linear-gradient(277deg, #C30632 -19.62%, #300F94 104.73%)",
-              }}
-              onClick={() => {
-                setBulModalCase(true);
-                cargSnippets()
-              }}
-            />}
-          </div>
           <div className={Style["meliuk-1"]} />
         </div>
 
@@ -864,7 +769,7 @@ let myPanelsAgenda = filterPanels(fixDistribution(mySessions))?.map((panels, ind
               <h3 className={Style["subtitle"]}>AGENDA</h3>
               {/* <p className={Style["second-text"]}>A representation of the event planning of Design Conference</p> */}
               <Link
-                href={`${INTERNAL_LINKS_SUMMIT.AGENDA_SUMMIT}`} passHref
+                href={`${INTERNAL_LINKS_SUMMIT().AGENDA_SUMMIT}`} passHref
               >
                 <CustomButtonSummit
                   text={"VIEW FULL AGENDA"}

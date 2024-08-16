@@ -11,7 +11,7 @@ import { Dropdown, MenuProps, Avatar, Modal } from "antd";
 import { Context } from "../../../context";
 import TimeZoneList from "../../../enum/TimezoneList";
 
-import { INTERNAL_LINKS_SUMMIT, CASE_PARRAF } from "../../../enum";
+import { Links2024, Links2025, CASE_PARRAF } from "../../../enum";
 import { CustomButtonSummit } from "../../index";
 import IconMenu from "../../../public/img/icon-menu-outline.svg";
 import { CloseCircleFilled } from "@ant-design/icons";
@@ -174,6 +174,14 @@ const LandingHeader = () => {
     setEventLive(showLiveSituation(filterPanels(fixDistribution(allPanels))));
   }, [allPanels, setEventLive, showLiveSituation]);
 
+  const INTERNAL_LINKS_SUMMIT = () => {
+    if(pathname === "/" || pathname === "/SpeakersSummit" || pathname === "/AgendaSummit" || pathname === "/SponsorsSummit" || pathname === "/contact"){
+      return Links2025
+    }else if(pathname === "/2024" || pathname === "/2024/SpeakersSummit" || pathname === "/2024/AgendaSummit" || pathname === "/2024/SponsorsSummit" || pathname === "/2024/contact"){
+      return Links2024
+    }
+  }
+  
   return (
   <>
      {eventLive !== undefined && (
@@ -208,7 +216,7 @@ const LandingHeader = () => {
       <div className={Style["container"]}>
         <div className={Style["public-header-left-conference"]}>
           <div className={Style["hr-logo"]}>
-            <Link href={`${INTERNAL_LINKS_SUMMIT.HOME_SUMMIT}`} passHref>
+            <Link href={`${INTERNAL_LINKS_SUMMIT().HOME_SUMMIT}`} passHref>
               <Image
                 src={LogoSidebar}
                 width={227}
@@ -229,10 +237,10 @@ const LandingHeader = () => {
         </label>
         <div className={Style["public-header-right"]}>
           <div className={Style["public-conference-links"]}>
-            <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT.HOME_SUMMIT}>
+            <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT().HOME_SUMMIT}>
               <a
                 className={`${Style["description-header"]} ${
-                  pathname === INTERNAL_LINKS_SUMMIT.HOME_SUMMIT // cambiar por el path correcto  ej: INTERNAL_LINKS_SUMMIT.LANDING_PAGUE
+                  pathname === INTERNAL_LINKS_SUMMIT().HOME_SUMMIT // cambiar por el path correcto  ej: INTERNAL_LINKS_SUMMIT.LANDING_PAGUE
                     ? Style["nav-link-active"]
                     : ""
                 }`}
@@ -241,27 +249,12 @@ const LandingHeader = () => {
               </a>
             </Link>
           </div>
-          {/* <div className={Style["public-conference-links"]}>
-            <Link
-              legacyBehavior
-              href={`${INTERNAL_LINKS_SUMMIT.HIGHLIGHTS_SUMMIT}`}
-            >
-              <a
-                className={`${Style["description-header"]} ${
-                  pathname === INTERNAL_LINKS_SUMMIT.HIGHLIGHTS_SUMMIT
-                    ? Style["nav-link-active"]
-                    : ""
-                }`}
-              >
-                HIGHLIGHTS
-              </a>
-            </Link>
-          </div> */}
+
           <div className={Style["public-conference-links"]}>
-            <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT.SPEAKERS_SUMMIT}>
+            <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT().SPEAKERS_SUMMIT}>
               <a
                 className={`${Style["description-header"]} ${
-                  pathname === INTERNAL_LINKS_SUMMIT.SPEAKERS_SUMMIT
+                  pathname === INTERNAL_LINKS_SUMMIT().SPEAKERS_SUMMIT
                     ? Style["nav-link-active"]
                     : ""
                 }`}
@@ -270,11 +263,12 @@ const LandingHeader = () => {
               </a>
             </Link>
           </div>
+
           <div className={Style["public-conference-links"]}>
-            <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT.AGENDA_SUMMIT}>
+            <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT().AGENDA_SUMMIT}>
               <a
                 className={`${Style["description-header"]} ${
-                  pathname === INTERNAL_LINKS_SUMMIT.AGENDA_SUMMIT
+                  pathname === INTERNAL_LINKS_SUMMIT().AGENDA_SUMMIT
                     ? Style["nav-link-active"]
                     : ""
                 }`}
@@ -283,11 +277,12 @@ const LandingHeader = () => {
               </a>
             </Link>
           </div>
+
           <div className={Style["public-conference-links"]}>
-            <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT.CONTACT}>
+            <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT().CONTACT}>
               <a
                 className={`${Style["description-header"]} ${
-                  pathname === INTERNAL_LINKS_SUMMIT.CONTACT
+                  pathname === INTERNAL_LINKS_SUMMIT().CONTACT
                     ? Style["nav-link-active"]
                     : ""
                 }`}
@@ -296,18 +291,23 @@ const LandingHeader = () => {
               </a>
             </Link>
           </div>
-
+          
+          {(pathname === "/" || pathname === "/SpeakersSummit" || pathname === "/AgendaSummit" || pathname === "/SponsorsSummit" || pathname === "/contact") ?
+          <>
+          <div className={Style["public-conference-links"]}>
+            <Link legacyBehavior href={Links2024.HOME_SUMMIT}>
+              <a
+                className={`${Style["description-header"]} ${
+                  pathname === Links2024.HOME_SUMMIT
+                    ? Style["nav-link-active"]
+                    : ""
+                }`}
+              >
+                2024 SUMMIT
+              </a>
+            </Link>
+          </div>
           <div className={Style["public-header-right-channel2"]}>
-            {/* <CustomButtonSummit
-              className={Style["button-speaker-1"]}
-              text={"PARTNERS"}
-              size="lg"
-              type="primary"
-              onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
-                setIsLoginBul(true);
-                handleClick(e);
-              }}
-            /> */}
             {userProfile?.registerConference2024 ? (
               <div
                 style={{
@@ -344,54 +344,28 @@ const LandingHeader = () => {
             />}
 
           </div>
-          {/* <div
-            className={
-              userProfile?.role === "admin" &&
-              CASE_PARRAF[router.pathname] !== undefined
-                ? Style["container-admin"]
-                : Style["container-admin-h"]
-            }
-            onClick={() => setBulSideBar(!bulSideBar)}
-          >
-            {bulSideBar ? (
-              <CloseCircleFilled
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  fontSize: "50px",
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  color: "white",
-                }}
-              />
-            ) : (
-              <Avatar
-                src={userProfile?.img}
-                style={{ width: "100%", height: "100%" }}
-              />
-            )}
-          </div> */}
+          </>
+          :
+          <div className={Style["public-conference-links"]}>
+            <Link legacyBehavior href={Links2025.HOME_SUMMIT}>
+              <a
+                className={`${Style["description-header"]} ${
+                  pathname === Links2025.HOME_SUMMIT
+                    ? Style["nav-link-active"]
+                    : ""
+                }`}
+              >
+                2025 SUMMIT
+              </a>
+            </Link>
+          </div>
+          }
+
+
         </div>
       </div>
     </div>
     <div className={eventLive !== undefined ? Style["space-channel-live"] : Style["space-channel"]}></div>
-    {/* {(userProfile?.role === 'admin') && <div className={(userProfile?.role === 'admin') ? Style["container-admin"]: Style["container-admin-h"]} onClick={() => {}}>
-          {bulSideBar ? (
-            <CloseCircleFilled style={{ width:'100%',height:'100%', fontSize: '50px', display:'flex', justifyContent:'center',alignItems:'center', color:'white' }} />
-          ) : (
-            <Avatar src={userProfile?.img} style={{ width:'100%',height:'100%' }} />
-          )}
-        </div>} 
-        {(userProfile.id !== -1) && <a href='https://app.hackinghrlab.io/' target='_blank' rel="noreferrer"><div className={Style["container-admin"]}>
-          {userProfile?.img ? (
-            <Avatar src={userProfile?.img} style={{ width:'100%',height:'100%' }} />
-          ) : (
-            <Avatar size={65} style={{ width:'100%',height:'100%', fontSize: "20px", display:'flex', justifyContent:'center',alignItems:'center', color:'white' }}>
-              {userProfile?.abbrName}
-            </Avatar>
-          )}
-        </div></a>} */}
     <LoginModal
       openModal={modal}
       closeModal={setModal}

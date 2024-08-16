@@ -7,11 +7,12 @@ import Image from "next/image";
 import CustomSpeakerSummit from "../../../components/antdComponents/CustomSpeakerSummit";
 import PopupSpeakerSummit from "../../../components/antdComponents/PopupSpeakerSummit";
 import Link from "next/link";
-import { INTERNAL_LINKS_SUMMIT } from "../../../enum";
+import { Links2024, Links2025 } from "../../../enum";
 import { getAllSpeakersFromAPI, getEvent } from "../../../api";
 import { Divider, Pagination, Modal } from "antd";
 import { SpeakerProps } from "../../../interfaces/speakers";
 import { Context } from "../../../context";
+import { usePathname } from "next/navigation";
 
 const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConferenceRelation, event }) => {
   const { speakers, getAllSpeakers, userProfile } = useContext(Context);
@@ -23,6 +24,7 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const [currentSpeakers, setCurrentSpeakers] = useState()
+  const pathname = usePathname();
 
   let bulContactHub = false
   const loginForm = useRef(null)
@@ -96,6 +98,14 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
     } 
   }
 
+  const INTERNAL_LINKS_SUMMIT = () => {
+    if(pathname === "/" || pathname === "/SpeakersSummit" || pathname === "/AgendaSummit" || pathname === "/SponsorsSummit" || pathname === "/contact"){
+      return Links2025
+    }else if(pathname === "/2024" || pathname === "/2024/SpeakersSummit" || pathname === "/2024/AgendaSummit" || pathname === "/2024/SponsorsSummit" || pathname === "/2024/contact"){
+      return Links2024
+    }
+  }
+
   return (
     <LayoutSummit canonical="https://www.thepeoplesummit.io/SpeakersSummit" image={imageUrl} imageFor={event?.imageLinkPreviuw}>
       {event?.imageLinkPreviuw && (
@@ -119,7 +129,7 @@ const Speakers: NextPage<any> = ({ parrafCommunityP, speakersProps, idConference
             </p> */}
           </div>
           <p className={Style["text-p"]}>
-            <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT.HOME_SUMMIT} passHref>
+            <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT().HOME_SUMMIT} passHref>
               <span>Home </span>
             </Link>{" "}
             / Speakers

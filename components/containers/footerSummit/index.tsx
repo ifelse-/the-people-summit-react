@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 
 import { Context } from "../../../context";
 
-import { INTERNAL_LINKS_SUMMIT } from "../../../enum";
+import { Links2024, Links2025 } from "../../../enum";
 
 import Style from "./index.module.css";
 import { Divider, Input } from "antd";
@@ -30,6 +30,14 @@ const LandingFooter = () => {
       setText(JSON.parse(parrafFooter.text));
     }
   }, [parrafFooter]);
+
+  const INTERNAL_LINKS_SUMMIT = () => {
+    if(pathname === "/" || pathname === "/SpeakersSummit" || pathname === "/AgendaSummit" || pathname === "/SponsorsSummit" || pathname === "/contact"){
+      return Links2025
+    }else if(pathname === "/2024" || pathname === "/2024/SpeakersSummit" || pathname === "/2024/AgendaSummit" || pathname === "/2024/SponsorsSummit" || pathname === "/2024/contact"){
+      return Links2024
+    }
+  }
 
   return (
     <footer className={Style["footer-container"]}>
@@ -129,12 +137,12 @@ const LandingFooter = () => {
             <div className={Style["link-footer"]}>
               <Link
                 legacyBehavior
-                href={INTERNAL_LINKS_SUMMIT.HOME_SUMMIT}
+                href={INTERNAL_LINKS_SUMMIT().HOME_SUMMIT}
                 passHref
               >
                 <p
                   className={`${Style["description-header"]} ${
-                    pathname === INTERNAL_LINKS_SUMMIT.HOME_SUMMIT
+                    pathname === INTERNAL_LINKS_SUMMIT().HOME_SUMMIT
                       ? Style["nav-link-active"]
                       : ""
                   }`}
@@ -148,12 +156,12 @@ const LandingFooter = () => {
             <div className={Style["link-footer"]}>
               <Link
                 legacyBehavior
-                href={INTERNAL_LINKS_SUMMIT.HIGHLIGHTS_SUMMIT}
+                href={INTERNAL_LINKS_SUMMIT().HIGHLIGHTS_SUMMIT}
                 passHref
               >
                 <p
                   className={`${Style["description-header"]} ${
-                    pathname === INTERNAL_LINKS_SUMMIT.HIGHLIGHTS_SUMMIT
+                    pathname === INTERNAL_LINKS_SUMMIT().HIGHLIGHTS_SUMMIT
                       ? Style["nav-link-active"]
                       : ""
                   }`}
@@ -167,12 +175,12 @@ const LandingFooter = () => {
             <div className={Style["link-footer"]}>
               <Link
                 legacyBehavior
-                href={INTERNAL_LINKS_SUMMIT.SPEAKERS_SUMMIT}
+                href={INTERNAL_LINKS_SUMMIT().SPEAKERS_SUMMIT}
                 passHref
               >
                 <p
                   className={`${Style["description-header"]} ${
-                    pathname === INTERNAL_LINKS_SUMMIT.SPEAKERS_SUMMIT
+                    pathname === INTERNAL_LINKS_SUMMIT().SPEAKERS_SUMMIT
                       ? Style["nav-link-active"]
                       : ""
                   }`}
@@ -186,12 +194,12 @@ const LandingFooter = () => {
             <div className={Style["link-footer"]}>
               <Link
                 legacyBehavior
-                href={INTERNAL_LINKS_SUMMIT.AGENDA_SUMMIT}
+                href={INTERNAL_LINKS_SUMMIT().AGENDA_SUMMIT}
                 passHref
               >
                 <p
                   className={`${Style["description-header"]} ${
-                    pathname === INTERNAL_LINKS_SUMMIT.AGENDA_SUMMIT
+                    pathname === INTERNAL_LINKS_SUMMIT().AGENDA_SUMMIT
                       ? Style["nav-link-active"]
                       : ""
                   }`}
@@ -205,12 +213,12 @@ const LandingFooter = () => {
             <div className={Style["link-footer"]}>
               <Link
                 legacyBehavior
-                href={INTERNAL_LINKS_SUMMIT.CONTACT}
+                href={INTERNAL_LINKS_SUMMIT().CONTACT}
                 passHref
               >
                 <p
                   className={`${Style["description-header"]} ${
-                    pathname === INTERNAL_LINKS_SUMMIT.CONTACT
+                    pathname === INTERNAL_LINKS_SUMMIT().CONTACT
                       ? Style["nav-link-active"]
                       : ""
                   }`}

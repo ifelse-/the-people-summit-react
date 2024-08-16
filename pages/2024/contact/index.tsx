@@ -10,10 +10,11 @@ import Link from "next/link";
 // import { Layout } from "../../components";
 // import { Form, FormItemProps, Input, Modal } from "antd";
 // const { TextArea } = Input;
-import {INTERNAL_LINKS_SUMMIT} from "../../../enum"
+import {Links2024, Links2025 } from "../../../enum"
 // import { getOneParrafEndPoint } from "../../api";
 import Image from "next/image";
 import iconEmail from '../../../public/img/icon-email-us.svg';
+import { usePathname } from "next/navigation";
 
 const Community: NextPage<any> = ({event}) => {
   // const [loading, setLoading] = useState(false)
@@ -21,6 +22,7 @@ const Community: NextPage<any> = ({event}) => {
   // const [openModal, setOpenModal] = useState(false)
   // const [form] = Form.useForm();
   const contactForm = useRef(null)
+  const pathname = usePathname();
  
   // const MyFormItemContext = React.createContext<(string | number)[]>([]);
 
@@ -95,6 +97,14 @@ const Community: NextPage<any> = ({event}) => {
 
   const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?title=${encodeURIComponent('The People Summit')}&imageUrl=${event?.imageLinkPreviuw}&width=${encodeURIComponent(1200)}`
 
+  const INTERNAL_LINKS_SUMMIT = () => {
+    if(pathname === "/" || pathname === "/SpeakersSummit" || pathname === "/AgendaSummit" || pathname === "/SponsorsSummit" || pathname === "/contact"){
+      return Links2025
+    }else if(pathname === "/2024" || pathname === "/2024/SpeakersSummit" || pathname === "/2024/AgendaSummit" || pathname === "/2024/SponsorsSummit" || pathname === "/2024/contact"){
+      return Links2024
+    }
+  }
+
   return (
     // <Layout parrafHeader={parrafHeaderP} parrafFooter={parrafFooterP} title="Send Your Inquiry | Hacking HR Lab" image={imageUrl} description={`${textFixedSituation['metaheader']}`} imageFor={textFixedSituation['imagepreviuw']} canonical={'https://hackinghrlab.io/contact/'}>
     <LayoutSummit canonical="https://thepeoplesummit.io/contact" image={imageUrl} imageFor={event?.imageLinkPreviuw} >
@@ -116,7 +126,7 @@ const Community: NextPage<any> = ({event}) => {
             <h1 className={Style["title"]}>CONTACT</h1>
           </div>
           <p className={Style["text-p"]}>
-            <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT.HOME_SUMMIT} passHref>
+            <Link legacyBehavior href={INTERNAL_LINKS_SUMMIT().HOME_SUMMIT} passHref>
               <span>Home </span>
             </Link>{" "}
             / Contact

@@ -5,10 +5,20 @@ import Sponsor1 from "../../../public/img/img-sponsor-1-summit.svg";
 import Sponsor2 from "../../../public/img/img-sponsor-2-summit.svg";
 import Sponsor3 from "../../../public/img/img-sponsor-3-summit.svg";
 import { CustomButtonSummit, LayoutSummit } from "../..";
-import { INTERNAL_LINKS_SUMMIT } from "../../../enum";
+import { Links2024, Links2025 } from "../../../enum";
 import Style from "./index.module.css";
+import { usePathname } from "next/navigation";
 
 const Sponsors: NextPage<any> = () => {
+  const pathname = usePathname();
+
+  const INTERNAL_LINKS_SUMMIT = () => {
+    if(pathname === "/" || pathname === "/SpeakersSummit" || pathname === "/AgendaSummit" || pathname === "/SponsorsSummit" || pathname === "/contact"){
+      return Links2025
+    }else if(pathname === "/2024" || pathname === "/2024/SpeakersSummit" || pathname === "/2024/AgendaSummit" || pathname === "/2024/SponsorsSummit" || pathname === "/2024/contact"){
+      return Links2024
+    }
+  }
   return (
     <LayoutSummit title="Sponsors">
       <div className={Style["container-sponsors-page"]}>
@@ -22,7 +32,7 @@ const Sponsors: NextPage<any> = () => {
           <p className={Style["text-p"]}>
             <Link
               legacyBehavior
-              href={INTERNAL_LINKS_SUMMIT.HOME_SUMMIT}
+              href={INTERNAL_LINKS_SUMMIT().HOME_SUMMIT}
               passHref
             >
               <span>Home </span>

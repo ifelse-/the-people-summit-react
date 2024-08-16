@@ -6,12 +6,12 @@ import { Tabs, Timeline } from "antd";
 import type { TabsProps } from "antd";
 import { CustomButtonSummit, LayoutSummit } from "../..";
 import Link from "next/link";
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Context } from '../../../context';
-import { INTERNAL_LINKS_SUMMIT } from "../../../enum";
+import { Links2024, Links2025 } from "../../../enum";
 
 const Highlights: NextPage<any> = () => {
-
+  const pathname = usePathname();
   const { userProfile } = useContext( Context );
 
   const router = useRouter();
@@ -151,6 +151,14 @@ const Highlights: NextPage<any> = () => {
     router.replace('/')
   },[])
 
+  const INTERNAL_LINKS_SUMMIT = () => {
+    if(pathname === "/" || pathname === "/SpeakersSummit" || pathname === "/AgendaSummit" || pathname === "/SponsorsSummit" || pathname === "/contact"){
+      return Links2025
+    }else if(pathname === "/2024" || pathname === "/2024/SpeakersSummit" || pathname === "/2024/AgendaSummit" || pathname === "/2024/SponsorsSummit" || pathname === "/2024/contact"){
+      return Links2024
+    }
+  }
+
   return (
     <LayoutSummit title="Highlights">
       <div className={Style["container-highlights-page"]}>
@@ -162,7 +170,7 @@ const Highlights: NextPage<any> = () => {
           <p className={Style["text-p"]}>
             <Link
               legacyBehavior
-              href={INTERNAL_LINKS_SUMMIT.HOME_SUMMIT}
+              href={INTERNAL_LINKS_SUMMIT().HOME_SUMMIT}
               passHref
             >
               <span>Home </span>

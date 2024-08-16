@@ -6,7 +6,7 @@ import type { TabsProps } from "antd";
 import CustomSpeakerSummit from "../../../components/antdComponents/CustomSpeakerSummit";
 import { CustomButton, CustomButtonSummit, LayoutSummit } from "../../../components";
 import Link from "next/link";
-import { INTERNAL_LINKS_SUMMIT, INTERNAL_LINKS } from "../../../enum";
+import { Links2024, Links2025, INTERNAL_LINKS } from "../../../enum";
 import { convertToLocalTime } from "../../../utils/format";
 import { CloseCircleFilled } from "@ant-design/icons";
 import Arrow from "../../../public/img/arrow-conference.svg";
@@ -32,6 +32,7 @@ const EventTypesData = {
 import { GetStaticProps, NextPage } from "next";
 import { getAllPanelSpeakersAdminEndPonit, getEvent } from "../../../api";
 import Login from "../../../components/containers/Login";
+import { usePathname } from "next/navigation";
 
 const Agenda: NextPage<any> = ({ agendaProps, event }) => {
   const [agenda, setAgenda] = useState();
@@ -39,6 +40,7 @@ const Agenda: NextPage<any> = ({ agendaProps, event }) => {
   let arrayOfEvents = [];
   let uniqueClasses = [];
   const { allPanelsOfOneUser:mySessions, allPanels } = speakers
+  const pathname = usePathname();
 
   const onChange = (key: string) => {
     console.log(key);
@@ -237,6 +239,14 @@ const Agenda: NextPage<any> = ({ agendaProps, event }) => {
       if (namea.toLowerCase() < nameb.toLowerCase()) {return -1;}
       return 0;
     });
+  }
+
+  const INTERNAL_LINKS_SUMMIT = () => {
+    if(pathname === "/" || pathname === "/SpeakersSummit" || pathname === "/AgendaSummit" || pathname === "/SponsorsSummit" || pathname === "/contact"){
+      return Links2025
+    }else if(pathname === "/2024" || pathname === "/2024/SpeakersSummit" || pathname === "/2024/AgendaSummit" || pathname === "/2024/SponsorsSummit" || pathname === "/2024/contact"){
+      return Links2024
+    }
   }
 
   const escapeDoubleQuotesWithinString = (cadena, startString, endString) => {
@@ -671,7 +681,7 @@ const Agenda: NextPage<any> = ({ agendaProps, event }) => {
           <p className={Style["text-p"]}>
             <Link
               legacyBehavior
-              href={INTERNAL_LINKS_SUMMIT.HOME_SUMMIT}
+              href={INTERNAL_LINKS_SUMMIT().HOME_SUMMIT}
               passHref
             >
               <span>Home </span>

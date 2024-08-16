@@ -5,7 +5,7 @@ import { GetStaticProps, NextPage } from "next";
 import { getAllPanelSpeakersAdminEndPonit, getAllSpeakersFromAPI, 
   // getOneParrafEndPoint, 
   getEvent } from "../../api";
-import HomeSummit from "../../components/containers/HomeSummit";
+import HomeSummit from "../../components/containers/HomeSummit2024";
 
 const HomePage: NextPage<any> = ({ speakersProps, idConferenceRelation, agendaProps, event }) => {
   // const imageUrl = `${
