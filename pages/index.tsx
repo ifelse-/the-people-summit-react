@@ -2,7 +2,6 @@ import { GetStaticProps, NextPage } from "next";
 import { getAllPanelSpeakersAdminEndPonit, getAllSpeakersFromAPI, 
   getEvent } from "../api";
 import HomeSummit from "../components/containers/HomeSummit2025";
-import Link from "next/link";
 
 const HomePage: NextPage<any> = ({ speakersProps, idConferenceRelation, agendaProps, event }) => {
   return <HomeSummit speakersProps={speakersProps} idConferenceRelation={idConferenceRelation} agendaProps={agendaProps} event={event} />;

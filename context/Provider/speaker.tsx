@@ -66,8 +66,6 @@ export const speakerFunctionsProvider = (state: any, dispatch: any) => {
   const getAllPanelSpeakers = async ( payload ) => {
     const { type, filters } = payload;
   
-    // yield put(homeActions.setLoading(true));
-  
     try {
       const response:any = async () => {
         if(pathname === "/" || pathname === "/SpeakersSummit" || pathname === "/AgendaSummit" || pathname === "/SponsorsSummit" || pathname === "/contact"){
@@ -76,9 +74,8 @@ export const speakerFunctionsProvider = (state: any, dispatch: any) => {
           return await getAllPanelSpeakersAdminEndPonit(false,'7e6588d3-5a1c-481e-b8c7-62db5c73bb2a');
         }
       }
-      
-  
-      if (response.status === 200) {
+
+      if (response().status === 200) {
         const { panelsSpeakers } = response().data;
   
         dispatch({
@@ -109,8 +106,8 @@ export const speakerFunctionsProvider = (state: any, dispatch: any) => {
         }
       } 
 
-      if (response.status === 200) {
-        const { speakers, idConferenceRelation, keynoteSpeakers } = response.data;
+      if (response().status === 200) {
+        const { speakers, idConferenceRelation, keynoteSpeakers } = response().data;
         dispatch({
           type: "SET_ALL_SPEAKERS",
           payload: {
